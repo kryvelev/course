@@ -1,0 +1,2370 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Обслуживание подшипниковых узлов — электронный курс слесаря-ремонтника</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rubik:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ ПАЛИТРА / БАЗА ============ */
+:root{
+  --bg:#0B1015; --bg2:#0E141B; --surface:#141C25; --surface2:#1A2430; --overlay:#202D3C;
+  --line:#243140; --line2:#33465E;
+  --text:#E9EFF5; --muted:#94A6B9; --faint:#5E7186;
+  --blue:#38B6FF; --amber:#FFB020; --orange:#FF6A2B; --red:#FF4D5E; --green:#35D07F; --cyan:#39E6D0; --gold:#FFD34D;
+  --brass:#C9A24B;
+  --accent:var(--amber);
+  --disp:'Russo One','Arial Black',sans-serif;
+  --body:'Rubik',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --head-h:64px; --side-w:278px;
+  --r:14px;
+}
+body[data-view="overview"]{--accent:var(--amber)}
+body[data-view="m1"]{--accent:var(--blue)}
+body[data-view="m2"]{--accent:var(--amber)}
+body[data-view="m3"]{--accent:var(--orange)}
+body[data-view="m4"]{--accent:var(--red)}
+body[data-view="m5"]{--accent:var(--green)}
+body[data-view="ref"]{--accent:var(--cyan)}
+body[data-view="exam"]{--accent:var(--gold)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 15.5px/1.65 var(--body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:color-mix(in srgb,var(--amber) 60%,transparent);color:#0B1015}
+/* скроллбары в стиле курса */
+::-webkit-scrollbar{width:12px;height:10px}
+::-webkit-scrollbar-track{background:#0B1015}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#7A5A16,#B26A00);border:3px solid #0B1015;border-radius:8px}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--amber),var(--orange))}
+*{scrollbar-width:thin;scrollbar-color:#B26A00 #0B1015}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input,select{font:inherit;color:var(--text)}
+a{color:var(--blue);text-decoration:none}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:6px}
+.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mono{font-family:var(--mono)}
+h1,h2,h3,.disp{font-family:var(--disp);font-weight:400;letter-spacing:.4px}
+[id]{scroll-margin-top:calc(var(--head-h) + 74px)}
+
+/* ============ ФОНОВЫЕ СЛОИ ============ */
+.bg{position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(1100px 600px at 85% -10%, #12202E 0%, transparent 60%),
+  linear-gradient(180deg,var(--bg2),var(--bg) 40%)}
+.bg-grid{position:absolute;inset:0;opacity:.55;background:
+  repeating-linear-gradient(0deg,rgba(56,182,255,.045) 0 1px,transparent 1px 56px),
+  repeating-linear-gradient(90deg,rgba(56,182,255,.045) 0 1px,transparent 1px 56px),
+  repeating-linear-gradient(0deg,rgba(56,182,255,.02) 0 1px,transparent 1px 14px),
+  repeating-linear-gradient(90deg,rgba(56,182,255,.02) 0 1px,transparent 1px 14px)}
+.bg-glow{position:absolute;width:60vw;height:60vw;border-radius:50%;filter:blur(90px);opacity:.16;transition:background 1s}
+.bg-glow.g1{top:-25vw;left:-15vw;background:radial-gradient(circle,var(--accent),transparent 65%);animation:drift1 26s ease-in-out infinite alternate}
+.bg-glow.g2{bottom:-30vw;right:-18vw;background:radial-gradient(circle,var(--blue),transparent 65%);animation:drift2 32s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(9vw,7vh) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-8vw,-6vh) scale(.9)}}
+.bg-grain{position:absolute;inset:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E")}
+
+/* ============ ШАПКА ============ */
+.topbar{position:fixed;top:0;left:0;right:0;height:var(--head-h);z-index:60;display:flex;align-items:center;gap:14px;padding:0 18px;
+  background:color-mix(in srgb,var(--bg2) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-logo{width:38px;height:38px;flex:none;color:var(--amber);filter:drop-shadow(0 0 8px rgba(255,176,32,.4))}
+.brand-txt{min-width:0}
+.brand-title{font-family:var(--disp);font-size:15px;letter-spacing:.6px;white-space:nowrap}
+.brand-sub{font-family:var(--mono);font-size:9.5px;color:var(--faint);letter-spacing:1.4px;white-space:nowrap}
+.top-spacer{flex:1}
+.top-progress{display:flex;align-items:center;gap:10px}
+.top-progress svg{width:34px;height:34px;transform:rotate(-90deg)}
+.top-progress .tr-bg{stroke:var(--line);stroke-width:3.4;fill:none}
+.top-progress .tr-fg{stroke:var(--accent);stroke-width:3.4;fill:none;stroke-linecap:round;stroke-dasharray:62.8;transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1),stroke .5s}
+.top-progress b{font-family:var(--mono);font-size:13px;color:var(--accent)}
+.top-progress span{font-size:10px;color:var(--faint);display:block;line-height:1.1;font-family:var(--mono);letter-spacing:1px}
+.icon-btn{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--surface);color:var(--muted);transition:.2s;font-family:var(--mono);font-size:11px;letter-spacing:.5px}
+.icon-btn:hover{color:var(--text);border-color:var(--accent);box-shadow:0 0 14px color-mix(in srgb,var(--accent) 25%,transparent)}
+.icon-btn.on{color:var(--green);border-color:color-mix(in srgb,var(--green) 45%,var(--line2))}
+.menu-btn{display:none}
+
+/* ============ БОКОВАЯ НАВИГАЦИЯ ============ */
+.sidebar{position:fixed;top:var(--head-h);left:0;bottom:0;width:var(--side-w);z-index:55;display:flex;flex-direction:column;
+  background:linear-gradient(180deg,var(--surface),var(--bg2));border-right:1px solid var(--line);overflow-y:auto;padding:18px 12px 14px}
+.side-label{font-family:var(--mono);font-size:9.5px;letter-spacing:2px;color:var(--faint);padding:14px 12px 7px}
+.nav-it{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:10px 12px;border-radius:10px;color:var(--muted);position:relative;transition:.18s;border:1px solid transparent;margin-bottom:2px}
+.nav-it:hover{background:var(--surface2);color:var(--text)}
+.nav-it.active{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--text);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.nav-it.active::before{content:"";position:absolute;left:-1px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.nav-num{font-family:var(--mono);font-size:11px;color:var(--faint);width:22px;flex:none}
+.nav-it.active .nav-num{color:var(--accent)}
+.nav-txt{flex:1;font-size:13.5px;font-weight:500;line-height:1.3}
+.nav-sub{display:block;font-size:10px;color:var(--faint);font-family:var(--mono);font-weight:400;margin-top:1px}
+.nav-check{width:18px;height:18px;color:var(--green);opacity:0;transform:scale(.4);transition:.3s cubic-bezier(.3,1.6,.4,1)}
+.nav-it.done .nav-check{opacity:1;transform:scale(1)}
+.nav-it .ic{width:18px;height:18px}
+.side-foot{margin-top:auto;padding:14px 12px 4px;border-top:1px solid var(--line)}
+.side-bar{height:8px;border-radius:6px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin:8px 0 6px}
+.side-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--amber),var(--gold));transition:width .8s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 10px rgba(255,176,32,.5)}
+.side-foot small{font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:1px}
+.reset-btn{display:flex;align-items:center;gap:7px;margin-top:10px;font-size:11.5px;color:var(--faint);font-family:var(--mono);padding:6px 2px;transition:.2s}
+.reset-btn:hover{color:var(--red)}
+.reset-btn .ic{width:14px;height:14px}
+.scrim{position:fixed;inset:0;z-index:54;background:rgba(4,7,10,.66);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.25s}
+.scrim.show{opacity:1;pointer-events:auto}
+
+/* ============ ОСНОВНАЯ ОБЛАСТЬ ============ */
+main{margin-left:var(--side-w);padding-top:var(--head-h);min-height:100vh}
+.wrap{max-width:1140px;margin:0 auto;padding:34px 40px 70px}
+.course-footer{border-top:1px solid var(--line);padding:22px 40px 30px;margin-left:0;color:var(--faint);font-size:12px;line-height:1.7}
+.course-footer .mono{font-size:10.5px;letter-spacing:1px}
+.hazard{height:6px;border-radius:3px;background:repeating-linear-gradient(-45deg,var(--amber) 0 10px,#141414 10px 20px);opacity:.85;margin:26px 0}
+
+/* появление */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.anim{animation:fadeUp .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0)*70ms)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ ТИПОГРАФИКА / БЛОКИ ============ */
+.overline{font-family:var(--mono);font-size:11px;letter-spacing:2.5px;color:var(--accent);display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.overline::before{content:"";width:26px;height:2px;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.page-title{font-size:clamp(26px,3.4vw,38px);line-height:1.15;text-transform:uppercase;margin-bottom:10px}
+.lede{color:var(--muted);max-width:70ch;font-size:16px}
+.sec{margin-top:44px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sec-head .idx{font-family:var(--mono);color:var(--accent);font-size:13px;letter-spacing:1px}
+.sec-head h2{font-size:clamp(19px,2.2vw,24px);text-transform:uppercase}
+.sec-head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+p.txt{color:#C6D2DE;margin-bottom:12px;max-width:78ch}
+p.txt b,li b{color:var(--text)}
+ul.list{margin:0 0 14px 2px;list-style:none}
+ul.list li{position:relative;padding-left:24px;margin-bottom:8px;color:#C6D2DE}
+ul.list li::before{content:"";position:absolute;left:4px;top:9px;width:8px;height:8px;border:2px solid var(--accent);transform:rotate(45deg)}
+.card{background:linear-gradient(160deg,var(--surface),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative}
+.card::before{content:"";position:absolute;inset:0;border-radius:var(--r);pointer-events:none;background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 7%,transparent),transparent 40%)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+
+/* примечания */
+.note{display:flex;gap:13px;padding:15px 17px;border-radius:12px;border:1px solid;border-left-width:4px;margin:16px 0;font-size:14px;line-height:1.6}
+.note .ic{width:20px;height:20px;margin-top:2px}
+.note b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:1.6px;margin-bottom:3px}
+.note.info{border-color:color-mix(in srgb,var(--blue) 40%,transparent);background:color-mix(in srgb,var(--blue) 8%,transparent);color:#BFE2FF}.note.info .ic,.note.info b{color:var(--blue)}
+.note.warn{border-color:color-mix(in srgb,var(--amber) 40%,transparent);background:color-mix(in srgb,var(--amber) 8%,transparent);color:#FFE3AC}.note.warn .ic,.note.warn b{color:var(--amber)}
+.note.danger{border-color:color-mix(in srgb,var(--red) 45%,transparent);background:color-mix(in srgb,var(--red) 9%,transparent);color:#FFC9CF}.note.danger .ic,.note.danger b{color:var(--red)}
+.note.tip{border-color:color-mix(in srgb,var(--green) 40%,transparent);background:color-mix(in srgb,var(--green) 8%,transparent);color:#BFF0D8}.note.tip .ic,.note.tip b{color:var(--green)}
+
+/* таблицы */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0}
+table.tbl{width:100%;border-collapse:collapse;min-width:560px;font-size:13.5px}
+.tbl th{font-family:var(--mono);font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);text-align:left;padding:11px 14px;background:var(--surface2);border-bottom:1px solid var(--line2)}
+.tbl td{padding:11px 14px;border-bottom:1px solid var(--line);color:#C6D2DE;vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+.tbl td:first-child{color:var(--text);font-weight:500}
+.tbl .mono{font-size:12px;color:var(--amber)}
+
+/* кнопки / чипы */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 22px;border-radius:11px;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 65%,var(--orange)));color:#0B1015;font-weight:600;font-size:14.5px;letter-spacing:.2px;transition:.2s;border:1px solid transparent;box-shadow:0 4px 18px color-mix(in srgb,var(--accent) 30%,transparent)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 26px color-mix(in srgb,var(--accent) 45%,transparent)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn:disabled{opacity:.4;pointer-events:none;box-shadow:none}
+.btn.ghost{background:var(--surface);color:var(--text);border-color:var(--line2);box-shadow:none}
+.btn.ghost:hover{border-color:var(--accent);box-shadow:0 0 16px color-mix(in srgb,var(--accent) 22%,transparent)}
+.btn.small{padding:8px 14px;font-size:13px;border-radius:9px}
+.btn.danger{background:linear-gradient(135deg,var(--red),var(--orange));color:#fff}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;border:1px solid var(--line2);background:var(--surface);font-family:var(--mono);font-size:11px;letter-spacing:.6px;color:var(--muted);transition:.18s}
+button.chip:hover{border-color:var(--accent);color:var(--text);transform:translateY(-1px)}
+button.chip.sel{background:color-mix(in srgb,var(--accent) 16%,transparent);border-color:var(--accent);color:var(--accent)}
+.chip .ic{width:14px;height:14px}
+.chips-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tag{display:inline-block;padding:3px 10px;border-radius:6px;font-family:var(--mono);font-size:10px;letter-spacing:1.2px;border:1px solid}
+.tag.ok{color:var(--green);border-color:color-mix(in srgb,var(--green) 50%,transparent);background:color-mix(in srgb,var(--green) 10%,transparent)}
+.tag.warn{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 50%,transparent);background:color-mix(in srgb,var(--amber) 10%,transparent)}
+.tag.bad{color:var(--red);border-color:color-mix(in srgb,var(--red) 50%,transparent);background:color-mix(in srgb,var(--red) 10%,transparent)}
+.tag.dim{color:var(--faint);border-color:var(--line2)}
+
+/* поднавигация урока */
+.subnav{position:sticky;top:var(--head-h);z-index:40;display:flex;gap:8px;overflow-x:auto;padding:12px 2px;margin:22px 0 4px;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);scrollbar-width:none}
+.subnav::-webkit-scrollbar{height:4px}
+.subnav a{flex:none;font-family:var(--mono);font-size:11px;letter-spacing:.8px;color:var(--muted);padding:7px 13px;border-radius:999px;border:1px solid var(--line);transition:.18s}
+.subnav a:hover{color:var(--text);border-color:var(--line2)}
+.subnav a.on{color:var(--accent);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+
+/* квиз */
+.quiz{margin-top:10px}
+.q-block{border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:14px;background:var(--surface);transition:border-color .3s}
+.q-block.solved{border-color:color-mix(in srgb,var(--green) 45%,transparent)}
+.q-title{font-weight:600;font-size:15.5px;margin-bottom:13px;display:flex;gap:10px}
+.q-title .qn{font-family:var(--mono);color:var(--accent);flex:none}
+.q-opts{display:grid;gap:8px}
+.q-opt{display:flex;align-items:center;gap:12px;text-align:left;padding:11px 14px;border-radius:10px;border:1px solid var(--line2);background:var(--bg2);font-size:14px;transition:.16s;color:#C6D2DE}
+.q-opt:hover{border-color:var(--accent);color:var(--text);transform:translateX(3px)}
+.q-opt .ql{font-family:var(--mono);font-size:11px;width:26px;height:26px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:7px;border:1px solid var(--line2);color:var(--faint)}
+.q-opt.right{border-color:var(--green);background:color-mix(in srgb,var(--green) 12%,transparent);color:var(--text)}
+.q-opt.right .ql{background:var(--green);color:#0B1015;border-color:var(--green)}
+.q-opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,transparent);animation:shake .35s}
+.q-opt.wrong .ql{background:var(--red);color:#fff;border-color:var(--red)}
+.q-opt:disabled{cursor:default;opacity:.75}
+.q-opt.right:disabled{opacity:1}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.q-expl{display:none;margin-top:12px;padding:11px 14px;border-radius:10px;background:color-mix(in srgb,var(--green) 8%,transparent);border:1px solid color-mix(in srgb,var(--green) 30%,transparent);font-size:13px;color:#BFF0D8}
+.q-block.solved .q-expl{display:block;animation:fadeUp .4s both}
+.q-hint{font-size:12px;color:var(--red);margin-top:8px;display:none;font-family:var(--mono)}
+.q-block.tried .q-hint{display:block}
+.q-block.solved .q-hint{display:none}
+
+/* завершение модуля */
+.finish-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:36px;padding:22px;border:1px dashed var(--line2);border-radius:var(--r);position:relative;background:var(--bg2)}
+.finish-row .fr-txt{flex:1;min-width:220px}
+.finish-row .fr-txt b{font-family:var(--disp);font-size:15px;letter-spacing:.5px;display:block;margin-bottom:3px}
+.finish-row .fr-txt span{color:var(--muted);font-size:13px}
+.stamp{display:inline-block;font-family:var(--disp);font-size:17px;letter-spacing:2px;color:var(--green);border:3px double var(--green);border-radius:8px;padding:8px 18px;transform:rotate(-5deg);text-transform:uppercase;box-shadow:0 0 20px color-mix(in srgb,var(--green) 35%,transparent),inset 0 0 14px color-mix(in srgb,var(--green) 15%,transparent)}
+.stamp.amber{color:var(--amber);border-color:var(--amber);box-shadow:0 0 20px color-mix(in srgb,var(--amber) 35%,transparent)}
+@keyframes stampIn{0%{opacity:0;transform:rotate(-5deg) scale(2.2)}60%{opacity:1;transform:rotate(-5deg) scale(.92)}100%{transform:rotate(-5deg) scale(1)}}
+.stamp.pop{animation:stampIn .45s cubic-bezier(.2,.9,.3,1.4) both}
+
+/* ============ ГЛАВНАЯ ============ */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;padding:14px 0 6px}
+.hero-title{font-size:clamp(30px,4.6vw,54px);line-height:1.08;text-transform:uppercase;margin:10px 0 16px;text-shadow:0 0 40px color-mix(in srgb,var(--amber) 25%,transparent)}
+.hero-title em{font-style:normal;color:var(--amber)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-art{position:relative;min-height:340px;display:flex;align-items:center;justify-content:center;will-change:transform}
+.hero-art svg{width:min(100%,430px);height:auto;filter:drop-shadow(0 20px 50px rgba(0,0,0,.5))}
+.spin-slow,.spin-fast{transform-origin:center;transform-box:fill-box}
+.spin-slow{animation:rot 16s linear infinite}
+.spin-fast{animation:rot 7s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.float-chip{position:absolute;font-family:var(--mono);font-size:10.5px;letter-spacing:1px;padding:6px 12px;border-radius:8px;background:color-mix(in srgb,var(--surface2) 88%,transparent);border:1px solid var(--line2);color:var(--amber);backdrop-filter:blur(4px);animation:floaty 5s ease-in-out infinite;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.float-chip.c2{color:var(--blue);animation-delay:-1.6s}
+.float-chip.c3{color:var(--green);animation-delay:-3.1s}
+.float-chip.c4{color:var(--cyan);animation-delay:-2.2s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:30px 0 8px}
+.stat{padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.stat b{font-family:var(--disp);font-size:26px;color:var(--accent);display:block;line-height:1.1}
+.stat span{font-family:var(--mono);font-size:10px;letter-spacing:1.4px;color:var(--faint);text-transform:uppercase}
+.steps-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.step-it{display:flex;gap:13px;padding:16px;border-radius:12px;border:1px solid var(--line);background:var(--bg2)}
+.step-it .n{font-family:var(--disp);font-size:22px;color:var(--accent);line-height:1}
+.step-it b{display:block;font-size:14px;margin-bottom:3px}
+.step-it span{font-size:12.5px;color:var(--muted);line-height:1.5}
+.mod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.mod-card{position:relative;display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(165deg,var(--surface),var(--bg2));text-align:left;transition:.22s;overflow:hidden}
+.mod-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--mc),transparent)}
+.mod-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--mc) 50%,var(--line));box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 24px color-mix(in srgb,var(--mc) 15%,transparent)}
+.mod-card .mc-top{display:flex;align-items:center;justify-content:space-between}
+.mod-card .mc-num{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:2px}
+.mod-card .ic{width:26px;height:26px;color:var(--mc)}
+.mod-card h3{font-size:16px;line-height:1.3;text-transform:uppercase}
+.mod-card p{font-size:13px;color:var(--muted);flex:1;line-height:1.55}
+.mod-card .mc-foot{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.8px}
+.mod-card .mc-go{color:var(--mc);display:flex;align-items:center;gap:5px;font-size:11px}
+.mod-card .mc-go .ic{width:14px;height:14px;transition:transform .2s}
+.mod-card:hover .mc-go .ic{transform:translateX(4px)}
+
+/* ============ АНАТОМИЯ / ТИПЫ / ДЕКОДЕР ============ */
+.anat{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.anat-svg-box{background:radial-gradient(circle at 50% 45%,#16202B,var(--bg2) 75%);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;align-items:center;justify-content:center}
+.anat-svg-box svg{width:100%;max-width:380px;height:auto}
+.part{cursor:pointer;transition:opacity .25s}
+.part .vis{transition:filter .25s}
+.part:hover .vis{filter:drop-shadow(0 0 6px var(--blue)) brightness(1.2)}
+.part.sel .vis{filter:drop-shadow(0 0 8px var(--amber)) brightness(1.25)}
+.anatomy-svg.has-sel .part:not(.sel){opacity:.4}
+.part-panel h3{font-size:19px;color:var(--amber);text-transform:uppercase;margin-bottom:8px}
+.part-panel .pp-tag{margin-bottom:12px}
+.part-panel p{font-size:14px;color:#C6D2DE;margin-bottom:10px}
+.part-panel .pp-def{font-size:13px;color:var(--muted);border-left:3px solid var(--red);padding-left:12px}
+.type-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.type-body{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:center;animation:fadeUp .35s both}
+.type-body .tb-svg{background:radial-gradient(circle at 50% 45%,#16202B,var(--bg2) 75%);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.type-body h3{font-size:17px;text-transform:uppercase;margin-bottom:4px}
+.type-body .tb-ex{font-family:var(--mono);font-size:12px;color:var(--amber);margin-bottom:10px}
+.type-body p{font-size:14px;color:#C6D2DE;margin-bottom:12px}
+.dec-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.dec-input{width:100%;font-family:var(--mono);font-size:26px;font-weight:700;letter-spacing:4px;padding:14px 18px;background:var(--bg);border:1px solid var(--line2);border-radius:12px;color:var(--amber);text-transform:uppercase;transition:.2s}
+.dec-input:focus{border-color:var(--amber);box-shadow:0 0 18px color-mix(in srgb,var(--amber) 25%,transparent);outline:none}
+.dec-break{font-family:var(--mono);font-size:30px;font-weight:700;letter-spacing:5px;margin:6px 0 14px;display:flex;flex-wrap:wrap;align-items:baseline}
+.dec-break span{position:relative;padding:0 1px}
+.dec-break .d-class{color:var(--amber)}.dec-break .d-type{color:var(--blue)}.dec-break .d-series{color:var(--green)}.dec-break .d-bore{color:var(--orange)}.dec-break .d-extra{color:var(--faint)}
+.dec-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:10.5px;font-family:var(--mono);color:var(--muted);margin-bottom:14px}
+.dec-legend i{width:9px;height:9px;border-radius:3px;display:inline-block;margin-right:5px}
+.dec-rows{display:grid;gap:8px}
+.dec-row{display:flex;justify-content:space-between;gap:14px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);font-size:13.5px}
+.dec-row span{color:var(--faint);font-family:var(--mono);font-size:11px;letter-spacing:1px;flex:none;padding-top:2px}
+.dec-row b{text-align:right;font-weight:500}
+.dec-err{color:var(--red);font-size:13px;font-family:var(--mono);padding:14px;border:1px dashed color-mix(in srgb,var(--red) 45%,transparent);border-radius:10px}
+.dec-example{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);margin-bottom:16px}
+
+/* калькулятор смазки */
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.field{margin-bottom:14px}
+.field label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:1.6px;color:var(--muted);text-transform:uppercase;margin-bottom:6px}
+.field input,.field select{width:100%;padding:11px 14px;background:var(--bg);border:1px solid var(--line2);border-radius:10px;font-family:var(--mono);font-size:15px;transition:.2s}
+.field input:focus,.field select:focus{border-color:var(--accent);outline:none;box-shadow:0 0 14px color-mix(in srgb,var(--accent) 22%,transparent)}
+.field select{cursor:pointer}
+.field select option{background:var(--surface)}
+.calc-out{padding:20px;border-radius:var(--r);border:1px solid color-mix(in srgb,var(--amber) 40%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--amber) 9%,var(--surface)),var(--bg2))}
+.calc-big{font-family:var(--disp);font-size:44px;color:var(--amber);line-height:1;text-shadow:0 0 26px rgba(255,176,32,.4)}
+.calc-big small{font-size:18px;color:var(--muted)}
+.fill-vis{height:16px;border-radius:8px;border:1px solid var(--line2);background:var(--bg);position:relative;overflow:hidden;margin:14px 0 6px}
+.fill-vis .zone{position:absolute;top:0;bottom:0;left:30%;width:20%;background:color-mix(in srgb,var(--green) 22%,transparent);border-left:1px dashed var(--green);border-right:1px dashed var(--green)}
+.fill-vis .lvl{position:absolute;top:0;bottom:0;left:0;background:linear-gradient(90deg,#7A5A16,var(--amber));transition:width .5s;border-radius:8px 0 0 8px}
+.err-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.err-card{display:flex;gap:12px;padding:15px;border-radius:12px;border:1px solid color-mix(in srgb,var(--red) 30%,var(--line));background:var(--bg2);font-size:13.5px}
+.err-card .ic{color:var(--red);margin-top:2px}
+.err-card b{display:block;margin-bottom:3px;font-size:14px}
+.err-card span{color:var(--muted)}
+
+/* последовательность */
+.seq-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.seq-col h4{font-family:var(--mono);font-size:11px;letter-spacing:1.8px;color:var(--muted);text-transform:uppercase;margin-bottom:10px;display:flex;justify-content:space-between}
+.seq-pool,.seq-picked{display:grid;gap:8px;min-height:120px;padding:12px;border:1px dashed var(--line2);border-radius:12px;background:var(--bg2);align-content:start}
+.seq-it{display:flex;gap:11px;align-items:center;text-align:left;padding:11px 13px;border-radius:10px;border:1px solid var(--line2);background:var(--surface);font-size:13.5px;transition:.16s;color:#C6D2DE;width:100%}
+.seq-it:hover{border-color:var(--orange);transform:translateX(3px);color:var(--text)}
+.seq-it .sn{font-family:var(--mono);font-size:11px;width:24px;height:24px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:7px;background:var(--bg);border:1px solid var(--line2);color:var(--orange)}
+.seq-it.ok{border-color:var(--green)}.seq-it.ok .sn{background:var(--green);color:#0B1015;border-color:var(--green)}
+.seq-it.bad{border-color:var(--red)}.seq-it.bad .sn{background:var(--red);color:#fff;border-color:var(--red)}
+.seq-result{margin-top:14px;font-size:14px}
+.mount-compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+.mc-box{border-radius:12px;border:1px solid;padding:16px;text-align:center}
+.mc-box.good{border-color:color-mix(in srgb,var(--green) 45%,transparent);background:color-mix(in srgb,var(--green) 6%,transparent)}
+.mc-box.bad{border-color:color-mix(in srgb,var(--red) 45%,transparent);background:color-mix(in srgb,var(--red) 6%,transparent)}
+.mc-box svg{width:100%;max-width:250px;height:auto;margin-bottom:8px}
+.mc-box b{font-family:var(--mono);font-size:12px;letter-spacing:1.5px;display:block;margin-bottom:4px}
+.mc-box.good b{color:var(--green)}.mc-box.bad b{color:var(--red)}
+.mc-box span{font-size:12.5px;color:var(--muted)}
+
+/* дефекты */
+.def-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.def-card{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden;transition:.2s;text-align:left;padding:0}
+.def-card:hover{border-color:color-mix(in srgb,var(--red) 45%,var(--line));transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.4)}
+.def-card .dc-head{padding:16px 16px 12px;display:block;width:100%}
+.def-card svg{width:100%;height:110px;display:block;margin-bottom:10px}
+.def-card h3{font-size:14px;text-transform:uppercase;line-height:1.3}
+.def-card .dc-num{font-family:var(--mono);font-size:9.5px;letter-spacing:2px;color:var(--faint);display:block;margin-bottom:6px}
+.def-card .dc-more{font-family:var(--mono);font-size:10px;color:var(--red);letter-spacing:1px;margin-top:8px;display:flex;align-items:center;gap:5px}
+.acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.2,.8,.2,1)}
+.def-card.open .acc-body{grid-template-rows:1fr}
+.acc-inner{overflow:hidden}
+.dc-details{padding:0 16px 16px;font-size:12.8px;line-height:1.55}
+.dc-details b{font-family:var(--mono);font-size:9.5px;letter-spacing:1.6px;color:var(--amber);display:block;margin:9px 0 3px}
+.dc-details p{color:var(--muted)}
+.def-card.open .dc-more .ic{transform:rotate(90deg)}
+.dc-more .ic{width:12px;height:12px;transition:.25s}
+
+/* ============ СТЕНД ============ */
+.bench{border:1px solid var(--line2);border-radius:16px;background:linear-gradient(170deg,#151E28,#0D1319);overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.bench-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--surface2)}
+.bench-head .bh-title{font-family:var(--disp);font-size:14px;letter-spacing:1px;text-transform:uppercase;display:flex;align-items:center;gap:9px}
+.bench-head .bh-title .ic{color:var(--red)}
+.lamp{width:12px;height:12px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);flex:none}
+.lamp.warn{background:var(--amber);box-shadow:0 0 10px var(--amber)}
+.lamp.alarm{background:var(--red);box-shadow:0 0 12px var(--red);animation:blink .5s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.status-pill{font-family:var(--mono);font-size:11px;letter-spacing:1.6px;padding:5px 13px;border-radius:999px;border:1px solid}
+.status-pill.norm{color:var(--green);border-color:var(--green);background:color-mix(in srgb,var(--green) 10%,transparent)}
+.status-pill.warn{color:var(--amber);border-color:var(--amber);background:color-mix(in srgb,var(--amber) 10%,transparent)}
+.status-pill.alarm{color:var(--red);border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent);animation:blink 1s steps(2) infinite}
+.bench-grid{display:grid;grid-template-columns:1.15fr .85fr}
+.bench-stage-wrap{padding:16px;border-right:1px solid var(--line)}
+.bench-stage{position:relative;height:330px;border-radius:12px;background:radial-gradient(circle at 50% 46%,#131C26,#0A0F14 78%);border:1px solid var(--line);overflow:hidden;transition:box-shadow .4s}
+.bench-stage.alarm{box-shadow:inset 0 0 60px rgba(255,77,94,.22)}
+.bench-stage.warn{box-shadow:inset 0 0 50px rgba(255,176,32,.14)}
+.bench-stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.bench-fail{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(8,10,14,.72);backdrop-filter:blur(2px);text-align:center;padding:20px;z-index:2}
+.bench-fail.show{display:flex;animation:fadeUp .4s both}
+.bench-fail b{font-family:var(--disp);font-size:20px;color:var(--red);letter-spacing:2px;text-shadow:0 0 24px rgba(255,77,94,.6)}
+.bench-fail span{font-size:13px;color:var(--muted);max-width:34ch}
+.stage-chip{position:absolute;left:12px;bottom:10px;font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.8px;z-index:1}
+.gauges{display:grid;grid-template-columns:auto 1fr;gap:14px;margin-top:14px;align-items:stretch}
+.g-temp{display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
+.g-temp svg{width:74px;height:74px;transform:rotate(-90deg)}
+.g-temp .gt-bg{stroke:var(--line);stroke-width:7;fill:none}
+.g-temp .gt-fg{stroke:var(--green);stroke-width:7;fill:none;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .25s linear,stroke .4s}
+.g-temp .gt-fg.warn{stroke:var(--amber)}.g-temp .gt-fg.alarm{stroke:var(--red)}
+.g-temp b{font-family:var(--disp);font-size:26px;line-height:1}
+.g-temp span{font-family:var(--mono);font-size:9.5px;letter-spacing:1.4px;color:var(--faint);display:block}
+.g-right{display:grid;gap:10px}
+.g-bar-box{padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
+.g-bar-box .gb-lbl{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:1.2px;color:var(--muted);margin-bottom:7px}
+.g-bar-box .gb-lbl b{color:var(--text);font-size:12px}
+.vib-track{position:relative;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--green) 0 23.3%,#B7D34A 23.3% 37.5%,var(--amber) 37.5% 59.2%,var(--red) 59.2% 100%);opacity:.9}
+.vib-needle{position:absolute;top:-4px;bottom:-4px;width:3px;background:#fff;border-radius:2px;box-shadow:0 0 8px #fff;left:0;transition:left .25s linear}
+.vib-scale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:8.5px;color:var(--faint);margin-top:5px}
+.wear-track{height:12px;border-radius:6px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.wear-fill{height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--red));transition:width .3s}
+.bench-panel{padding:16px 18px;display:flex;flex-direction:column;gap:2px}
+.bp-title{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--faint);text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.bp-title .ic{width:14px;height:14px;color:var(--accent)}
+.ctl{margin-bottom:11px}
+.ctl-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}
+.ctl-head label{font-size:12.5px;font-weight:500;color:#C6D2DE}
+.ctl-head output{font-family:var(--mono);font-size:12px;color:var(--accent);font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:4px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 55%,var(--line)),var(--line));border:1px solid var(--line2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF3D6,var(--accent) 65%);border:2px solid #0B1015;margin-top:-7px;box-shadow:0 0 10px color-mix(in srgb,var(--accent) 60%,transparent);transition:transform .15s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.2)}
+input[type=range]::-moz-range-track{height:6px;border-radius:4px;background:var(--line);border:1px solid var(--line2)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid #0B1015;box-shadow:0 0 10px color-mix(in srgb,var(--accent) 60%,transparent)}
+.bench-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.bench-log-wrap{border-top:1px solid var(--line);padding:12px 18px 16px}
+.bench-log{max-height:150px;overflow-y:auto;display:flex;flex-direction:column;gap:5px;padding-right:6px}
+.log-it{display:flex;gap:10px;font-family:var(--mono);font-size:11.5px;line-height:1.5;animation:fadeUp .3s both}
+.log-it .lt{color:var(--faint);flex:none}
+.log-it.info span{color:var(--muted)}.log-it.good span{color:var(--green)}.log-it.warn span{color:var(--amber)}.log-it.bad span{color:var(--red)}
+.preset-row{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px;border-bottom:1px solid var(--line);align-items:center}
+.preset-row>span{font-family:var(--mono);font-size:10px;letter-spacing:1.6px;color:var(--faint)}
+
+/* охрана труда */
+.ppe-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ppe{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);text-align:center}
+.ppe .ic{width:30px;height:30px;color:var(--green);margin-bottom:8px}
+.ppe b{display:block;font-size:13.5px;margin-bottom:4px}
+.ppe span{font-size:12px;color:var(--muted);line-height:1.5;display:block}
+.loto{counter-reset:loto;display:grid;gap:9px;margin:14px 0}
+.loto li{list-style:none;display:flex;gap:14px;align-items:flex-start;padding:13px 16px;border:1px solid var(--line);border-radius:11px;background:var(--bg2);counter-increment:loto;font-size:14px;color:#C6D2DE}
+.loto li::before{content:counter(loto,decimal-leading-zero);font-family:var(--disp);color:var(--green);font-size:17px;flex:none;line-height:1.4}
+.safe-list{display:grid;gap:8px;margin:14px 0}
+.safe-it{display:flex;align-items:center;gap:13px;text-align:left;padding:13px 15px;border-radius:11px;border:1px solid var(--line2);background:var(--surface);font-size:14px;transition:.18s;color:#C6D2DE;width:100%}
+.safe-it:hover{border-color:var(--green)}
+.safe-it .box{width:22px;height:22px;flex:none;border-radius:6px;border:2px solid var(--line2);display:flex;align-items:center;justify-content:center;transition:.18s;color:transparent}
+.safe-it.on{border-color:color-mix(in srgb,var(--green) 55%,transparent);background:color-mix(in srgb,var(--green) 7%,transparent);color:var(--text)}
+.safe-it.on .box{background:var(--green);border-color:var(--green);color:#0B1015}
+.safe-it .box .ic{width:14px;height:14px;stroke-width:3}
+.safe-done{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:16px}
+
+/* справочник */
+.search-box{position:relative;margin:16px 0 12px}
+.search-box .ic{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--faint)}
+.search-box input{width:100%;padding:14px 16px 14px 46px;background:var(--surface);border:1px solid var(--line2);border-radius:12px;font-size:15px;transition:.2s}
+.search-box input:focus{border-color:var(--cyan);outline:none;box-shadow:0 0 18px color-mix(in srgb,var(--cyan) 22%,transparent)}
+.gl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+.gl-card{padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface);animation:fadeUp .35s both}
+.gl-card h3{font-size:14.5px;text-transform:uppercase;margin-bottom:6px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.gl-card p{font-size:13px;color:var(--muted);line-height:1.6}
+.gl-cat{font-family:var(--mono);font-size:9px;letter-spacing:1.2px;padding:2px 8px;border-radius:5px;border:1px solid;flex:none}
+.empty{padding:36px;text-align:center;color:var(--faint);font-family:var(--mono);font-size:13px;border:1px dashed var(--line2);border-radius:12px;margin-top:14px}
+
+/* аттестация */
+.exam-shell{max-width:820px;margin:0 auto}
+.exam-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.exam-dots{display:flex;gap:6px;flex:1;flex-wrap:wrap}
+.edot{width:22px;height:8px;border-radius:4px;background:var(--line);transition:.3s}
+.edot.done{background:var(--gold)}
+.edot.cur{background:var(--text);box-shadow:0 0 8px var(--gold)}
+.exam-time{font-family:var(--mono);font-size:13px;color:var(--gold);display:flex;align-items:center;gap:7px}
+.exam-q{font-size:19px;font-weight:600;line-height:1.45;margin-bottom:18px}
+.exam-q .eqn{font-family:var(--mono);color:var(--gold);font-size:13px;display:block;margin-bottom:8px;letter-spacing:1.5px}
+.exam-opts{display:grid;gap:10px}
+.exam-opt{display:flex;gap:13px;align-items:center;text-align:left;padding:14px 16px;border-radius:12px;border:1px solid var(--line2);background:var(--surface);font-size:14.5px;transition:.16s;color:#C6D2DE}
+.exam-opt:hover{border-color:var(--gold);transform:translateX(4px);color:var(--text)}
+.exam-opt .ql{font-family:var(--mono);width:30px;height:30px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid var(--line2);color:var(--faint);font-size:12px}
+.exam-opt.sel{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent);color:var(--text)}
+.exam-opt.sel .ql{background:var(--gold);color:#0B1015;border-color:var(--gold)}
+.exam-nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+.score-ring{position:relative;width:150px;height:150px;flex:none}
+.score-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.score-ring .sr-bg{stroke:var(--line);stroke-width:9;fill:none}
+.score-ring .sr-fg{stroke:var(--gold);stroke-width:9;fill:none;stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)}
+.score-ring.pass .sr-fg{stroke:var(--green)}
+.score-ring.fail .sr-fg{stroke:var(--red)}
+.score-ring b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--disp);font-size:34px}
+.score-ring b small{font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:1.5px}
+.result-head{display:flex;gap:26px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.result-head h2{font-size:24px;text-transform:uppercase;margin-bottom:6px}
+.result-head p{color:var(--muted);font-size:14px}
+.review-it{border:1px solid var(--line);border-radius:12px;padding:15px 17px;margin-bottom:10px;background:var(--surface);font-size:13.5px}
+.review-it .ri-q{font-weight:600;font-size:14px;margin-bottom:8px;display:flex;gap:10px}
+.review-it .ri-q .ic{flex:none;margin-top:2px}
+.review-it.ok .ri-q .ic{color:var(--green)}
+.review-it.bad .ri-q .ic{color:var(--red)}
+.review-it .ri-a{color:var(--muted);margin-bottom:4px}
+.review-it .ri-a b{color:var(--green);font-weight:500}
+.review-it .ri-a s{color:var(--red);text-decoration-color:color-mix(in srgb,var(--red) 60%,transparent)}
+.review-it .ri-e{font-size:12.5px;color:var(--faint);border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+.cert-box{margin-top:26px;padding:22px;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:16px;background:linear-gradient(165deg,color-mix(in srgb,var(--gold) 7%,var(--surface)),var(--bg2))}
+.cert-box h3{font-size:17px;text-transform:uppercase;color:var(--gold);margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.cert-row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin:14px 0}
+.cert-row .field{flex:1;min-width:240px;margin:0}
+#certCanvas{width:100%;height:auto;border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.55);display:block;margin-top:14px}
+.burst{position:relative;height:0}
+.burst i{position:absolute;left:50%;top:0;width:9px;height:9px;border-radius:2px;animation:pop .9s cubic-bezier(.1,.8,.3,1) both}
+@keyframes pop{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--tx),var(--ty)) rotate(300deg);opacity:0}}
+
+/* тосты */
+.toasts{position:fixed;right:18px;bottom:18px;z-index:90;display:flex;flex-direction:column;gap:10px;max-width:min(380px,calc(100vw - 32px))}
+.toast{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:12px;background:var(--overlay);border:1px solid var(--line2);border-left:4px solid var(--blue);box-shadow:0 14px 40px rgba(0,0,0,.55);animation:toastIn .35s cubic-bezier(.2,.9,.3,1.2) both;font-size:13.5px;position:relative;overflow:hidden}
+.toast.good{border-left-color:var(--green)}.toast.good .ic{color:var(--green)}
+.toast.bad{border-left-color:var(--red)}.toast.bad .ic{color:var(--red)}
+.toast.warn{border-left-color:var(--amber)}.toast.warn .ic{color:var(--amber)}
+.toast.info .ic{color:var(--blue)}
+.toast span{flex:1}
+.toast .t-act{font-family:var(--mono);font-size:11px;letter-spacing:1px;color:var(--amber);border:1px solid color-mix(in srgb,var(--amber) 50%,transparent);padding:5px 11px;border-radius:8px;flex:none}
+.toast .t-act:hover{background:color-mix(in srgb,var(--amber) 15%,transparent)}
+.toast .t-x{color:var(--faint);flex:none;display:flex;padding:2px}
+.toast .t-x:hover{color:var(--text)}
+.toast .t-x .ic{width:14px;height:14px}
+.toast::after{content:"";position:absolute;left:0;bottom:0;height:2px;background:var(--line2);animation:tprog var(--tl,4.5s) linear both}
+@keyframes tprog{from{width:100%}to{width:0}}
+@keyframes toastIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+.toast.out{animation:toastOut .25s both}
+@keyframes toastOut{to{opacity:0;transform:translateX(40px)}}
+
+/* ============ АДАПТИВ ============ */
+@media (max-width:1080px){
+  .sidebar{transform:translateX(-102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);width:min(300px,84vw);box-shadow:30px 0 70px rgba(0,0,0,.5)}
+  .sidebar.open{transform:none}
+  main{margin-left:0}
+  .menu-btn{display:flex}
+  .wrap{padding:26px 20px 60px}
+  .hero{grid-template-columns:1fr;gap:10px}
+  .hero-art{min-height:280px;order:2}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .mod-grid{grid-template-columns:repeat(2,1fr)}
+  .bench-grid{grid-template-columns:1fr}
+  .bench-stage-wrap{border-right:none;border-bottom:1px solid var(--line)}
+  .def-grid{grid-template-columns:repeat(2,1fr)}
+  .steps-strip{grid-template-columns:1fr}
+  .ppe-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:680px){
+  .brand-sub{display:none}
+  .brand-title{font-size:12.5px}
+  .top-progress span{display:none}
+  .sound-lbl{display:none}
+  .grid2,.anat,.dec-grid,.calc-grid,.seq-grid,.type-body,.gl-grid,.mount-compare,.err-cards{grid-template-columns:1fr}
+  .mod-grid,.def-grid,.grid3{grid-template-columns:1fr}
+  .gauges{grid-template-columns:1fr}
+  .ppe-grid{grid-template-columns:1fr}
+  .page-title{font-size:24px}
+  .wrap{padding:20px 14px 56px}
+  .course-footer{padding:20px 16px 26px}
+  .bench-stage{height:270px}
+  .exam-nav{flex-direction:column-reverse}
+  .exam-nav .btn{width:100%}
+  .hero-cta .btn{flex:1;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body data-view="overview">
+
+<!-- SVG-спрайт иконок -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-logo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="5.7" r="1.5" fill="currentColor" stroke="none"/><circle cx="18.3" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="18.3" r="1.5" fill="currentColor" stroke="none"/><circle cx="5.7" cy="12" r="1.5" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h7a2 2 0 012 2v14a2 2 0 00-2-2H4z"/><path d="M20 4h-7a2 2 0 00-2 2v14a2 2 0 012-2h7z"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 01-13 0C5.5 10 12 3 12 3z"/><path d="M9 14.5a3 3 0 003 3"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 6.5a4.5 4.5 0 006 6l-8 8a2.1 2.1 0 01-3-3l8-8a4.5 4.5 0 00-6-6l3 3-3 3-3-3"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 14a8 8 0 1116 0"/><path d="M12 14l4-4"/><path d="M2 14h2M20 14h2M12 6v2"/><circle cx="12" cy="14" r="1.6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2h6v4H9z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol>
+    <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M4 19h16"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.3-5.6"/><path d="M20 3v4h-4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 17H2z"/><path d="M12 10v4.5M12 17.5v.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 3-4 5-4 10a4 4 0 008 0c0-2-1-3.5-1-3.5s3 1 3 4.5a6 6 0 01-12 0C6 8 11 7 12 3z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/><path d="M12 14.5v2"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5L17 21l-1.5-7.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M2 12h4l3-8 5 16 3-8h5"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M16 3l4 4-4 4M20 7H7M8 21l-4-4 4-4M4 17h13"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h13M21 18h-1"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="19" cy="18" r="2"/></symbol>
+    <symbol id="i-therm" viewBox="0 0 24 24"><path d="M10 4a2 2 0 014 0v9.5a4.5 4.5 0 11-4 0z"/><path d="M12 9v7"/></symbol>
+  </defs>
+</svg>
+
+<div class="bg" aria-hidden="true">
+  <div class="bg-grid"></div>
+  <div class="bg-glow g1"></div>
+  <div class="bg-glow g2"></div>
+  <div class="bg-grain"></div>
+</div>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" data-action="menu" aria-label="Открыть меню курса"><svg class="ic"><use href="#i-menu"/></svg></button>
+  <div class="brand">
+    <svg class="brand-logo ic" style="stroke-width:1.5"><use href="#i-logo"/></svg>
+    <div class="brand-txt">
+      <div class="brand-title">ПОДШИПНИКОВЫЕ УЗЛЫ</div>
+      <div class="brand-sub">ЭЛЕКТРОННЫЙ КУРС · СЛЕСАРЬ-РЕМОНТНИК</div>
+    </div>
+  </div>
+  <div class="top-spacer"></div>
+  <div class="top-progress" title="Общий прогресс курса">
+    <svg viewBox="0 0 24 24"><circle class="tr-bg" cx="12" cy="12" r="10"/><circle class="tr-fg" id="progRing" cx="12" cy="12" r="10"/></svg>
+    <div><b id="progPct">0%</b><span>ПРОГРЕСС</span></div>
+  </div>
+  <button class="icon-btn on" id="soundBtn" data-action="sound" aria-label="Выключить звук">
+    <svg class="ic" id="soundIco"><use href="#i-vol"/></svg><span class="sound-lbl" id="soundLbl">ЗВУК ВКЛ</span>
+  </button>
+</header>
+
+<div class="scrim" id="scrim" data-action="drawer-close"></div>
+
+<aside class="sidebar" id="sidebar" aria-label="Навигация по курсу">
+  <div class="side-label">НАВИГАЦИЯ</div>
+  <button class="nav-it" data-nav="overview"><span class="nav-num"><svg class="ic"><use href="#i-home"/></svg></span><span class="nav-txt">Обзор курса</span></button>
+  <div class="side-label">МОДУЛИ</div>
+  <button class="nav-it" data-nav="m1"><span class="nav-num">01</span><span class="nav-txt">Конструкция и типы<span class="nav-sub">анатомия · ГОСТ 3189</span></span><svg class="ic nav-check"><use href="#i-check"/></svg></button>
+  <button class="nav-it" data-nav="m2"><span class="nav-num">02</span><span class="nav-txt">Смазка узлов<span class="nav-sub">нормы · калькулятор</span></span><svg class="ic nav-check"><use href="#i-check"/></svg></button>
+  <button class="nav-it" data-nav="m3"><span class="nav-num">03</span><span class="nav-txt">Монтаж и демонтаж<span class="nav-sub">посадки · съёмники</span></span><svg class="ic nav-check"><use href="#i-check"/></svg></button>
+  <button class="nav-it" data-nav="m4"><span class="nav-num">04</span><span class="nav-txt">Диагностика и дефекты<span class="nav-sub">виртуальный стенд</span></span><svg class="ic nav-check"><use href="#i-check"/></svg></button>
+  <button class="nav-it" data-nav="m5"><span class="nav-num">05</span><span class="nav-txt">Охрана труда<span class="nav-sub">LOTO · чек-лист допуска</span></span><svg class="ic nav-check"><use href="#i-check"/></svg></button>
+  <div class="side-label">ПОД РУКОЙ</div>
+  <button class="nav-it" data-nav="ref"><span class="nav-num"><svg class="ic"><use href="#i-book"/></svg></span><span class="nav-txt">Справочник<span class="nav-sub">термины · неисправности</span></span></button>
+  <button class="nav-it" data-nav="exam"><span class="nav-num"><svg class="ic"><use href="#i-award"/></svg></span><span class="nav-txt">Итоговая аттестация<span class="nav-sub" id="examNavSub">12 вопросов · сертификат</span></span><svg class="ic nav-check"><use href="#i-check"/></svg></button>
+  <div class="side-foot">
+    <small>ГОТОВНОСТЬ К АТТЕСТАЦИИ</small>
+    <div class="side-bar"><i id="sideBarFill"></i></div>
+    <small id="sidePct">0% · 0 ИЗ 6 ЭТАПОВ</small>
+    <button class="reset-btn" data-action="reset-progress"><svg class="ic"><use href="#i-refresh"/></svg>Сбросить прогресс</button>
+  </div>
+</aside>
+
+<main>
+  <div class="wrap" id="view"></div>
+  <footer class="course-footer">
+    <div class="mono">УЧЕБНЫЙ КУРС · ПТО · 2026 · ВЕРСИЯ 1.0</div>
+    Материалы основаны на ГОСТ 3189-89, ГОСТ 520-2011, ISO 10816 и типовых технологических картах ремонтных служб.
+    При выполнении работ руководствуйтесь действующими инструкциями и технологическими картами вашего предприятия.
+  </footer>
+</main>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ================================================================
+   ЭЛЕКТРОННЫЙ КУРС «ОБСЛУЖИВАНИЕ ПОДШИПНИКОВЫХ УЗЛОВ»
+   ================================================================ */
+const $  = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
+const fmt2 = n => String(n).padStart(2,'0');
+const mmss = s => fmt2(Math.floor(s/60))+':'+fmt2(Math.floor(s%60));
+
+/* ---------------- СОСТОЯНИЕ ---------------- */
+const LS_KEY = 'bearing-course-v1';
+function freshState(){
+  return {
+    done:{m1:false,m2:false,m3:false,m4:false,m5:false},
+    quiz:{m1:{solved:[false,false,false]},m2:{solved:[false,false,false]},m3:{solved:[false,false,false]},m4:{solved:[false,false,false]},m5:{solved:[false,false,false]}},
+    task:{seq:false,safety:false},
+    exam:{attempts:0,best:0,passed:false,name:'',certId:''},
+    last:'overview', sound:true
+  };
+}
+let state = freshState();
+try{
+  const raw = localStorage.getItem(LS_KEY);
+  if(raw){
+    const p = JSON.parse(raw);
+    if(p && typeof p==='object'){
+      Object.assign(state.done, p.done||{});
+      for(const m of ['m1','m2','m3','m4','m5']){
+        if(p.quiz && p.quiz[m] && Array.isArray(p.quiz[m].solved))
+          state.quiz[m].solved = state.quiz[m].solved.map((v,i)=>!!p.quiz[m].solved[i]);
+      }
+      Object.assign(state.task, p.task||{});
+      Object.assign(state.exam, p.exam||{});
+      if(typeof p.last==='string') state.last=p.last;
+      state.sound = p.sound!==false;
+    }
+  }
+}catch(e){}
+function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
+function progressPct(){
+  const n = ['m1','m2','m3','m4','m5'].filter(m=>state.done[m]).length + (state.exam.passed?1:0);
+  return Math.round(n/6*100);
+}
+function firstUndone(){ return ['m1','m2','m3','m4','m5'].find(m=>!state.done[m]) || (state.exam.passed?'overview':'exam'); }
+
+/* ---------------- ЗВУК ---------------- */
+const AudioFX = {
+  ctx:null, master:null, humOsc:null, humGain:null, humFilter:null,
+  ensure(){
+    if(!this.ctx){
+      try{
+        const AC = window.AudioContext||window.webkitAudioContext;
+        if(!AC) return;
+        this.ctx = new AC();
+        this.master = this.ctx.createGain();
+        this.master.gain.value = state.sound?1:0;
+        this.master.connect(this.ctx.destination);
+      }catch(e){}
+    }
+    if(this.ctx && this.ctx.state==='suspended') this.ctx.resume().catch(()=>{});
+  },
+  tone(f,dur,type,vol,when){
+    if(!state.sound) return;
+    this.ensure(); if(!this.ctx) return;
+    try{
+      const t=this.ctx.currentTime+(when||0);
+      const o=this.ctx.createOscillator(), g=this.ctx.createGain();
+      o.type=type||'sine'; o.frequency.value=f;
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(vol||.08,t+.012);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+      o.connect(g); g.connect(this.master);
+      o.start(t); o.stop(t+dur+.05);
+    }catch(e){}
+  },
+  click(){ this.tone(1700,.05,'triangle',.035); },
+  good(){ this.tone(660,.1,'sine',.07); this.tone(880,.14,'sine',.07,.09); },
+  bad(){ this.tone(170,.16,'sawtooth',.06); this.tone(120,.2,'sawtooth',.05,.08); },
+  done(){ [523,659,784,1046].forEach((f,i)=>this.tone(f,.16,'sine',.06,i*.09)); },
+  alarm(){ this.tone(920,.08,'square',.045); this.tone(920,.08,'square',.045,.14); },
+  hum(rpm,on){
+    if(!this.ctx){ if(on) this.ensure(); if(!this.ctx) return; }
+    try{
+      if(!this.humOsc){
+        this.humOsc=this.ctx.createOscillator(); this.humOsc.type='sawtooth';
+        this.humFilter=this.ctx.createBiquadFilter(); this.humFilter.type='lowpass'; this.humFilter.frequency.value=320;
+        this.humGain=this.ctx.createGain(); this.humGain.gain.value=0;
+        this.humOsc.connect(this.humFilter); this.humFilter.connect(this.humGain); this.humGain.connect(this.master);
+        this.humOsc.start();
+      }
+      const t=this.ctx.currentTime;
+      this.humOsc.frequency.setTargetAtTime(46+rpm*.055,t,.15);
+      const target = (on&&state.sound) ? .012+clamp(rpm/3000,0,1)*.02 : 0;
+      this.humGain.gain.setTargetAtTime(target,t,.2);
+    }catch(e){}
+  },
+  setEnabled(v){
+    this.ensure();
+    if(this.master&&this.ctx) this.master.gain.setTargetAtTime(v?1:0,this.ctx.currentTime,.05);
+  }
+};
+document.addEventListener('pointerdown',()=>AudioFX.ensure(),{once:true});
+
+/* ---------------- ТОСТЫ ---------------- */
+function toast(msg,kind,action){
+  kind=kind||'info';
+  const box=$('#toasts');
+  while(box.children.length>=3) box.firstChild.remove();
+  const el=document.createElement('div');
+  el.className='toast '+kind;
+  const life=action?6500:4500;
+  el.style.setProperty('--tl',life+'ms');
+  const icons={good:'i-check',bad:'i-alert',warn:'i-alert',info:'i-info'};
+  el.innerHTML='<svg class="ic"><use href="#'+icons[kind]+'"/></svg><span>'+msg+'</span>'+
+    (action?'<button class="t-act">'+esc(action.label)+'</button>':'')+
+    '<button class="t-x" aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button>';
+  const kill=()=>{ el.classList.add('out'); setTimeout(()=>el.remove(),240); };
+  el.querySelector('.t-x').addEventListener('click',kill);
+  if(action) el.querySelector('.t-act').addEventListener('click',()=>{ action.fn(); kill(); });
+  box.appendChild(el);
+  setTimeout(()=>{ if(el.isConnected) kill(); },life);
+}
+
+/* ---------------- ЖИЗНЕННЫЙ ЦИКЛ ВИДОВ ---------------- */
+let cleanups=[];
+function onCleanup(fn){ cleanups.push(fn); }
+function runCleanups(){ cleanups.forEach(f=>{try{f()}catch(e){}}); cleanups=[]; }
+let bench=null, examRun=null;
+
+const VIEW_TITLES={overview:'Обзор курса',m1:'Конструкция и типы',m2:'Смазка узлов',m3:'Монтаж и демонтаж',m4:'Диагностика и дефекты',m5:'Охрана труда',ref:'Справочник',exam:'Итоговая аттестация'};
+
+function go(v){
+  if(!VIEW_TITLES[v]) v='overview';
+  runCleanups();
+  document.body.dataset.view=v;
+  $('#view').innerHTML = RENDER[v]();
+  if(BIND[v]) BIND[v]();
+  updateChrome();
+  closeDrawer();
+  window.scrollTo({top:0,behavior:'auto'});
+  if(['m1','m2','m3','m4','m5','ref'].includes(v)){ state.last=v; save(); }
+  initReveals();
+}
+function updateChrome(){
+  const p=progressPct();
+  $('#progRing').style.strokeDashoffset=(62.8*(1-p/100)).toFixed(1);
+  $('#progPct').textContent=p+'%';
+  $('#sideBarFill').style.width=p+'%';
+  const n=['m1','m2','m3','m4','m5'].filter(m=>state.done[m]).length+(state.exam.passed?1:0);
+  $('#sidePct').textContent=p+'% · '+n+' ИЗ 6 ЭТАПОВ';
+  $$('.nav-it').forEach(b=>{
+    const v=b.dataset.nav;
+    b.classList.toggle('active',v===document.body.dataset.view);
+    b.classList.toggle('done',!!state.done[v]||(v==='exam'&&state.exam.passed));
+    if(v===document.body.dataset.view) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
+  });
+  $('#examNavSub').textContent = state.exam.attempts>0 ? ('лучший: '+state.exam.best+'/12'+(state.exam.passed?' · пройдено':'')) : '12 вопросов · сертификат';
+  const sb=$('#soundBtn');
+  sb.classList.toggle('on',state.sound);
+  $('#soundIco').innerHTML='<use href="#'+(state.sound?'i-vol':'i-mute')+'"/>';
+  $('#soundLbl').textContent=state.sound?'ЗВУК ВКЛ':'ЗВУК ВЫКЛ';
+  sb.setAttribute('aria-label',state.sound?'Выключить звук':'Включить звук');
+}
+function closeDrawer(){ $('#sidebar').classList.remove('open'); $('#scrim').classList.remove('show'); }
+function initReveals(){
+  const els=$$('.reveal');
+  if(RM||!('IntersectionObserver' in window)){ els.forEach(e=>e.classList.add('in')); return; }
+  const io=new IntersectionObserver(en=>en.forEach(x=>{ if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);} }),{threshold:.1});
+  els.forEach(e=>io.observe(e));
+  onCleanup(()=>io.disconnect());
+}
+function initSpy(){
+  const links=$$('.subnav a'); if(!links.length) return;
+  const map={};
+  links.forEach(a=>{ const id=a.getAttribute('href').slice(1); const sec=document.getElementById(id); if(sec) map[id]=a; });
+  const io=new IntersectionObserver(en=>{
+    en.forEach(x=>{ if(x.isIntersecting){ links.forEach(l=>l.classList.remove('on')); if(map[x.target.id]) map[x.target.id].classList.add('on'); } });
+  },{rootMargin:'-30% 0px -60% 0px'});
+  Object.keys(map).forEach(id=>io.observe(document.getElementById(id)));
+  links.forEach(a=>a.addEventListener('click',()=>{ links.forEach(l=>l.classList.remove('on')); a.classList.add('on'); AudioFX.click(); }));
+  onCleanup(()=>io.disconnect());
+}
+
+/* ---------------- ОБЩИЕ ШАБЛОНЫ ---------------- */
+const icon=(id,cls)=>'<svg class="ic '+(cls||'')+'"><use href="#'+id+'"/></svg>';
+const note=(kind,title,text)=>'<div class="note '+kind+'">'+icon(kind==='danger'?'i-alert':kind==='warn'?'i-alert':kind==='tip'?'i-check':'i-info')+'<div><b>'+title+'</b>'+text+'</div></div>';
+const secHead=(idx,id,title)=>'<div class="sec-head" id="'+id+'"><span class="idx">'+idx+'</span><h2>'+title+'</h2></div>';
+function subnav(items){ return '<nav class="subnav">'+items.map((it,i)=>'<a href="#'+it[0]+'" class="'+(i===0?'on':'')+'">'+it[1]+'</a>').join('')+'</nav>'; }
+function lessonHead(num,title,lede,mins){
+  return '<div class="anim" style="--d:0"><div class="overline">МОДУЛЬ '+num+' · '+mins+' МИН</div>'+
+  '<h1 class="page-title">'+title+'</h1><p class="lede">'+lede+'</p></div>';
+}
+function finishRow(m,next,nextTitle){
+  const done=state.done[m];
+  return '<div class="finish-row reveal" id="finish-'+m+'">'+
+    '<div class="fr-txt"><b>'+(done?'МОДУЛЬ ИЗУЧЕН':'ЗАВЕРШЕНИЕ МОДУЛЯ')+'</b><span>'+(done?'Можно повторить материал или двигаться дальше.':'Отметьте модуль изученным — прогресс сохранится автоматически.')+'</span></div>'+
+    (done?'<span class="stamp">ИЗУЧЕНО ✓</span>':'')+
+    '<button class="btn '+(done?'ghost':'')+'" data-action="complete" data-m="'+m+'" data-next="'+next+'">'+
+    (done?'Дальше: '+nextTitle:'Завершить модуль')+icon('i-arrow')+'</button></div>';
+}
+
+/* ---------------- SVG-ГЕНЕРАТОР ПОДШИПНИКОВ ---------------- */
+function bearingSVG(type,size){
+  size=size||300; const c=size/2, R=size*.44;
+  const gid='g'+Math.random().toString(36).slice(2,8);
+  let defs='<defs><radialGradient id="'+gid+'s" cx="38%" cy="32%" r="80%"><stop offset="0%" stop-color="#8DA0B4"/><stop offset="55%" stop-color="#4E5E6E"/><stop offset="100%" stop-color="#28323E"/></radialGradient>'+
+    '<radialGradient id="'+gid+'b" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#EAF1F7"/><stop offset="55%" stop-color="#9FB2C4"/><stop offset="100%" stop-color="#3A4756"/></radialGradient></defs>';
+  if(type==='thrust'){
+    const w=size*.8, x0=c-w/2, bh=size*.09;
+    let balls='';
+    for(let i=0;i<6;i++){ const bx=x0+w*(i+.5)/6; balls+='<circle cx="'+bx+'" cy="'+c+'" r="'+bh*.62+'" fill="url(#'+gid+'b)"/>'; }
+    return '<svg viewBox="0 0 '+size+' '+size+'" width="'+size+'" height="'+size+'" role="img" aria-label="Упорный подшипник, вид сбоку">'+defs+
+      '<rect x="'+x0+'" y="'+(c-bh*1.9)+'" width="'+w+'" height="'+bh+'" rx="3" fill="url(#'+gid+'s)"/>'+
+      '<rect x="'+x0+'" y="'+(c+bh*.9)+'" width="'+w+'" height="'+bh+'" rx="3" fill="url(#'+gid+'s)"/>'+balls+
+      '<line x1="'+c+'" y1="'+(c-bh*3.2)+'" x2="'+c+'" y2="'+(c+bh*3.2)+'" stroke="#39E6D0" stroke-width="1" stroke-dasharray="5 5" opacity=".5"/></svg>';
+  }
+  const N = type==='roller'?10:9;
+  const orb=R*.62, er = type==='ball'?R*.13:R*.12;
+  let els='';
+  for(let i=0;i<N;i++){
+    const a=i*2*Math.PI/N, x=c+Math.cos(a)*orb, y=c+Math.sin(a)*orb, deg=a*180/Math.PI;
+    if(type==='ball') els+='<circle cx="'+x+'" cy="'+y+'" r="'+er+'" fill="url(#'+gid+'b)"/>';
+    else if(type==='roller') els+='<rect x="'+(x-R*.14)+'" y="'+(y-er*.65)+'" width="'+(R*.28)+'" height="'+(er*1.3)+'" rx="'+(er*.3)+'" fill="url(#'+gid+'b)" transform="rotate('+deg+' '+x+' '+y+')"/>';
+    else if(type==='conic') els+='<path d="M'+(x-R*.14)+' '+(y-er*.5)+' L'+(x+R*.14)+' '+(y-er*.8)+' L'+(x+R*.14)+' '+(y+er*.8)+' L'+(x-R*.14)+' '+(y+er*.5)+' Z" fill="url(#'+gid+'b)" transform="rotate('+deg+' '+x+' '+y+')"/>';
+    else els+='<path d="M'+(x-R*.14)+' '+(y-er*.55)+' Q'+x+' '+(y-er*.95)+' '+(x+R*.14)+' '+(y-er*.55)+' L'+(x+R*.14)+' '+(y+er*.55)+' Q'+x+' '+(y+er*.95)+' '+(x-R*.14)+' '+(y+er*.55)+' Z" fill="url(#'+gid+'b)" transform="rotate('+deg+' '+x+' '+y+')"/>';
+  }
+  let cage='';
+  for(let i=0;i<N;i++){
+    const a=(i+.5)*2*Math.PI/N, x=c+Math.cos(a)*orb, y=c+Math.sin(a)*orb, deg=a*180/Math.PI;
+    cage+='<rect x="'+(x-R*.035)+'" y="'+(y-R*.16)+'" width="'+(R*.07)+'" height="'+(R*.32)+'" rx="2" fill="#C9A24B" opacity=".75" transform="rotate('+deg+' '+x+' '+y+')"/>';
+  }
+  return '<svg viewBox="0 0 '+size+' '+size+'" width="'+size+'" height="'+size+'" role="img" aria-label="Подшипник, вид спереди">'+defs+
+    '<circle cx="'+c+'" cy="'+c+'" r="'+(orb)+'" stroke="#FFB020" stroke-width="'+(R*.34)+'" fill="none" opacity=".14"/>'+
+    '<circle cx="'+c+'" cy="'+c+'" r="'+(R*.9)+'" stroke="url(#'+gid+'s)" stroke-width="'+(R*.18)+'" fill="none"/>'+
+    '<circle cx="'+c+'" cy="'+c+'" r="'+(R*.35)+'" stroke="url(#'+gid+'s)" stroke-width="'+(R*.16)+'" fill="none"/>'+
+    '<circle cx="'+c+'" cy="'+c+'" r="'+(R*.24)+'" fill="#1A2430"/>'+cage+els+'</svg>';
+}
+
+/* ---------------- ДАННЫЕ: ТИПЫ / ДЕТАЛИ / ДЕКОДЕР ---------------- */
+const PARTS={
+  outer:{name:'Наружное кольцо',tag:'ПОСАДКА В КОРПУС: H7 / J7',role:'Воспринимает нагрузку от корпусной детали и передаёт её на тела качения. На наружной цилиндрической поверхности выполняется посадка в отверстие корпуса, на внутренней — дорожка качения.',def:'Типичные дефекты: проворот в корпусе при ослабленной посадке («провёртыш»), выкрашивание дорожки, коррозия посадочной поверхности.'},
+  inner:{name:'Внутреннее кольцо',tag:'ПОСАДКА НА ВАЛ: k6 / m6',role:'Насаживается на вал, обычно с натягом при вращающемся валу. На наружной поверхности — закалённая дорожка качения. Натог исключает проворот кольца и фреттинг на валу.',def:'Типичные дефекты: трещина от чрезмерного натяга, проворот с задиром вала, цвета побежалости после перегрева.'},
+  balls:{name:'Тела качения',tag:'ШАРИКИ · РОЛИКИ · ИГЛЫ',role:'Шарики или ролики из закалённой стали (HRC 60–65) катятся по дорожкам, заменяя трение скольжения трением качения. Именно они несут полную нагрузку узла.',def:'Типичные дефекты: усталостное выкрашивание, вдавливания (брикеллирование), абразивный износ, потеря блеска при недосмазке.'},
+  cage:{name:'Сепаратор',tag:'САМАЯ ХРУПКАЯ ДЕТАЛЬ',role:'Разделяет тела качения, удерживает их на равном шаге и направляет по дорожкам. Изготавливается из латуни, стали или полиамида. Не несёт рабочей нагрузки.',def:'Разрушается первым при ударах молотком через подшипник, перекосе и масляном голодании. Разрушение сепаратора → заклинивание узла.'},
+  race:{name:'Дорожки качения',tag:'ТВЁРДОСТЬ HRC 60–65',role:'Закалённые и шлифованные рабочие поверхности колец, по которым катятся тела качения. Качество дорожки определяет ресурс и шум узла.',def:'Контроль при разборке: шелушение, питтинг, риски, вдавливания с шагом тел качения, матовость. Дорожки не ремонтируются — подшипник меняют.'},
+  gap:{name:'Радиальный зазор',tag:'ГРУППЫ: C2 · N · C3 · C4',role:'Зазор между телами качения и дорожками. Группа C3 (увеличенный) — для горячих и плотно посаженных узлов электродвигателей; нормальная N — для общих условий.',def:'Мал зазор после монтажа с чрезмерным натягом → перегрев. Велик зазор из-за износа → люфт, вибрация, шум. Проверяется качанием и щупом.'}
+};
+const TYPES={
+  ball:{key:'ball',name:'Шариковый радиальный',ex:'205 · 6-205 · 308 (тип 0)',svg:'ball',desc:'Самый массовый тип. Держит радиальную нагрузку и умеренную осевую в обе стороны, допускает высокие обороты, дешёв и ремонтопригоден. Перекоса не прощает: более 10′ — кромочные напряжения.',chips:['Радиальная: да','Осевая: умеренная','Перекос: до 10′','Обороты: высокие']},
+  roller:{key:'roller',name:'Роликовый радиальный',ex:'2205 · NU 205 (тип 2)',svg:'roller',desc:'Короткие цилиндрические ролики дают линейный контакт — радиальная несущая способность в 1,5–2 раза выше шарикового того же габарита. Исполнение NU осевую нагрузку не держит вовсе. Крайне чувствителен к перекосу.',chips:['Радиальная: высокая','Осевая: нет (NU)','Перекос: до 4′','Обороты: средние']},
+  conic:{key:'conic',name:'Конический роликовый',ex:'7205 · 7310 (тип 7)',svg:'conic',desc:'Воспринимает одновременно большие радиальные и односторонние осевые нагрузки. Ставится парой «враспор» или «врастяжку», зазор регулируется осевым смещением колец — гайкой или прокладками.',chips:['Радиальная: высокая','Осевая: односторонняя','Регулируемый зазор','Ставится парой']},
+  self:{key:'self',name:'Сферический роликовый',ex:'3512 · 3612 (тип 3)',svg:'self',desc:'Двухрядный, с бочкообразными роликами и общей сферической дорожкой наружного кольца. Самоустанавливается: компенсирует перекос вала до 2–3°. Для тяжёлых нагрузок, длинных валов, опор конвейеров и дробилок.',chips:['Радиальная: очень высокая','Осевая: умеренная','Перекос: до 2–3°','Для тяжёлых узлов']},
+  thrust:{key:'thrust',name:'Упорный шариковый',ex:'8205 · 8310 (тип 8)',svg:'thrust',desc:'Подпятник: две плоские шайбы и ряд шариков между ними. Работает только на осевую нагрузку, радиальную не воспринимает совсем. Предельные обороты низкие — шарик проскальзывает по плоской шайбе.',chips:['Радиальная: нет','Осевая: только осевая','Обороты: низкие','Плоские шайбы']}
+};
+const GOST_TYPES={0:'шариковый радиальный',1:'шариковый радиальный сферический (двухрядный)',2:'роликовый радиальный с короткими цилиндрическими роликами',3:'роликовый радиальный сферический',4:'роликовый игольчатый / с длинными цилиндрическими роликами',5:'роликовый радиальный с витыми роликами',6:'шариковый радиально-упорный',7:'роликовый конический',8:'шариковый упорный (подпятник)',9:'роликовый упорный'};
+const GOST_TYPE_SVG={0:'ball',1:'ball',2:'roller',3:'self',4:'roller',5:'roller',6:'ball',7:'conic',8:'thrust',9:'thrust'};
+const GOST_SERIES={1:'особолёгкая',2:'лёгкая',3:'средняя',4:'тяжёлая',5:'лёгкая широкая',6:'средняя широкая'};
+const GOST_CLASS={0:'0 — нормальный',6:'6 — повышенный',5:'5 — высокий',4:'4 — особо высокий',2:'2 — особо точный',8:'8 — начальный'};
+
+function decodeBearing(raw){
+  const s=String(raw).trim().toUpperCase();
+  if(!s) return {empty:true};
+  const m=s.match(/^(?:(\d{1,2})\s*-\s*)?(\d{3,7})$/);
+  if(!m) return {error:true};
+  const cls=m[1]!==undefined?parseInt(m[1],10):0;
+  const b=m[2];
+  const boreCode=parseInt(b.slice(-2),10);
+  const series=parseInt(b[b.length-3],10);
+  const type=b.length>=4?parseInt(b[b.length-4],10):0;
+  const extra=b.length>4?b.slice(0,-4):'';
+  let bore;
+  if(boreCode===0) bore=10; else if(boreCode===1) bore=12; else if(boreCode===2) bore=15; else if(boreCode===3) bore=17; else bore=boreCode*5;
+  return {cls,b,series,type,extra,bore,boreCode};
+}
+
+/* ---------------- ДАННЫЕ: КВИЗЫ ---------------- */
+const QUIZ={
+  m1:[
+    {q:'Какая деталь подшипника разрушается первой, если при монтаже бить молотком прямо по кольцу?',o:['Наружное кольцо','Сепаратор','Вал','Корпус'],a:1,e:'Ударная волна идёт через тела качения, а сепаратор — самая хрупкая деталь: он не рассчитан на нагрузку и деформируется или лопается.'},
+    {q:'Подшипник 7310 по ГОСТ 3189-89. Диаметр отверстия под вал?',o:['10 мм','31 мм','50 мм','73 мм'],a:2,e:'Две последние цифры (10) — код отверстия: для кодов от 04 и выше диаметр = код × 5 = 50 мм.'},
+    {q:'Какой тип подшипника компенсирует перекос вала до 2–3°?',o:['Цилиндрический роликовый NU','Сферический роликовый двухрядный','Упорный шариковый','Конический однорядный'],a:1,e:'У сферического роликового (тип 3) общая сферическая дорожка наружного кольца — внутренний комплект поворачивается вместе с валом.'}
+  ],
+  m2:[
+    {q:'Сколько консистентной смазки закладывают в свободный объём подшипникового узла?',o:['100% — чем больше, тем лучше','30–50% свободного объёма','5–10%, тонкий слой','80–90%'],a:1,e:'Норма — 30–50% (тихоходные узлы до 65%). Переполнение вызывает перемешивание смазки и перегрев узла.'},
+    {q:'До какого уровня наливают масло в картер узла при жидкой смазке?',o:['До полного погружения подшипника','До центра нижнего тела качения','Ниже нижней дорожки на 10 мм','До верха наружного кольца'],a:1,e:'Уровень — центр нижнего тела качения. Выше — вспенивание и перегрев, ниже — масляное голодание.'},
+    {q:'Можно ли долить Литол-24 в узел, где осталась смазка на кальциевой основе (солидол)?',o:['Да, они полностью совместимы','Да, если долить не более 10%','Нет: старую смазку удаляют, узел промывают','Да, при температуре ниже 60°C'],a:2,e:'Смешивание разных загустителей разрушает структуру смазки: она вытекает или каменеет. Полная промывка и свежая закладка.'}
+  ],
+  m3:[
+    {q:'На какое кольцо прикладывают усилие при запрессовке подшипника НА ВАЛ?',o:['На наружное кольцо','На внутреннее кольцо','Через тела качения — так ровнее','На сепаратор'],a:1,e:'Усилие — только на запрессовываемое кольцо (на вал → внутреннее), через монтажную втулку. Иначе тела качения вдавятся в дорожки — брикеллирование.'},
+    {q:'Максимальная температура нагрева подшипника при горячей посадке?',o:['60°C','120°C','200°C','300°C'],a:1,e:'Рабочий нагрев 80–100°C, предел 120°C: выше начинается отпуск закалённой стали и потеря твёрдости дорожек.'},
+    {q:'За какое кольцо цепляют лапы съёмника при демонтаже подшипника С ВАЛА?',o:['За наружное','За внутреннее (запрессованное)','За сепаратор','За любое — без разницы'],a:1,e:'Съёмное усилие — на кольцо с натягом. Потянете за наружное — усилие пойдёт через тела качения и убьёт подшипник (если он planned к повторной установке) и повредит дорожки.'}
+  ],
+  m4:[
+    {q:'Ровный гул узла сменился высоким свистом. Наиболее вероятная причина?',o:['Избыток смазки','Недостаток смазки','Ослабли болты крышки','Нормальный приработочный шум'],a:1,e:'Свист — классический признак масляного голодания: металл трётся о металл. Проверьте дозу и каналы подачи, дозаправьте по норме.'},
+    {q:'Виброскорость опоры средней машины — 8 мм/с по ISO 10816. Ваша оценка?',o:['Отличное состояние','Допустимо, наблюдаем','Ограниченно допустимо','Недопустимо: останов и разборка'],a:3,e:'Зоны ISO 10816: до 2,8 — хорошо; 2,8–4,5 — допустимо; 4,5–7,1 — ограниченно; свыше 7,1 мм/с — недопустимо, эксплуатация запрещена.'},
+    {q:'На кольцах снятого подшипника — соломенно-синие цвета побежалости. Что делать?',o:['Промыть и поставить обратно','Заменить: перегрев снял твёрдость','Полировать дорожки шкуркой','Добавить смазки и наблюдать'],a:1,e:'Цвета побежалости — след нагрева выше 200–300°C. Закалка отпущена, твёрдость потеряна: дорожки сомнутся за считанные часы. Только замена + поиск причины перегрева.'}
+  ],
+  m5:[
+    {q:'Первое действие перед началом обслуживания подшипникового узла механизма с электроприводом?',o:['Снять крышку узла','Отключить и заблокировать привод (LOTO)','Промыть узел керосином','Замерить люфт вала'],a:1,e:'Сначала — снятие и блокировка энергии: автомат off, замок, плакат, проверка отсутствия напряжения. Внезапный пуск во время работы калечит.'},
+    {q:'Какой плакат вывешивают на отключённом пусковом устройстве?',o:['«Стой! Напряжение»','«Не включать! Работают люди»','«Осторожно! Опасность»','«Заземлено»'],a:1,e:'Запрещающий плакат «Не включать! Работают люди» — на приводе ключа/автомата, вместе с личным замком исполнителя.'},
+    {q:'Почему у вращающихся валов запрещена одежда со свисающими концами?',o:['Мешает точности замеров','Захватывается вращающимися частями','Пачкается смазкой','Требование дресс-кода'],a:1,e:'Свисающий рукав, тросик или тряпка наматываются на вал за доли секунды — травма тяжелейшая. Застёгнутая спецодежда, без перчаток у открытого вращения.'}
+  ]
+};
+const EXAM=[
+  {q:'Норма заполнения свободного объёма узла консистентной смазкой:',o:['100%','30–50%','5–10%','80–90%'],a:1,e:'30–50% свободного объёма; тихоходные узлы — до 65%. Переполнение → перемешивание → перегрев.'},
+  {q:'Усилие запрессовки подшипника на вал прикладывается:',o:['К наружному кольцу','К внутреннему кольцу','Через тела качения','К сепаратору'],a:1,e:'Только на запрессовываемое кольцо через монтажную втулку: на вал — внутреннее, в корпус — наружное.'},
+  {q:'Предельная температура нагрева подшипника при горячей посадке:',o:['60°C','120°C','200°C','300°C'],a:1,e:'Нагревают до 80–100°C, не выше 120°C — иначе отпуск стали и потеря твёрдости.'},
+  {q:'Подшипник 6-308: диаметр отверстия под вал равен:',o:['8 мм','30 мм','40 мм','80 мм'],a:2,e:'Код отверстия 08 × 5 = 40 мм. «6-» — класс точности 6, «3» — средняя серия.'},
+  {q:'Высокий свист из работающего узла чаще всего означает:',o:['Избыток смазки','Недостаток смазки','Норму','Ослабление крепежа'],a:1,e:'Свист — масляное голодание. Удары и щелчки — выкрашивание, хруст — загрязнение.'},
+  {q:'Виброскорость 8 мм/с на опоре средней машины (ISO 10816) — это:',o:['Хорошо','Допустимо','Ограниченно допустимо','Недопустимо, останов'],a:3,e:'Свыше 7,1 мм/с — зона D, эксплуатация недопустима: останов, диагностика, ремонт.'},
+  {q:'Лапы съёмника при демонтаже подшипника с вала захватывают:',o:['Наружное кольцо','Внутреннее кольцо','Тела качения','Сепаратор'],a:1,e:'Усилие — на кольцо с натягом (внутреннее). Через тела качения передавать усилие запрещено.'},
+  {q:'Равномерные вдавливания на дорожке с шагом тел качения — это:',o:['Выкрашивание','Брикеллирование','Коррозия','Фреттинг'],a:1,e:'Брикеллирование: ударная нагрузка через тела качения — неправильный монтаж или удары по валу в работе.'},
+  {q:'Перекос вала до 2–3° компенсирует подшипник:',o:['NU (цилиндрический)','Сферический роликовый','Упорный','Конический однорядный'],a:1,e:'Двухрядный сферический роликовый (тип 3) самоустанавливается благодаря сферической дорожке наружного кольца.'},
+  {q:'Уровень масла в картере подшипникового узла:',o:['Полное погружение','До центра нижнего тела качения','Ниже дорожки на 10 мм','До верха кольца'],a:1,e:'Центр нижнего тела качения. Выше — вспенивание и нагрев, ниже — голодание.'},
+  {q:'Соломенно-синие цвета побежалости на кольцах означают:',o:['Нормальную работу','Перегрев: твёрдость потеряна, замена','Коррозию','Заводское покрытие'],a:1,e:'Цвета побежалости появляются при 200–300°C: закалка отпущена. Подшипник — в утиль, причину перегрева — найти.'},
+  {q:'Первый шаг перед обслуживанием узла механизма с электроприводом:',o:['Снять крышку','Отключить и заблокировать энергию','Промыть узел','Замерить люфт'],a:1,e:'LOTO: отключить, навесить замок и плакат «Не включать! Работают люди», проверить отсутствие напряжения.'}
+];
+const LETTERS=['А','Б','В','Г'];
+
+/* ---------------- ДАННЫЕ: СПРАВОЧНИК ---------------- */
+const GLOSSARY=[
+  {t:'Подшипник качения',c:'Конструкция',d:'Опора вала, в которой трение скольжения заменено трением качения: кольца, тела качения и сепаратор. Подбирается по нагрузке, оборотам и условиям среды.'},
+  {t:'Дорожка качения',c:'Конструкция',d:'Закалённая шлифованная рабочая поверхность кольца (HRC 60–65), по которой катятся тела качения. Повреждённые дорожки не ремонтируются.'},
+  {t:'Сепаратор',c:'Конструкция',d:'Деталь, разделяющая тела качения и удерживающая их на равном шаге. Латунь, сталь, полиамид. Самая уязвимая деталь при ударах и голодании.'},
+  {t:'Радиальный зазор',c:'Конструкция',d:'Зазор между телами качения и дорожками в радиальном направлении. Чрезмерный натяг при посадке уменьшает зазор и греет узел.'},
+  {t:'Группа зазора C3',c:'Конструкция',d:'Увеличенный радиальный зазор. Штатный выбор для электродвигателей и горячих узлов с плотными посадками. Группы: C2 < N < C3 < C4.'},
+  {t:'Посадка с натягом',c:'Монтаж',d:'Посадка, при которой вал больше отверстия (k6, m6). Кольцо с натягом не проворачивается. Монтаж — прессом или нагревом, не молотком.'},
+  {t:'Монтажная втулка',c:'Монтаж',d:'Оправка-труба, передающая усилие запрессовки строго на нужное кольцо. Торец втулки — ровный, упор — в кольцо с натягом.'},
+  {t:'Съёмник',c:'Монтаж',d:'Инструмент для демонтажа: двух-/трёхлапый или гидравлический. Лапы захватывают запрессованное кольцо, винт упирается в торец вала.'},
+  {t:'Индукционный нагреватель',c:'Монтаж',d:'Нагревает кольцо с натягом токами индукции за минуты, равномерно и чисто, с автоматическим размагничиванием. Замена масляной ванны.'},
+  {t:'Брикеллирование',c:'Дефекты',d:'Пластические вдавливания на дорожках с шагом тел качения от ударной нагрузки: удары при монтаже через тела качения или удары по валу в работе.'},
+  {t:'Выкрашивание (спаллинг)',c:'Дефекты',d:'Усталостное шелушение дорожек и тел качения: питтинг растёт в язвы. Признаки — ударный шум, рост вибрации. Подшипник подлежит замене.'},
+  {t:'Фреттинг-коррозия',c:'Дефекты',d:'Микроизнос в контакте при вибрации без вращения (ложное брикеллирование, рыжие пятна на посадке). Лечение: натяг, фиксация вала при перевозке.'},
+  {t:'Цвета побежалости',c:'Дефекты',d:'Соломенные, бурые, фиолетовые, синие оксидные плёнки при 200–300°C. Верный признак перегрева и потери твёрдости — подшипник менять.'},
+  {t:'Консистентная смазка',c:'Смазка',d:'Загуститель + базовое масло + присадки. Литол-24 (литиевая), солидол (кальциевая), ЦИАТИМ. Разные загустители смешивать нельзя.'},
+  {t:'Пенетрация / NLGI',c:'Смазка',d:'Мера густоты смазки: глубина погружения конуса. Класс NLGI 2 — «мягкая мазь», NLGI 3 — плотная (Литол-24). Чем выше обороты, тем мягче смазка.'},
+  {t:'Пресс-маслёнка',c:'Смазка',d:'Штатный штуцер для дозаправки шприцем. Перед шприцеванием протереть: иначе песок с носика поедет прямо на дорожки.'},
+  {t:'Виброскорость',c:'Диагностика',d:'СКЗ скорости вибрации, мм/с — главный параметр ISO 10816 для машин 15–75 кВт. Тренд роста важнее разового значения.'},
+  {t:'Стетоскоп механика',c:'Диагностика',d:'Прослушивание корпуса опоры: щуп-отвёртка или электронный стетоскоп. Ровный гул — норма, свист — голодание, удары — выкрашивание, хруст — грязь.'}
+];
+const GL_CATS={'Конструкция':'var(--blue)','Смазка':'var(--amber)','Дефекты':'var(--red)','Монтаж':'var(--orange)','Диагностика':'var(--cyan)'};
+const TROUBLES=[
+  {s:'Нагрев выше 80°C',cat:'heat',c:'Избыток смазки; чрезмерный натяг; перекос; недостаточный зазор (не та группа)',a:'Проверить дозу (30–50%), посадки по техкарте, центровку; для горячих узлов — зазор C3'},
+  {s:'Высокий свист',cat:'noise',c:'Недостаток смазки, забитые каналы подачи',a:'Дозаправить по норме, прочистить каналы и пресс-маслёнку'},
+  {s:'Удары, щелчки, гул с периодом',cat:'noise',c:'Выкрашивание дорожек или тел качения',a:'Останов, замена подшипника, анализ нагрузок и посадок'},
+  {s:'Хруст, шуршание',cat:'noise',c:'Абразив в смазке, разрушенные уплотнения',a:'Промывка узла, замена уплотнений и смазки, поиск источника грязи'},
+  {s:'Рост вибрации выше 4,5 мм/с',cat:'vib',c:'Перекос, дисбаланс, износ, ослабление крепежа',a:'Замер по ISO 10816, центровка, протяжка, при росте выше 7,1 — останов'},
+  {s:'Увеличенный люфт вала',cat:'play',c:'Износ дорожек и тел качения, проворот кольца, разбитая посадка',a:'Замена подшипника; замер вала и корпуса микрометром/нутромером, восстановление посадки'},
+  {s:'Течь смазки из-под крышки',cat:'grease',c:'Переполнение узла, изношенное уплотнение, перегрев',a:'Нормировать дозу, заменить уплотнение, устранить перегрев'}
+];
+
+/* ================================================================
+   РЕНДЕРЫ ВИДОВ
+   ================================================================ */
+const RENDER={}, BIND={};
+
+/* ---------------- ОБЗОР ---------------- */
+RENDER.overview=function(){
+  const p=progressPct();
+  const nd=['m1','m2','m3','m4','m5'].filter(m=>state.done[m]).length;
+  const started = nd>0||state.exam.attempts>0;
+  const target=firstUndone();
+  const resumeLbl = started ? (target==='exam'?'Продолжить: аттестация':target==='overview'?'Курс завершён — к аттестации':'Продолжить: модуль '+target[1]) : 'Начать обучение';
+  const mods=[
+    ['m1','i-gear','var(--blue)','Конструкция и типы','Кольца, тела качения, сепаратор. Интерактивная анатомия и расшифровка обозначений по ГОСТ 3189-89.','4 раздела · 20 мин'],
+    ['m2','i-drop','var(--amber)','Смазка узлов','Нормы закладки, совместимость смазок, уровень масла. Калькулятор дозы дозаправки для вашего узла.','4 раздела · 15 мин'],
+    ['m3','i-wrench','var(--orange)','Монтаж и демонтаж','Посадки, холодная и горячая посадка, работа съёмником. Практика: соберите верную последовательность.','5 разделов · 20 мин'],
+    ['m4','i-activity','var(--red)','Диагностика и дефекты','Температура, шум, вибрация по ISO 10816, галерея дефектов и виртуальный стенд с живыми приборами.','4 раздела · 25 мин'],
+    ['m5','i-shield','var(--green)','Охрана труда','СИЗ, блокировка энергии LOTO, нагрев и пресс. Чек-лист допуска к работе со штампом.','4 раздела · 10 мин'],
+    ['exam','i-award','var(--gold)','Итоговая аттестация','12 вопросов по всем модулям. Порог — 10 верных. При успехе — именным сертификат с выгрузкой PNG.','12 вопросов · 15 мин']
+  ];
+  return `
+  <section class="hero">
+    <div>
+      <div class="overline anim" style="--d:0">ПРОФЕССИЯ 18452 · СЛЕСАРЬ-РЕМОНТНИК · ПОВЫШЕНИЕ КВАЛИФИКАЦИИ</div>
+      <h1 class="hero-title anim" style="--d:1">Обслуживание<br><em>подшипниковых</em> узлов</h1>
+      <p class="lede anim" style="--d:2">Полный практический цикл: от чтения маркировки до виртуального стенда, где вы своими руками доведёте узел до аварии — безопасно, на экране. Теория, тренажёры, самопроверки и аттестация с сертификатом.</p>
+      <div class="hero-meta anim" style="--d:3">
+        <span class="chip">${icon('i-book')}6 ЭТАПОВ</span>
+        <span class="chip">${icon('i-clock')}≈ 105 МИН</span>
+        <span class="chip">${icon('i-sliders')}ЖИВОЙ СТЕНД</span>
+        <span class="chip">${icon('i-award')}СЕРТИФИКАТ</span>
+      </div>
+      <div class="hero-cta anim" style="--d:4">
+        <button class="btn" data-nav="${target}">${icon('i-play')}${resumeLbl}</button>
+        <button class="btn ghost" data-nav="ref">${icon('i-book')}Справочник</button>
+      </div>
+    </div>
+    <div class="hero-art anim" style="--d:2" id="heroArt">
+      ${heroBearingSVG()}
+      <span class="float-chip" style="top:6%;left:4%">6-205 · C3</span>
+      <span class="float-chip c2" style="top:14%;right:0">ГОСТ 3189-89</span>
+      <span class="float-chip c3" style="bottom:16%;left:0">ЛИТОЛ-24 · 40%</span>
+      <span class="float-chip c4" style="bottom:5%;right:6%">n = 1500 об/мин</span>
+    </div>
+  </section>
+  <div class="stats-row reveal">
+    <div class="stat"><b>${p}%</b><span>Общий прогресс</span></div>
+    <div class="stat"><b>${nd}/5</b><span>Модулей изучено</span></div>
+    <div class="stat"><b>${state.exam.attempts?state.exam.best+'/12':'—'}</b><span>Лучший результат</span></div>
+    <div class="stat"><b style="color:${state.exam.passed?'var(--green)':'var(--faint)'}">${state.exam.passed?'ЕСТЬ':'НЕТ'}</b><span>Допуск / сертификат</span></div>
+  </div>
+  <div class="hazard reveal"></div>
+  <section class="sec reveal">
+    ${secHead('01','how','Как проходит обучение')}
+    <div class="steps-strip">
+      <div class="step-it"><span class="n">1</span><div><b>Изучите теорию</b><span>Короткие блоки с чертежами, таблицами и предупреждениями из практики ремонтных служб.</span></div></div>
+      <div class="step-it"><span class="n">2</span><div><b>Выполните практики</b><span>Декодер маркировки, калькулятор смазки, порядок монтажа, стенд диагностики, чек-лист допуска.</span></div></div>
+      <div class="step-it"><span class="n">3</span><div><b>Сдайте аттестацию</b><span>12 вопросов, порог 10 верных. Именной сертификат скачивается картинкой для личного дела.</span></div></div>
+    </div>
+  </section>
+  <section class="sec reveal">
+    ${secHead('02','program','Программа курса')}
+    <div class="mod-grid">
+      ${mods.map(m=>{
+        const done = m[0]==='exam'?state.exam.passed:state.done[m[0]];
+        return `<button class="mod-card" style="--mc:${m[2]}" data-nav="${m[0]}">
+          <div class="mc-top"><span class="mc-num">${m[0]==='exam'?'ФИНАЛ':'МОДУЛЬ '+m[0][1]}</span>${icon(m[1])}</div>
+          <h3>${m[3]}</h3><p>${m[4]}</p>
+          <div class="mc-foot"><span>${m[5]}</span><span class="mc-go">${done?'ИЗУЧЕНО ✓':'ОТКРЫТЬ'} ${icon('i-arrow')}</span></div>
+        </button>`;
+      }).join('')}
+    </div>
+  </section>`;
+};
+function heroBearingSVG(){
+  const c=260,R=170,orb=112;
+  let balls='',pockets='';
+  for(let i=0;i<8;i++){
+    const a=i*Math.PI/4,x=c+Math.cos(a)*orb,y=c+Math.sin(a)*orb;
+    balls+=`<circle cx="${x}" cy="${y}" r="17" fill="url(#hb)"/>`;
+    const b=(i+.5)*Math.PI/4,px=c+Math.cos(b)*orb,py=c+Math.sin(b)*orb;
+    pockets+=`<rect x="${px-5}" y="${py-26}" width="10" height="52" rx="3" fill="#C9A24B" opacity=".8" transform="rotate(${b*180/Math.PI} ${px} ${py})"/>`;
+  }
+  return `<svg viewBox="0 0 520 520" role="img" aria-label="Чертёж шарикового подшипника 6-205">
+    <defs>
+      <radialGradient id="hs" cx="38%" cy="30%" r="80%"><stop offset="0%" stop-color="#93A7BB"/><stop offset="55%" stop-color="#4E5E6E"/><stop offset="100%" stop-color="#242E39"/></radialGradient>
+      <radialGradient id="hb" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#EDF3F9"/><stop offset="55%" stop-color="#9FB2C4"/><stop offset="100%" stop-color="#39434F"/></radialGradient>
+      <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#39E6D0"/></marker>
+    </defs>
+    <line x1="260" y1="30" x2="260" y2="490" stroke="#39E6D0" stroke-width="1" stroke-dasharray="7 6" opacity=".35"/>
+    <line x1="30" y1="260" x2="490" y2="260" stroke="#39E6D0" stroke-width="1" stroke-dasharray="7 6" opacity=".35"/>
+    <circle cx="260" cy="260" r="112" stroke="#FFB020" stroke-width="56" fill="none" opacity=".13"/>
+    <circle cx="260" cy="260" r="152" stroke="url(#hs)" stroke-width="30" fill="none"/>
+    <circle cx="260" cy="260" r="167" stroke="#0B1015" stroke-width="1.5" fill="none"/>
+    <circle cx="260" cy="260" r="137" stroke="#0B1015" stroke-width="1.5" fill="none"/>
+    <g class="spin-slow">${pockets}${balls}</g>
+    <g class="spin-fast">
+      <circle cx="260" cy="260" r="69" stroke="url(#hs)" stroke-width="28" fill="none"/>
+      <circle cx="260" cy="260" r="44" fill="#1B2530"/>
+      <rect x="252" y="212" width="16" height="14" fill="#0B1015"/>
+      <circle cx="260" cy="260" r="4" fill="#39E6D0" opacity=".7"/>
+    </g>
+    <line x1="93" y1="470" x2="427" y2="470" stroke="#39E6D0" stroke-width="1.4" marker-start="url(#arr)" marker-end="url(#arr)"/>
+    <line x1="93" y1="440" x2="93" y2="480" stroke="#39E6D0" stroke-width="1" opacity=".5"/>
+    <line x1="427" y1="440" x2="427" y2="480" stroke="#39E6D0" stroke-width="1" opacity=".5"/>
+    <text x="260" y="462" text-anchor="middle" fill="#39E6D0" font-family="JetBrains Mono,monospace" font-size="15">Ø52 (D)</text>
+    <line x1="216" y1="316" x2="304" y2="316" stroke="#FFB020" stroke-width="1.3" marker-start="url(#arr)" marker-end="url(#arr)" opacity=".9"/>
+    <text x="260" y="336" text-anchor="middle" fill="#FFB020" font-family="JetBrains Mono,monospace" font-size="13">Ø25 (d)</text>
+    <text x="260" y="52" text-anchor="middle" fill="#5E7186" font-family="JetBrains Mono,monospace" font-size="12" letter-spacing="3">РАЗРЕЗ A–A · М 2:1</text>
+  </svg>`;
+}
+BIND.overview=function(){
+  const art=$('#heroArt');
+  if(art&&!RM){
+    let tick=false;
+    const onScroll=()=>{ if(tick)return; tick=true; requestAnimationFrame(()=>{ tick=false; if(document.body.dataset.view==='overview') art.style.transform='translateY('+clamp(window.scrollY*.06,0,40)+'px)'; }); };
+    window.addEventListener('scroll',onScroll,{passive:true});
+    onCleanup(()=>window.removeEventListener('scroll',onScroll));
+  }
+};
+
+/* ---------------- КВИЗ-ДВИЖОК ---------------- */
+function quizHTML(m){
+  const qs=QUIZ[m], st=state.quiz[m];
+  const solved=st.solved.filter(Boolean).length;
+  return `<div class="quiz" id="quiz-${m}">
+    <div class="chips-row" style="margin-bottom:14px"><span class="chip sel" id="qchip-${m}">${icon('i-target')}САМОПРОВЕРКА: ${solved}/${qs.length}</span></div>
+    ${qs.map((q,qi)=>{
+      const ok=st.solved[qi];
+      return `<div class="q-block ${ok?'solved':''}" data-qb="${qi}">
+        <div class="q-title"><span class="qn">В${qi+1}</span><span>${q.q}</span></div>
+        <div class="q-opts">${q.o.map((o,oi)=>`<button class="q-opt ${ok&&oi===q.a?'right':''}" data-action="quizopt" data-m="${m}" data-q="${qi}" data-o="${oi}" ${ok?'disabled':''}><span class="ql">${LETTERS[oi]}</span><span>${o}</span></button>`).join('')}</div>
+        <div class="q-hint">// неверно — подумайте ещё, верный вариант остаётся</div>
+        <div class="q-expl"><b style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px">ПОЧЕМУ:</b> ${q.e}</div>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+function handleQuizOpt(btn){
+  const m=btn.dataset.m, qi=+btn.dataset.q, oi=+btn.dataset.o;
+  const st=state.quiz[m];
+  if(st.solved[qi]) return;
+  const block=btn.closest('.q-block');
+  const q=QUIZ[m][qi];
+  if(oi===q.a){
+    st.solved[qi]=true; save();
+    block.classList.add('solved'); block.classList.remove('tried');
+    block.querySelectorAll('.q-opt').forEach(b=>{ b.disabled=true; b.classList.remove('wrong'); });
+    btn.classList.add('right');
+    AudioFX.good();
+    const n=st.solved.filter(Boolean).length;
+    const chip=$('#qchip-'+m);
+    if(chip) chip.innerHTML=icon('i-target')+'САМОПРОВЕРКА: '+n+'/'+QUIZ[m].length;
+    if(n===QUIZ[m].length){ toast('Самопроверка модуля '+m[1]+' пройдена полностью','good'); AudioFX.done(); }
+  }else{
+    block.classList.add('tried');
+    btn.classList.remove('wrong'); void btn.offsetWidth; btn.classList.add('wrong');
+    AudioFX.bad();
+  }
+}
+
+/* ---------------- МОДУЛЬ 1 ---------------- */
+RENDER.m1=function(){
+  return `
+  ${lessonHead('01','Конструкция и типы подшипников','Прежде чем обслуживать узел — научитесь видеть его насквозь: что за чем стоит, как называется и что означает каждая цифра клейма.',20)}
+  ${subnav([['s-anat','Конструкция'],['s-types','Типы'],['s-mark','Маркировка ГОСТ'],['s-quiz','Самопроверка']])}
+  <section class="sec reveal" id="s-anat">
+    ${secHead('1.1','h-anat','Анатомия узла — нажмите на деталь')}
+    <p class="txt">Подшипниковый узел — это не только подшипник: вал, корпус, крышки, уплотнения и смазка работают как одна система. Но сердце узла — четыре детали подшипника качения. <b>Кликните по детали на чертеже</b> или выберите её кнопкой.</p>
+    <div class="anat">
+      <div class="anat-svg-box">${anatomySVG()}</div>
+      <div class="card part-panel">
+        <div class="chips-row" style="margin-top:0">${Object.keys(PARTS).map(k=>`<button class="chip" data-action="part" data-part="${k}">${PARTS[k].name}</button>`).join('')}</div>
+        <div id="partPanel"></div>
+      </div>
+    </div>
+    ${note('info','СБОРКА УЗЛА','В типовой опоре электродвигателя: вал → внутреннее кольцо (натяг m6) → тела качения → наружное кольцо (H7) → щит → крышка с лабиринтом. Одна фиксирующая опора держит вал осевого, вторая плавающая — компенсирует тепловое удлинение вала.')}
+  </section>
+  <section class="sec reveal" id="s-types">
+    ${secHead('1.2','h-types','Пять типов, которые закрывают 95% ремонтов')}
+    <div class="type-tabs">${Object.values(TYPES).map((t,i)=>`<button class="chip ${i===0?'sel':''}" data-action="typetab" data-t="${t.key}">${t.name}</button>`).join('')}</div>
+    <div class="card"><div class="type-body" id="typeBody"></div></div>
+    ${note('warn','ПРАВИЛО ПОДБОРА','Заменяя подшипник, сверяйте не только номер: группа зазора (C3!), класс точности, исполнение уплотнений (2RS, ZZ) и сепаратор. «Такой же по размеру» — не значит «такой же».')}
+  </section>
+  <section class="sec reveal" id="s-mark">
+    ${secHead('1.3','h-mark','Читаем клеймо: ГОСТ 3189-89')}
+    <p class="txt">Обозначение на кольце — это паспорт подшипника. Справа налево: <b>две последние цифры</b> — код отверстия, <b>третья</b> — серия диаметров, <b>четвёртая</b> — тип. Через дефис слева — класс точности.</p>
+    <div class="dec-example">
+      <div class="dec-break" style="margin:0"><span class="d-class">6-</span><span class="d-type">2</span><span class="d-series">0</span><span class="d-bore">5</span></div>
+      <div style="font-size:13px;color:var(--muted)">Пример разбора: <b class="mono" style="color:var(--amber)">6-</b> класс точности 6 · <b class="mono" style="color:var(--blue)">2</b>… стоп: у «205» тип 0 (шариковый радиальный, ноль не пишут), <b class="mono" style="color:var(--blue)">2</b> — лёгкая серия, <b class="mono" style="color:var(--orange)">05</b> — отверстие 25 мм. Попробуйте сами ↓</div>
+    </div>
+    <div class="dec-grid">
+      <div class="card">
+        <div class="field"><label>Обозначение подшипника</label><input class="dec-input" id="decInput" value="6-205" maxlength="12" spellcheck="false" autocomplete="off" aria-label="Обозначение подшипника"></div>
+        <div class="chips-row">${['205','6-205','7310','3512','8205','180205'].map(v=>`<button class="chip" data-action="exchip" data-v="${v}">${v}</button>`).join('')}</div>
+        <div class="dec-legend">
+          <span><i style="background:var(--amber)"></i>класс</span>
+          <span><i style="background:var(--faint)"></i>модификация</span>
+          <span><i style="background:var(--blue)"></i>тип</span>
+          <span><i style="background:var(--green)"></i>серия</span>
+          <span><i style="background:var(--orange)"></i>отверстие</span>
+        </div>
+        <p style="font-size:12.5px;color:var(--faint)">Коды отверстия: 00→10 мм, 01→12, 02→15, 03→17; от 04 и выше — код × 5 мм. Буквенные суффиксы (А, Е, Л…) — конструктивные особенности, в базовом разборе опускаются.</p>
+      </div>
+      <div id="decOut"></div>
+    </div>
+  </section>
+  <section class="sec reveal" id="s-quiz">
+    ${secHead('1.4','h-quiz','Проверь себя')}
+    ${quizHTML('m1')}
+  </section>
+  ${finishRow('m1','m2','Смазка узлов')}`;
+};
+function anatomySVG(){
+  const c=180,orb=110;
+  let balls='',bridges='';
+  for(let i=0;i<8;i++){
+    const a=i*Math.PI/4,x=c+Math.cos(a)*orb,y=c+Math.sin(a)*orb;
+    balls+=`<circle class="vis" cx="${x}" cy="${y}" r="16" fill="url(#ab)"/>`;
+    const b=(i+.5)*Math.PI/4,px=c+Math.cos(b)*orb,py=c+Math.sin(b)*orb;
+    bridges+=`<rect class="vis" x="${px-4}" y="${py-23}" width="8" height="46" rx="3" fill="#C9A24B" transform="rotate(${b*180/Math.PI} ${px} ${py})"/>`;
+  }
+  return `<svg class="anatomy-svg has-sel" id="anatomySvg" viewBox="0 0 360 360" role="img" aria-label="Интерактивная схема подшипника">
+    <defs><radialGradient id="as" cx="38%" cy="30%" r="80%"><stop offset="0%" stop-color="#93A7BB"/><stop offset="55%" stop-color="#4E5E6E"/><stop offset="100%" stop-color="#242E39"/></radialGradient>
+    <radialGradient id="ab" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#EDF3F9"/><stop offset="55%" stop-color="#9FB2C4"/><stop offset="100%" stop-color="#39434F"/></radialGradient></defs>
+    <line x1="180" y1="14" x2="180" y2="346" stroke="#39E6D0" stroke-width="1" stroke-dasharray="6 6" opacity=".3"/>
+    <line x1="14" y1="180" x2="346" y2="180" stroke="#39E6D0" stroke-width="1" stroke-dasharray="6 6" opacity=".3"/>
+    <circle cx="180" cy="180" r="110" stroke="#FFB020" stroke-width="42" fill="none" opacity=".12"/>
+    <g class="part" data-action="part" data-part="gap" tabindex="-1"><circle cx="180" cy="180" r="110" stroke="rgba(0,0,0,0)" stroke-width="44" fill="none" style="pointer-events:stroke"/><circle class="vis" cx="180" cy="180" r="127" stroke="#FFB020" stroke-width="1" stroke-dasharray="3 5" fill="none" opacity=".8"/><circle class="vis" cx="180" cy="180" r="93" stroke="#FFB020" stroke-width="1" stroke-dasharray="3 5" fill="none" opacity=".8"/></g>
+    <g class="part" data-action="part" data-part="outer"><circle cx="180" cy="180" r="150" stroke="rgba(0,0,0,0)" stroke-width="30" fill="none" style="pointer-events:stroke"/><circle class="vis" cx="180" cy="180" r="150" stroke="url(#as)" stroke-width="26" fill="none"/><circle class="vis" cx="180" cy="180" r="163" stroke="#0B1015" stroke-width="1.4" fill="none"/><circle class="vis" cx="180" cy="180" r="137" stroke="#0B1015" stroke-width="1.4" fill="none"/></g>
+    <g class="part" data-action="part" data-part="race"><circle cx="180" cy="180" r="136" stroke="rgba(0,0,0,0)" stroke-width="9" fill="none" style="pointer-events:stroke"/><circle cx="180" cy="180" r="84" stroke="rgba(0,0,0,0)" stroke-width="9" fill="none" style="pointer-events:stroke"/><circle class="vis" cx="180" cy="180" r="136" stroke="#39E6D0" stroke-width="2" fill="none" opacity=".85"/><circle class="vis" cx="180" cy="180" r="84" stroke="#39E6D0" stroke-width="2" fill="none" opacity=".85"/></g>
+    <g class="part" data-action="part" data-part="cage"><circle class="vis" cx="180" cy="180" r="128" stroke="#C9A24B" stroke-width="1.6" fill="none" opacity=".6"/><circle class="vis" cx="180" cy="180" r="92" stroke="#C9A24B" stroke-width="1.6" fill="none" opacity=".6"/>${bridges}</g>
+    <g class="part" data-action="part" data-part="balls">${balls}</g>
+    <g class="part" data-action="part" data-part="inner"><circle cx="180" cy="180" r="70" stroke="rgba(0,0,0,0)" stroke-width="30" fill="none" style="pointer-events:stroke"/><circle class="vis" cx="180" cy="180" r="70" stroke="url(#as)" stroke-width="26" fill="none"/><circle class="vis" cx="180" cy="180" r="45" fill="#1B2530"/><rect class="vis" x="173" y="139" width="14" height="12" fill="#0B1015"/></g>
+    <text x="180" y="352" text-anchor="middle" fill="#5E7186" font-family="JetBrains Mono,monospace" font-size="10" letter-spacing="2">ШАРИКОВЫЙ РАДИАЛЬНЫЙ · ТИП 0</text>
+  </svg>`;
+}
+function renderPart(key){
+  const p=PARTS[key]; if(!p) return;
+  $('#partPanel').innerHTML=`<h3>${p.name}</h3><div class="pp-tag"><span class="tag warn">${p.tag}</span></div><p>${p.role}</p><div class="pp-def"><b style="color:var(--red)">Дефекты: </b>${p.def}</div>`;
+  $$('#anatomySvg .part').forEach(g=>g.classList.toggle('sel',g.dataset.part===key));
+  $$('.part-panel .chip[data-part]').forEach(c=>c.classList.toggle('sel',c.dataset.part===key));
+}
+function renderType(key){
+  const t=TYPES[key]; if(!t) return;
+  $$('.type-tabs .chip').forEach(c=>c.classList.toggle('sel',c.dataset.t===key));
+  $('#typeBody').innerHTML=`<div class="tb-svg">${bearingSVG(t.svg,280)}</div>
+    <div><h3>${t.name}</h3><div class="tb-ex">${t.ex}</div><p>${t.desc}</p>
+    <div class="chips-row" style="margin:0">${t.chips.map(c=>`<span class="chip">${c}</span>`).join('')}</div></div>`;
+}
+function renderDecode(){
+  const inp=$('#decInput'), out=$('#decOut');
+  if(!inp||!out) return;
+  const r=decodeBearing(inp.value);
+  if(r.empty){ out.innerHTML='<div class="dec-err">// введите обозначение, например 6-205</div>'; return; }
+  if(r.error){ out.innerHTML='<div class="dec-err">// не похоже на обозначение ГОСТ 3189-89.<br>Формат: [класс-]цифры, например 205, 6-205, 7310.</div>'; return; }
+  const typeName=GOST_TYPES[r.type]||('тип '+r.type);
+  const seriesName=GOST_SERIES[r.series]||('серия диаметров '+r.series);
+  const clsName=GOST_CLASS[r.cls]||('класс точности '+r.cls);
+  const typeDigit = r.b.length>=4 ? r.b[r.b.length-4] : null;
+  out.innerHTML=`<div class="card">
+    <div class="dec-break">${r.cls!==0||inp.value.includes('-')?`<span class="d-class">${r.cls}-</span>`:''}${r.extra?`<span class="d-extra">${r.extra}</span>`:''}${typeDigit!==null?`<span class="d-type">${typeDigit}</span>`:'<span class="d-type" style="opacity:.35">0</span>'}<span class="d-series">${r.b[r.b.length-3]}</span><span class="d-bore">${r.b.slice(-2)}</span></div>
+    <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap">
+      <div style="flex:none">${bearingSVG(GOST_TYPE_SVG[r.type]||'ball',110)}</div>
+      <div class="dec-rows" style="flex:1;min-width:220px">
+        <div class="dec-row"><span>ТИП</span><b>${typeName}${typeDigit===null?' (0 в обозначении опускается)':''}</b></div>
+        <div class="dec-row"><span>СЕРИЯ</span><b>${seriesName}</b></div>
+        <div class="dec-row"><span>ОТВЕРСТИЕ</span><b>d = ${r.bore} мм ${r.boreCode>=4?'(код '+fmt2(r.boreCode)+' × 5)':'(особый код '+fmt2(r.boreCode)+')'}</b></div>
+        <div class="dec-row"><span>ТОЧНОСТЬ</span><b>${clsName}</b></div>
+        ${r.extra?`<div class="dec-row"><span>ПРЕФИКС</span><b>«${r.extra}» — конструктивная модификация (например, 180… — с уплотнениями)</b></div>`:''}
+      </div>
+    </div>
+  </div>`;
+}
+BIND.m1=function(){
+  renderPart('balls'); renderType('ball'); renderDecode();
+  $('#decInput').addEventListener('input',renderDecode);
+  initSpy();
+};
+
+/* ---------------- МОДУЛЬ 2 ---------------- */
+RENDER.m2=function(){
+  return `
+  ${lessonHead('02','Смазка подшипниковых узлов','До 80% преждевременных отказов подшипников — это ошибки смазки: не та, не столько, не тогда. Модуль, который окупается сразу.',15)}
+  ${subnav([['s-why','Зачем и сколько'],['s-greases','Виды смазок'],['s-calc','Калькулятор'],['s-err','Ошибки'],['s-quiz2','Самопроверка']])}
+  <section class="sec reveal" id="s-why">
+    ${secHead('2.1','h-why','Четыре работы смазки и золотое правило 30–50%')}
+    <ul class="list">
+      <li><b>Разделяет поверхности.</b> Плёнка в десятые доли микрона не даёт металлу тереться о металл в зоне контакта.</li>
+      <li><b>Отводит тепло</b> из зоны качения (жидкая смазка — активнее).</li>
+      <li><b>Защищает от коррозии</b> и <b>герметизирует</b> зазор от пыли и влаги.</li>
+    </ul>
+    <div class="card" style="max-width:640px">
+      <div class="overline" style="margin-bottom:8px">ЗАПОЛНЕНИЕ СВОБОДНОГО ОБЪЁМА УЗЛА</div>
+      <div class="fill-vis" style="height:22px"><div class="zone"></div><div class="lvl" style="width:42%"></div></div>
+      <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:var(--faint)"><span>0%</span><span style="color:var(--green)">30–50% — НОРМА</span><span>100%</span></div>
+      <p style="font-size:13.5px;color:var(--muted);margin-top:12px">Тихоходные узлы (до ~500 об/мин) — допустимо до 65%. Выше 70% смазка непрерывно перемешивается телами качения, не успевает остывать и узел «варится» изнутри.</p>
+    </div>
+    ${note('warn','ЖИДКАЯ СМАZКА','Уровень масла в картере — до центра нижнего тела качения при остановленной машине. Полное погружение → вспенивание, перегрев и течь через уплотнения.')}
+  </section>
+  <section class="sec reveal" id="s-greases">
+    ${secHead('2.2','h-greases','Отечественные смазки: что и куда')}
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>Смазка</th><th>Загуститель</th><th>Температура</th><th>Где применять</th></tr></thead>
+      <tbody>
+        <tr><td>Литол-24</td><td class="mono">литиевый</td><td class="mono">−40…+120°C</td><td>Универсальная: подшипники электродвигателей, насосов, ступиц,general узлы до 3000 об/мин</td></tr>
+        <tr><td>Солидол Ж</td><td class="mono">кальциевый</td><td class="mono">−25…+65°C</td><td>Тихоходные открытые узлы, шкворни, червячные пары. Вымывается водой — не для влажных горячих мест</td></tr>
+        <tr><td>ЦИАТИМ-201</td><td class="mono">литиевый</td><td class="mono">−60…+90°C</td><td>Малонагруженные приборные и морозостойкие узлы. Механически нестабилен на высоких оборотах</td></tr>
+        <tr><td>ЦИАТИМ-221</td><td class="mono">комплексный Ca</td><td class="mono">−60…+150°C</td><td>Высокооборотные подшипники электрических машин и приборов, где Литол уже «плывёт»</td></tr>
+        <tr><td>ШРУС-4</td><td class="mono">литиевый + MoS₂</td><td class="mono">−40…+120°C</td><td>Тяжелонагруженные шарниры и шлицы. В высокоскоростные подшипники не закладывают</td></tr>
+      </tbody>
+    </table></div>
+    ${note('danger','НЕ СМЕШИВАТЬ','Литиевую смазку с кальциевой (Литол + солидол) смешивать нельзя: структура разрушается, смесь вытекает или каменеет. При смене смазки — полная разборка, промывка уайт-спиритом, просушка, свежая закладка.')}
+  </section>
+  <section class="sec reveal" id="s-calc">
+    ${secHead('2.3','h-calc','Калькулятор дозы дозаправки')}
+    <p class="txt">Практическая формула дозаправки: <b class="mono" style="color:var(--amber)">G = 0,005 × D × B</b> граммов, где D — наружный диаметр, B — ширина подшипника, мм. Для 205 (52×15): ≈ 3,9 г — это чайная ложка без горки, а не «полшприца от души».</p>
+    <div class="calc-grid">
+      <div class="card">
+        <div class="grid2" style="gap:12px">
+          <div class="field"><label>D — наружный Ø, мм</label><input id="gcD" type="number" min="20" max="600" value="52" inputmode="numeric"></div>
+          <div class="field"><label>B — ширина, мм</label><input id="gcB" type="number" min="5" max="200" value="15" inputmode="numeric"></div>
+        </div>
+        <div class="field"><label>n — обороты вала, об/мин</label><input id="gcN" type="number" min="0" max="12000" value="1500" inputmode="numeric"></div>
+        <div class="field" style="margin-bottom:0"><label>Условия эксплуатации</label><select id="gcCond">
+          <option value="1">Нормальный цех: чисто, до +40°C</option>
+          <option value="0.5">Пыль / вибрация / улица</option>
+          <option value="0.5">Горячая зона: рядом печь, пар</option>
+          <option value="0.25">Пыль + жарко + круглосуточно</option>
+        </select></div>
+      </div>
+      <div class="calc-out" id="gcOut"></div>
+    </div>
+  </section>
+  <section class="sec reveal" id="s-err">
+    ${secHead('2.4','h-err','Пять ошибок, за которые узел мстит перегревом')}
+    <div class="err-cards">
+      ${[
+        ['Переполнение «с запасом»','Смазка перемешивается и греется сильнее трения. Температура растёт после каждой «заботливой» дозаправки.'],
+        ['Смешивание разных смазок','Загустители конфликтуют: смесь вытекла — узел сухой через неделю.'],
+        ['Грязный носик шприца','Песок с пресс-маслёнки едет прямо на дорожки. Протрите штуцер и носик шприца перед каждой закачкой.'],
+        ['Вскрытие «вечных» 2RS/ZZ','Закрытые подшипники смазаны на весь ресурс. Ковырять уплотнение — занести грязь и убить узел.'],
+        ['Дозаправка на горячем ходу без регламента','Горячий узел сначала проверяют пирометром и слушают, а не качают шприц вслепую.']
+      ].map(e=>`<div class="err-card">${icon('i-alert')}<div><b>${e[0]}</b><span>${e[1]}</span></div></div>`).join('')}
+    </div>
+    ${note('tip','ПРИЁМ ИЗ ПРАКТИКИ','После дозаправки запишите дату и дозу в журнал узла. Через месяц тренд температуры покажет, помогла ли смазка или причина глубже — в посадках и центровке.')}
+  </section>
+  <section class="sec reveal" id="s-quiz2">
+    ${secHead('2.5','h-quiz2','Проверь себя')}
+    ${quizHTML('m2')}
+  </section>
+  ${finishRow('m2','m3','Монтаж и демонтаж')}`;
+};
+function renderCalc(){
+  const D=clamp(parseFloat($('#gcD').value)||0,0,600);
+  const B=clamp(parseFloat($('#gcB').value)||0,0,200);
+  const n=clamp(parseFloat($('#gcN').value)||0,0,12000);
+  const k=parseFloat($('#gcCond').value)||1;
+  const out=$('#gcOut');
+  if(D<20||B<5){ out.innerHTML='<div class="dec-err">// укажите реальные D (от 20 мм) и B (от 5 мм)</div>'; return; }
+  const G=(0.005*D*B);
+  let per;
+  if(n<500) per='1 раз в 6 месяцев'; else if(n<1500) per='1 раз в 3 месяца'; else if(n<3000) per='1 раз в месяц'; else per='2 раза в месяц';
+  const perAdj = k===1?per : k===0.5?('вдвое чаще: '+per.replace('1 раз','1 раз').replace('2 раза','2 раза')+' ÷ 2') : 'в 4 раза чаще базового интервала';
+  out.innerHTML=`
+    <div class="overline" style="margin-bottom:6px">ДОЗА ДOЗАПРАВКИ</div>
+    <div class="calc-big">${G.toFixed(1).replace('.',',')} <small>г</small></div>
+    <div style="font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:4px">G = 0,005 × ${D} × ${B}</div>
+    <div class="fill-vis"><div class="zone"></div><div class="lvl" style="width:42%"></div></div>
+    <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--faint)"><span>цель при сборке:</span><span style="color:var(--green)">30–50% объёма</span></div>
+    <div class="dec-rows" style="margin-top:14px">
+      <div class="dec-row"><span>ПЕРИОДИЧНОСТЬ</span><b>${perAdj}</b></div>
+      <div class="dec-row"><span>СМАЗКА</span><b>${n>3000?'ЦИАТИМ-221 / пластичная для высоких n':'Литол-24 (до +120°C)'}</b></div>
+      <div class="dec-row"><span>КОНТРОЛЬ</span><b>Пирометр после пуска: рост выше 70°C — стоп, ищем причину</b></div>
+    </div>`;
+}
+BIND.m2=function(){
+  renderCalc();
+  ['gcD','gcB','gcN'].forEach(id=>$('#'+id).addEventListener('input',renderCalc));
+  $('#gcCond').addEventListener('change',renderCalc);
+  initSpy();
+};
+
+/* ---------------- МОДУЛЬ 3 ---------------- */
+const SEQ_STEPS=[
+  'Проверить и очистить посадочные места, замерить вал микрометром (натяг по техкарте)',
+  'Нагреть подшипник до 80–100°C: индукционный нагреватель или масляная ванна на сетке',
+  'В термостойких перчатках быстро надеть подшипник на вал до упора в буртик',
+  'Удерживать осевое поджатие при остывании, пока кольцо не сядет на место',
+  'Проверить лёгкость вращения от руки и остаточный радиальный зазор',
+  'Заложить смазку по норме (30–50%), собрать крышки и уплотнения узла'
+];
+let seqRun=null;
+RENDER.m3=function(){
+  return `
+  ${lessonHead('03','Монтаж и демонтаж','Подшипник живёт или умирает в момент установки. Здесь — посадки, оправки, нагрев и съёмники: как передать усилие, не убив узел.',20)}
+  ${subnav([['s-fit','Посадки'],['s-cold','Холодный монтаж'],['s-hot','Горячий монтаж'],['s-pull','Демонтаж'],['s-seq','Практика'],['s-quiz3','Самопроверка']])}
+  <section class="sec reveal" id="s-fit">
+    ${secHead('3.1','h-fit','Кто сидит с натягом')}
+    <p class="txt">Правило: <b>кольцо, относительно которого нагрузка вращается, сидит с натягом</b>. Обычно вращается вал — значит внутреннее кольцо на k6/m6, наружное в корпусе свободно-переходное H7, чтобы плавающая опора могла ползти при тепловом удлинении.</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>Схема нагружения</th><th>Вал</th><th>Корпус</th><th>Комментарий</th></tr></thead>
+      <tbody>
+        <tr><td>Вал вращается, нагрузка постоянна (обычный случай)</td><td class="mono">k6 / m6</td><td class="mono">H7</td><td>Натяг на внутреннем; наружное может смещаться осевого</td></tr>
+        <tr><td>Вращается корпус (натяжные ролики, ступицы)</td><td class="mono">h6 / g6</td><td class="mono">M7 / N7</td><td>Натяг на наружном кольце</td></tr>
+        <tr><td>Ударные нагрузки, вибрация</td><td class="mono">m6 / n6</td><td class="mono">J7</td><td>Плотнее обе посадки; зазор подшипника — C3</td></tr>
+      </tbody>
+    </table></div>
+    ${note('info','ЗАМЕР ОБЯЗАТЕЛЕН','Микрометр по валу в двух поясах × двух направлениях, нутромер по корпусу. Овальность и конусность больше половины допуска — посадку восстанавливают (наплавка, хромирование, гильза), а не «сажают на клей».')}
+  </section>
+  <section class="sec reveal" id="s-cold">
+    ${secHead('3.2','h-cold','Холодный монтаж: усилие — только на нужное кольцо')}
+    <div class="mount-compare">
+      <div class="mc-box good">${mountSVG(true)}<b>✓ ВЕРНО — ЧЕРЕЗ ВТУЛКУ</b><span>Оправка упирается в запрессовываемое кольцо. Тела качения разгружены полностью.</span></div>
+      <div class="mc-box bad">${mountSVG(false)}<b>✗ НЕВЕРНО — УДАР ПО КОЛЬЦУ</b><span>Усилие идёт через шарики: вдавливания на дорожках (брикеллирование) с первого удара.</span></div>
+    </div>
+    <ul class="list">
+      <li>Малые подшипники (d до ~80 мм) — пресс или монтажная втулка + молоток <b>по втулке</b>, never по кольцу напрямую.</li>
+      <li>На вал давим на <b>внутреннее</b>, в корпус — на <b>наружное</b>; при одновременной посадке — оправка касается <b>обоих</b> колец.</li>
+      <li>Торец оправки чистый и ровный, перекос при запрессовке недопустим — кольцо «поведёт» по посадке.</li>
+    </ul>
+  </section>
+  <section class="sec reveal" id="s-hot">
+    ${secHead('3.3','h-hot','Горячая посадка: 80–100°C, потолок 120°C')}
+    <p class="txt">Натяг m6 на валу 50 мм руками не взять. Нагрев внутреннего кольца на 60–80 К расширяет его на расчётную величину — подшипник садится от лёгкого толчка.</p>
+    <ul class="list">
+      <li><b>Индукционный нагреватель</b> — лучший способ: равномерно, чисто, с контролем температуры и автоматическим размагничиванием.</li>
+      <li><b>Масляная ванна</b> — подшипник на сетке, не касаясь дна и стенок; масло чистое, с термометром.</li>
+      <li><b>Запрещено:</b> открытое пламя, горелка, нагрев выше 120°C — отпуск стали, потеря твёрдости, цвета побежалости.</li>
+      <li>Надевать быстро, до упора в буртик; при остывании кольцо тянется осевого — <b>поджимать до полной посадки</b>.</li>
+    </ul>
+    ${note('danger','ТЕРМОСТОЙКИЕ ПЕРЧАТКИ','100°C — это ожог за секунды. Только термостойкие перчатки и клещи-захваты, путь от нагревателя до вала — свободен и короток.')}
+  </section>
+  <section class="sec reveal" id="s-pull">
+    ${secHead('3.4','h-pull','Демонтаж: съёмник цепляет кольцо с натягом')}
+    <div class="grid2">
+      <div class="card" style="text-align:center">${pullerSVG()}<p style="font-size:13px;color:var(--muted);margin-top:8px">Лапы — за <b style="color:var(--text)">внутреннее</b> кольцо (оно с натягом на валу). Винт — в центровое отверстие вала через защитную пуговицу.</p></div>
+      <div>
+        <ul class="list">
+          <li>Двух-/трёхлапый съёмник; для тугих посадок — <b>гидравлический</b> с центрирующим остриём.</li>
+          <li>Лапы за запрессованное кольцо. Если доступа нет — только через прорези в буртике или разрезное полукольцо.</li>
+          <li>Тянуть плавно, без рывков; перекос съёмника срывает лапы — травмоопасно.</li>
+          <li>Крайний случай — срезка кольца болгаркой <b>с защитой вала</b>: снятый подшипник всё равно в утиль, вал — нет.</li>
+        </ul>
+        ${note('warn','СНЯТЫЙ ≠ ГОДНЫЙ','Подшипник, снятый ударным съёмом за наружное кольцо, повторно не ставят: дорожки уже получили вдавливания. Решите судьбу подшипника ДО демонтажа.')}
+      </div>
+    </div>
+  </section>
+  <section class="sec reveal" id="s-seq">
+    ${secHead('3.5','h-seq','Практика: соберите порядок горячей посадки')}
+    <p class="txt">Кликайте шаги слева в правильном порядке — они уходят в колонку «Ваш порядок». Ошиблись — кликните шаг справа, чтобы вернуть. Затем нажмите «Проверить».</p>
+    <div class="seq-grid">
+      <div class="seq-col"><h4>ШАГИ ВРАЗНОС <button class="chip" data-action="seqshuffle" style="padding:3px 10px">${icon('i-refresh')}перемешать</button></h4><div class="seq-pool" id="seqPool"></div></div>
+      <div class="seq-col"><h4>ВАШ ПОРЯДОК <span id="seqCount" class="mono">0/6</span></h4><div class="seq-picked" id="seqPicked"></div></div>
+    </div>
+    <div style="margin-top:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <button class="btn" data-action="seqcheck" id="seqCheckBtn">${icon('i-check')}Проверить порядок</button>
+      <span id="seqDoneTag">${state.task.seq?'<span class="tag ok">ПРАКТИКА ЗАЧТЕНА ✓</span>':''}</span>
+    </div>
+    <div class="seq-result" id="seqResult"></div>
+  </section>
+  <section class="sec reveal" id="s-quiz3">
+    ${secHead('3.6','h-quiz3','Проверь себя')}
+    ${quizHTML('m3')}
+  </section>
+  ${finishRow('m3','m4','Диагностика и дефекты')}`;
+};
+function mountSVG(good){
+  if(good){
+    return `<svg viewBox="0 0 250 170" role="img" aria-label="Верно: усилие через втулку на внутреннее кольцо">
+      <rect x="30" y="120" width="190" height="14" rx="3" fill="#28323E"/><rect x="95" y="60" width="60" height="62" fill="#3A4756"/>
+      <rect x="60" y="86" width="130" height="34" rx="4" fill="#4E5E6E"/><rect x="103" y="66" width="44" height="20" fill="#8DA0B4"/>
+      <circle cx="80" cy="103" r="9" fill="#9FB2C4"/><circle cx="170" cy="103" r="9" fill="#9FB2C4"/>
+      <rect x="103" y="26" width="44" height="42" fill="none" stroke="#35D07F" stroke-width="5"/>
+      <path d="M125 4v16M118 14l7 7 7-7" stroke="#35D07F" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <text x="196" y="34" fill="#35D07F" font-family="JetBrains Mono" font-size="10">ВТУЛКА</text>
+      <text x="125" y="156" text-anchor="middle" fill="#94A6B9" font-family="JetBrains Mono" font-size="9">УСИЛИЕ → ВНУТРЕННЕЕ КОЛЬЦО</text></svg>`;
+  }
+  return `<svg viewBox="0 0 250 170" role="img" aria-label="Неверно: удар молотком по наружному кольцу">
+    <rect x="30" y="120" width="190" height="14" rx="3" fill="#28323E"/><rect x="95" y="60" width="60" height="62" fill="#3A4756"/>
+    <rect x="60" y="86" width="130" height="34" rx="4" fill="#4E5E6E"/><rect x="103" y="66" width="44" height="20" fill="#8DA0B4"/>
+    <circle cx="80" cy="103" r="9" fill="#9FB2C4"/><circle cx="170" cy="103" r="9" fill="#9FB2C4"/>
+    <rect x="146" y="16" width="52" height="22" rx="4" fill="#6B4A3A" transform="rotate(18 172 27)"/>
+    <rect x="164" y="34" width="9" height="42" fill="#8A6A4A" transform="rotate(18 168 55)"/>
+    <path d="M172 62l0 18M165 72l7 8 7-8" stroke="#FF4D5E" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M150 86l8 8M158 86l-8 8" stroke="#FF4D5E" stroke-width="3"/>
+    <text x="125" y="156" text-anchor="middle" fill="#FF4D5E" font-family="JetBrains Mono" font-size="9">УДАР → ШАРИКИ → ВДАВЛИВАНИЯ</text></svg>`;
+}
+function pullerSVG(){
+  return `<svg viewBox="0 0 260 190" role="img" aria-label="Схема съёмника: лапы за внутреннее кольцо">
+    <rect x="20" y="150" width="220" height="12" rx="3" fill="#28323E"/>
+    <rect x="118" y="30" width="24" height="122" fill="#3A4756"/>
+    <rect x="70" y="96" width="120" height="34" rx="4" fill="#4E5E6E"/>
+    <circle cx="86" cy="113" r="8" fill="#9FB2C4"/><circle cx="174" cy="113" r="8" fill="#9FB2C4"/>
+    <rect x="112" y="90" width="36" height="46" fill="#8DA0B4" opacity=".9"/>
+    <rect x="122" y="12" width="16" height="70" fill="#C9A24B"/><rect x="104" y="8" width="52" height="10" rx="4" fill="#C9A24B"/>
+    <path d="M122 60 L76 60 L76 96 L100 96 L100 90 L84 90 L84 68 L122 68 Z" fill="#FF6A2B"/>
+    <path d="M138 60 L184 60 L184 96 L160 96 L160 90 L176 90 L176 68 L138 68 Z" fill="#FF6A2B"/>
+    <path d="M100 104l0 12M93 110l7 7 7-7" stroke="#35D07F" stroke-width="3" fill="none"/>
+    <path d="M160 104l0 12M153 110l7 7 7-7" stroke="#35D07F" stroke-width="3" fill="none"/>
+    <text x="130" y="182" text-anchor="middle" fill="#94A6B9" font-family="JetBrains Mono" font-size="9">ЛАПЫ → КОЛЬЦО С НАТЯГОМ · ВИНТ → ТОРЕЦ ВАЛА</text></svg>`;
+}
+function seqShuffle(){
+  let order;
+  do{ order=[0,1,2,3,4,5].sort(()=>Math.random()-.5); }while(order.every((v,i)=>v===i));
+  seqRun={pool:order,picked:[],checked:false};
+  renderSeq();
+}
+function renderSeq(){
+  if(!seqRun) return;
+  const pool=$('#seqPool'), picked=$('#seqPicked');
+  pool.innerHTML=seqRun.pool.map(i=>`<button class="seq-it" data-action="seqpick" data-i="${i}"><span class="sn">?</span><span>${SEQ_STEPS[i]}</span></button>`).join('')||'<div class="empty" style="margin:0;padding:16px">Все шаги выбраны →</div>';
+  picked.innerHTML=seqRun.picked.map((i,pos)=>{
+    let cls='';
+    if(seqRun.checked) cls = i===pos?'ok':'bad';
+    return `<button class="seq-it ${cls}" data-action="sequnpick" data-i="${i}"><span class="sn">${pos+1}</span><span>${SEQ_STEPS[i]}</span></button>`;
+  }).join('')||'<div class="empty" style="margin:0;padding:16px">Кликайте шаги слева…</div>';
+  $('#seqCount').textContent=seqRun.picked.length+'/6';
+  $('#seqCheckBtn').disabled = seqRun.picked.length!==6;
+}
+BIND.m3=function(){
+  seqShuffle();
+  initSpy();
+};
+
+/* ---------------- МОДУЛЬ 4 ---------------- */
+const DEFECTS=[
+  {n:'01',t:'Усталостное выкрашивание',short:'Шелушение дорожек, ударный шум',cause:'Циклические контактные напряжения, перегруз, выработка ресурса, перекос.',sign:'Питтинг растёт в язвы-кратеры; периодические удары на слух; виброскорость ползёт вверх неделя к неделе.',act:'Замена подшипника. Проверить нагрузку, центровку и посадки — иначе новый уйдёт тем же путём.',svg:'spall'},
+  {n:'02',t:'Брикеллирование',short:'Вдавливания с шагом шариков',cause:'Удар при монтаже через тела качения; удары по валу в работе; статическая перегрузка.',sign:'Ровный ряд塑性 отпечатков на дорожке с шагом тел качения; гул и вибрация с первого пуска.',act:'Замена. Монтаж — только через оправку на нужное кольцо; ударные нагрузки — закладывать зазор C3 и защиту.',svg:'brinell'},
+  {n:'03',t:'Коррозия',short:'Рыжие пятна, вымывание смазки',cause:'Влага, конденсат при простоях, мойка агрегата струёй в уплотнения, выработанные присадки.',sign:'Ржавые точки и полосы на дорожках и телах качения; шум растёт лавинообразно.',act:'Замена, ревизия уплотнений и дренажа, свежая смазка с антикоррозионными присадками.',svg:'rust'},
+  {n:'04',t:'Разрушение сепаратора',short:'Грохот, заклинивание',cause:'Удары при монтаже, перекос, масляное голодание, вибрация на предельных оборотах.',sign:'Обломки латуни/полиамида в смазке; тела качения сбиваются в кучу; узел клинит на ходу.',act:'Немедленный останов. Замена, поиск первопричины: почти всегда сепаратор — жертва, а не виновник.',svg:'cage'},
+  {n:'05',t:'Перегрев / цвета побежалости',short:'Соломенно-синие кольца',cause:'Переполнение смазкой, чрезмерный натяг, мал зазор (не C3), перекос, отказ охлаждения.',sign:'Оксидные цвета от соломенного (200°C) до синего (300°C); тёмная обугленная смазка.',act:'Только замена: твёрдость потеряна безвозвратно. Устранить причину — доза, посадки, зазор, центровка.',svg:'heat'},
+  {n:'06',t:'Абразивный износ',short:'Матовые дорожки, люфт',cause:'Грязь через убитые уплотнения, грязный шприц при дозаправке, стружка после ремонта рядом.',sign:'Дорожки и шарики потеряли зеркало, стали матовыми; зазор и люфт растут; хруст при вращении.',act:'Замена подшипника и уплотнений, промывка узла, культура смазочных работ: чистый инструмент и штуцеры.',svg:'abrasive'}
+];
+function defectSVG(kind){
+  const base='<rect x="0" y="0" width="220" height="110" rx="8" fill="#10161D"/>';
+  const ring='<path d="M-10 95 Q110 55 230 95" stroke="#4E5E6E" stroke-width="26" fill="none"/><path d="M-10 82 Q110 42 230 82" stroke="#8DA0B4" stroke-width="3" fill="none" opacity=".7"/>';
+  let over='';
+  if(kind==='spall'){
+    over='<path d="M60 66l14-8 10 6-6 9-16 2z" fill="#1A2430" stroke="#FF4D5E" stroke-width="2"/><path d="M120 58l18-6 8 8-10 8-16-2z" fill="#1A2430" stroke="#FF4D5E" stroke-width="2"/><circle cx="98" cy="66" r="3" fill="#FF4D5E"/><circle cx="160" cy="62" r="2.5" fill="#FF4D5E"/>';
+  }else if(kind==='brinell'){
+    over=[40,75,110,145,180].map(x=>`<path d="M${x-9} ${64+(x-110)*(x-110)*0.0012} q9 9 18 0" stroke="#FFB020" stroke-width="3.5" fill="none"/><circle cx="${x}" cy="${44+(x-110)*(x-110)*0.0012}" r="8" fill="none" stroke="#9FB2C4" stroke-width="1.4" stroke-dasharray="3 3"/>`).join('');
+  }else if(kind==='rust'){
+    over='<g fill="#C25B2E">'+[[52,68],[64,62],[78,70],[130,60],[142,66],[156,58],[170,64],[96,64]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="${2+p[0]%3}"/>`).join('')+'</g><g fill="#8A3D1E">'+[[58,72],[136,68],[162,66]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2"/>`).join('')+'</g>';
+  }else if(kind==='cage'){
+    over='<rect x="52" y="38" width="12" height="34" rx="3" fill="#C9A24B"/><rect x="96" y="34" width="12" height="34" rx="3" fill="#C9A24B" transform="rotate(24 102 51)"/><rect x="150" y="36" width="12" height="34" rx="3" fill="#C9A24B" transform="rotate(-18 156 53)"/><path d="M118 40l10 12-7 4 9 12" stroke="#FF4D5E" stroke-width="3" fill="none"/><circle cx="76" cy="52" r="10" fill="#9FB2C4"/><circle cx="132" cy="56" r="10" fill="#9FB2C4"/><circle cx="141" cy="50" r="10" fill="#9FB2C4" opacity=".85"/>';
+  }else if(kind==='heat'){
+    over='<defs><linearGradient id="htg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#D8B25A"/><stop offset="35%" stop-color="#8A5A8E"/><stop offset="70%" stop-color="#3A5E9E"/><stop offset="100%" stop-color="#4E5E6E"/></linearGradient></defs><path d="M-10 95 Q110 55 230 95" stroke="url(#htg)" stroke-width="26" fill="none" opacity=".9"/><text x="110" y="102" text-anchor="middle" fill="#FFB020" font-family="JetBrains Mono" font-size="9">200°C → 300°C</text>';
+  }else{
+    over='<g stroke="#2A343F" stroke-width="2">'+[50,70,90,110,130,150,170].map(x=>`<line x1="${x}" y1="${58+(x-110)*(x-110)*0.0012}" x2="${x+14}" y2="${66+(x-110)*(x-110)*0.0012}"/>`).join('')+'</g><g fill="#1A1208">'+[[62,70],[104,62],[148,64],[178,70]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.4"/>`).join('')+'</g><path d="M-10 82 Q110 42 230 82" stroke="#5E7186" stroke-width="3" fill="none" opacity=".5"/>';
+  }
+  return `<svg viewBox="0 0 220 110" role="img" aria-label="Схема дефекта">${base}${kind==='heat'?'':ring}${over}</svg>`;
+}
+RENDER.m4=function(){
+  return `
+  ${lessonHead('04','Диагностика и дефекты','Узел всегда предупреждает: температурой, голосом, вибрацией. Научитесь слышать — и потренируйтесь на виртуальном стенде, где аварию можно устроить безнаказанно.',25)}
+  ${subnav([['s-signs','Признаки'],['s-def','Галерея дефектов'],['s-bench','Виртуальный стенд'],['s-quiz4','Самопроверка']])}
+  <section class="sec reveal" id="s-signs">
+    ${secHead('4.1','h-signs','Три канала, по которым узел говорит с вами')}
+    <div class="grid3">
+      <div class="card">${icon('i-therm')}<h3 style="font-size:15px;margin:8px 0">ТЕМПЕРАТУРА</h3><p style="font-size:13.5px;color:var(--muted)">Корпус опоры: норма ≤ 60–70°C. Выше 80°C — тревога, ищем причину. Меряем пирометром или контактным термометром, <b style="color:var(--text)">не ладонью</b>. Важен тренд, а не разовое число.</p></div>
+      <div class="card">${icon('i-vol')}<h3 style="font-size:15px;margin:8px 0">ШУМ</h3><p style="font-size:13.5px;color:var(--muted)">Щуп-отвёртка или стетоскоп к корпусу опоры: ровный гул — норма; <b style="color:var(--text)">свист</b> — голодание; <b style="color:var(--text)">удары/щелчки</b> — выкрашивание; <b style="color:var(--text)">хруст</b> — абразив.</p></div>
+      <div class="card">${icon('i-activity')}<h3 style="font-size:15px;margin:8px 0">ВИБРАЦИЯ</h3><p style="font-size:13.5px;color:var(--muted)">Виброскорость СКЗ, мм/с, по ISO 10816 для средних машин: до 2,8 — хорошо; 2,8–4,5 — допустимо; 4,5–7,1 — ограниченно; <b style="color:var(--red)">выше 7,1 — стоп</b>.</p></div>
+    </div>
+    ${note('tip','ЛЮФТ И ЗАЗОР','Покачайте вал рычагом у опоры: ощутимый стук — износ или разбитая посадка. Осевой люфт фиксирующей опоры проверяют индикатором часового типа по торцу вала.')}
+  </section>
+  <section class="sec reveal" id="s-def">
+    ${secHead('4.2','h-def','Галерея дефектов — раскройте карточку')}
+    <div class="def-grid">
+      ${DEFECTS.map((d,i)=>`<button class="def-card" data-action="defcard" data-i="${i}">
+        <span class="dc-head"><span class="dc-num">ДЕФЕКТ ${d.n} · ${d.short.toUpperCase()}</span>${defectSVG(d.svg)}<h3>${d.t}</h3><span class="dc-more">${icon('i-chev-r')}ПРИЧИНЫ · ПРИЗНАКИ · ДЕЙСТВИЯ</span></span>
+        <span class="acc-body"><span class="acc-inner"><span class="dc-details" style="display:block"><b>ПРИЧИНА</b><p>${d.cause}</p><b>ПРИЗНАКИ</b><p>${d.sign}</p><b>ЧТО ДЕЛАТЬ</b><p>${d.act}</p></span></span></span>
+      </button>`).join('')}
+    </div>
+  </section>
+  <section class="sec reveal" id="s-bench">
+    ${secHead('4.3','h-bench','Виртуальный стенд: доведите узел до аварии')}
+    <p class="txt">Перед вами опора с подшипником 205. Крутите ручки режима и смотрите на приборы: температура, виброскорость и накопленный износ живут по реальным зависимостям. <b>Задача: устройте отказ, прочитайте журнал и найдите причину.</b> Кнопки-сценарии подскажут, с чего начать.</p>
+    <div class="bench">
+      <div class="bench-head">
+        <span class="bh-title">${icon('i-gauge')}СТЕНД ДИАГНОСТИКИ · ОПОРА №2</span>
+        <span class="lamp" id="bLamp"></span>
+        <span class="status-pill norm" id="bStatus">НОРМА</span>
+        <span style="flex:1"></span>
+        <span class="chip">${icon('i-activity')}ISO 10816</span>
+      </div>
+      <div class="preset-row">
+        <span>СЦЕНАРИИ:</span>
+        <button class="chip" data-action="preset" data-p="norm">${icon('i-check')}Штатный режим</button>
+        <button class="chip" data-action="preset" data-p="dry">${icon('i-drop')}Недосмазка</button>
+        <button class="chip" data-action="preset" data-p="over">${icon('i-drop')}Переполнение</button>
+        <button class="chip" data-action="preset" data-p="skew">${icon('i-swap')}Перекос вала</button>
+        <button class="chip" data-action="preset" data-p="dirt">${icon('i-alert')}Загрязнение</button>
+      </div>
+      <div class="bench-grid">
+        <div class="bench-stage-wrap">
+          <div class="bench-stage" id="benchStage">
+            <canvas id="benchCv"></canvas>
+            <div class="bench-fail" id="benchFail">
+              <b>⚠ РАЗРУШЕНИЕ ПОДШИПНИКА</b>
+              <span>Выкрашивание дорожек, заклинивание. Найдите причину по журналу и замените подшипник.</span>
+              <button class="btn danger small" data-action="benchreplace">${icon('i-swap')}Заменить подшипник</button>
+            </div>
+            <span class="stage-chip" id="bChip">n = 1500 об/мин · визуализация замедлена ×50</span>
+          </div>
+          <div class="gauges">
+            <div class="g-temp">
+              <svg viewBox="0 0 40 40"><circle class="gt-bg" cx="20" cy="20" r="15.9" pathLength="100"/><circle class="gt-fg" id="bTempArc" cx="20" cy="20" r="15.9" pathLength="100"/></svg>
+              <div><b id="bTemp">25°</b><span>ТЕМП. КОРПУСА<br>ТРЕВОГА &gt; 80°C</span></div>
+            </div>
+            <div class="g-right">
+              <div class="g-bar-box">
+                <div class="gb-lbl"><span>ВИБРОСКОРОСТЬ СКЗ</span><b id="bVib">0,6 мм/с</b></div>
+                <div class="vib-track"><div class="vib-needle" id="bVibNeedle"></div></div>
+                <div class="vib-scale"><span>0</span><span>2,8</span><span>4,5</span><span>7,1</span><span>12</span></div>
+              </div>
+              <div class="g-bar-box">
+                <div class="gb-lbl"><span>НАКОПЛЕННЫЙ ИЗНОС</span><b id="bWear">0%</b></div>
+                <div class="wear-track"><div class="wear-fill" id="bWearBar"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bench-panel">
+          <div class="bp-title">${icon('i-sliders')}ПУЛЬТ РЕЖИМА — ВСЁ ПРИМЕНЯЕТСЯ СРАЗУ</div>
+          <div class="ctl"><div class="ctl-head"><label for="b-rpm">Скорость вращения</label><output id="lbl-rpm">1500 об/мин</output></div><input type="range" id="b-rpm" data-b="rpm" min="0" max="3000" step="50" value="1500"></div>
+          <div class="ctl"><div class="ctl-head"><label for="b-load">Радиальная нагрузка</label><output id="lbl-load">4,0 кН</output></div><input type="range" id="b-load" data-b="load" min="0" max="20" step="0.5" value="4"></div>
+          <div class="ctl"><div class="ctl-head"><label for="b-grease">Заполнение смазкой</label><output id="lbl-grease">40%</output></div><input type="range" id="b-grease" data-b="grease" min="0" max="100" step="5" value="40"></div>
+          <div class="ctl"><div class="ctl-head"><label for="b-skew">Перекос вала</label><output id="lbl-skew">0,2 мм/м</output></div><input type="range" id="b-skew" data-b="skew" min="0" max="3" step="0.1" value="0.2"></div>
+          <div class="ctl"><div class="ctl-head"><label for="b-dirt">Загрязнение смазки</label><output id="lbl-dirt">10%</output></div><input type="range" id="b-dirt" data-b="dirt" min="0" max="100" step="5" value="10"></div>
+          <div class="field" style="margin:2px 0 10px"><label for="b-type">Тип подшипника в опоре</label><select id="b-type">
+            <option value="ball">Шариковый 205 — перекос не прощает</option>
+            <option value="roller">Роликовый NU 205 — держит нагрузку, боится перекоса</option>
+            <option value="self">Сферический 3505 — самоустанавливается</option>
+          </select></div>
+          <div class="bench-btns">
+            <button class="btn ghost small" data-action="benchpause" id="bPauseBtn">${icon('i-pause')}Пауза</button>
+            <button class="btn ghost small" data-action="benchreset">${icon('i-refresh')}Сброс</button>
+            <button class="btn small" data-action="benchreplace">${icon('i-swap')}Заменить подшипник</button>
+          </div>
+        </div>
+      </div>
+      <div class="bench-log-wrap">
+        <div class="bp-title">${icon('i-clipboard')}ЖУРНАЛ СОБЫТИЙ УЗЛА</div>
+        <div class="bench-log" id="benchLog"></div>
+      </div>
+    </div>
+    ${note('info','ЧТО ПОКАЗАТЬ СЕБЕ','1) Смазка 5% — свист-голодание и рост температуры. 2) Смазка 95% — перегрев от перемешивания. 3) Перекос 2 мм/м на шариковом против сферического — почувствуйте разницу. 4) Грязь 80% — вибрация и ускоренный износ.')}
+  </section>
+  <section class="sec reveal" id="s-quiz4">
+    ${secHead('4.4','h-quiz4','Проверь себя')}
+    ${quizHTML('m4')}
+  </section>
+  ${finishRow('m4','m5','Охрана труда')}`;
+};
+
+/* ---------------- СТЕНД: ДВИЖОК ---------------- */
+function initBench(){
+  const cv=$('#benchCv'), stage=$('#benchStage');
+  if(!cv||!stage) return;
+  const ctx=cv.getContext('2d');
+  const DEF={rpm:1500,load:4,grease:40,skew:0.2,dirt:10,type:'ball',running:true};
+  const P=Object.assign({},DEF);
+  const TYPES={ball:{cap:8,tol:.3,n:9},roller:{cap:16,tol:.15,n:10},self:{cap:14,tol:2.5,n:9}};
+  let W=0,H=0,DPR=1,R=100;
+  let temp=25,vib=.6,wear=0,failed=false,angS=0,angC=0,t=0,elapsed=0;
+  let last=performance.now(),raf=0,slow=0,lastStatus='norm',lastBeep=0,visible=true;
+  let steelG,ballG,rollG,shaftG;
+  const specks=[]; for(let i=0;i<60;i++) specks.push({a:Math.random()*Math.PI*2,r:.45+Math.random()*.33,s:1+Math.random()*2});
+  const logs=[];
+  function log(msg,kind){
+    logs.unshift({t:mmss(elapsed),msg,kind:kind||'info'});
+    if(logs.length>40) logs.pop();
+    const el=$('#benchLog');
+    if(el) el.innerHTML=logs.map(l=>`<div class="log-it ${l.kind}"><span class="lt">[${l.t}]</span><span>${l.msg}</span></div>`).join('');
+  }
+  function fit(){
+    const r=stage.getBoundingClientRect();
+    DPR=Math.min(2,window.devicePixelRatio||1);
+    W=Math.max(50,r.width); H=Math.max(50,r.height);
+    cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
+    R=Math.min(W,H)/2*.84;
+    steelG=ctx.createRadialGradient(-R*.3,-R*.35,R*.1,0,0,R);
+    steelG.addColorStop(0,'#8DA0B4'); steelG.addColorStop(.55,'#4E5E6E'); steelG.addColorStop(1,'#242E39');
+    ballG=ctx.createRadialGradient(-R*.045,-R*.05,R*.015,0,0,R*.13);
+    ballG.addColorStop(0,'#EDF3F9'); ballG.addColorStop(.55,'#9FB2C4'); ballG.addColorStop(1,'#39434F');
+    rollG=ctx.createLinearGradient(0,-R*.09,0,R*.09);
+    rollG.addColorStop(0,'#D7E1EA'); rollG.addColorStop(.5,'#8DA0B4'); rollG.addColorStop(1,'#39434F');
+    shaftG=ctx.createRadialGradient(-R*.08,-R*.08,R*.02,0,0,R*.27);
+    shaftG.addColorStop(0,'#3A4756'); shaftG.addColorStop(1,'#151D26');
+  }
+  const ro=new ResizeObserver(fit); ro.observe(stage); fit();
+  const io=new IntersectionObserver(en=>{visible=en[0].isIntersecting;},{threshold:.15}); io.observe(stage);
+  function rr(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+  function physics(dt){
+    const T=TYPES[P.type];
+    const dry = P.grease<30 ? (30-P.grease)*1.25 : 0;
+    const churn = P.grease>55 ? (P.grease-55)*1.05 : 0;
+    const skewP = Math.max(0,P.skew-T.tol)*30;
+    const heat = 25 + P.rpm/3000*30 + clamp(P.load/T.cap,0,1.4)*25 + dry + churn + skewP + P.dirt/100*20 + wear*28;
+    temp += (heat-temp)*(1-Math.exp(-dt/5));
+    vib = .4 + P.rpm/3000*1.8 + Math.max(0,P.skew-T.tol)*4 + P.dirt/100*2.5 + clamp(P.load/T.cap,0,1.4)*1.2 + wear*6 + (P.grease<12?1.5:0);
+    vib = clamp(vib,0,12);
+    let rate = Math.max(0,temp-70)/40*.004 + Math.max(0,vib-4.5)*.003 + (P.grease<10?.004:0);
+    if(temp>115) rate+=.02;
+    wear = clamp(wear+rate*3*dt,0,1);
+    if(wear>=1&&!failed){
+      failed=true;
+      log('РАЗРУШЕНИЕ: выкрашивание дорожек, заклинивание узла. Требуется замена.','bad');
+      AudioFX.bad();
+      $('#benchFail').classList.add('show');
+    }
+  }
+  function status(){
+    if(failed||temp>80||vib>7.1) return 'alarm';
+    if(temp>60||vib>4.5) return 'warn';
+    return 'norm';
+  }
+  function draw(){
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    ctx.clearRect(0,0,W,H);
+    const j = failed?0:vib;
+    const jx=Math.sin(t*47)*j*.5, jy=Math.cos(t*53)*j*.5;
+    ctx.translate(W/2+jx,H/2+jy);
+    if(temp>45){
+      const a=clamp((temp-45)/120,0,.55);
+      const g=ctx.createRadialGradient(0,0,R*.3,0,0,R*1.25);
+      g.addColorStop(0,'rgba(255,80,40,'+a.toFixed(3)+')'); g.addColorStop(1,'rgba(255,80,40,0)');
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(0,0,R*1.25,0,7); ctx.fill();
+    }
+    ctx.strokeStyle='rgba(255,176,32,'+(0.10+P.grease/100*.42).toFixed(3)+')';
+    ctx.lineWidth=R*.36; ctx.beginPath(); ctx.arc(0,0,R*.61,0,7); ctx.stroke();
+    ctx.strokeStyle=steelG; ctx.lineWidth=R*.18; ctx.beginPath(); ctx.arc(0,0,R*.89,0,7); ctx.stroke();
+    ctx.strokeStyle='#0B1015'; ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.arc(0,0,R*.98,0,7); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0,0,R*.80,0,7); ctx.stroke();
+    ctx.strokeStyle='rgba(255,255,255,.13)'; ctx.lineWidth=R*.09;
+    ctx.beginPath(); ctx.arc(0,0,R*.89,-2.4,-1.1); ctx.stroke();
+    ctx.strokeStyle=steelG; ctx.lineWidth=R*.16; ctx.beginPath(); ctx.arc(0,0,R*.34,0,7); ctx.stroke();
+    ctx.strokeStyle='#0B1015'; ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.arc(0,0,R*.42,0,7); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0,0,R*.26,0,7); ctx.stroke();
+    const nDirt=Math.round(P.dirt/100*60);
+    ctx.fillStyle='rgba(20,14,6,.85)';
+    for(let i=0;i<nDirt;i++){ const s=specks[i]; ctx.beginPath(); ctx.arc(Math.cos(s.a)*s.r*R,Math.sin(s.a)*s.r*R,s.s,0,7); ctx.fill(); }
+    const T=TYPES[P.type], N=T.n;
+    ctx.save(); ctx.rotate(angC);
+    ctx.fillStyle='rgba(201,162,75,.8)';
+    ctx.strokeStyle='rgba(201,162,75,.45)'; ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.arc(0,0,R*.47,0,7); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0,0,R*.75,0,7); ctx.stroke();
+    for(let i=0;i<N;i++){
+      ctx.save(); ctx.rotate((i+.5)*2*Math.PI/N); ctx.translate(R*.61,0);
+      rr(-R*.16,-R*.035,R*.32,R*.07,R*.02); ctx.fill(); ctx.restore();
+    }
+    for(let i=0;i<N;i++){
+      ctx.save(); ctx.rotate(i*2*Math.PI/N); ctx.translate(R*.61,0);
+      if(P.type==='ball'){ ctx.fillStyle=ballG; ctx.beginPath(); ctx.arc(0,0,R*.12,0,7); ctx.fill(); }
+      else if(P.type==='roller'){ ctx.fillStyle=rollG; rr(-R*.14,-R*.075,R*.28,R*.15,R*.035); ctx.fill(); }
+      else{
+        ctx.fillStyle=rollG; ctx.beginPath();
+        ctx.moveTo(-R*.14,-R*.055); ctx.quadraticCurveTo(0,-R*.1,R*.14,-R*.055);
+        ctx.lineTo(R*.14,R*.055); ctx.quadraticCurveTo(0,R*.1,-R*.14,R*.055); ctx.closePath(); ctx.fill();
+      }
+      ctx.restore();
+    }
+    ctx.restore();
+    ctx.save(); ctx.rotate(angS);
+    ctx.fillStyle=shaftG; ctx.beginPath(); ctx.arc(0,0,R*.26,0,7); ctx.fill();
+    ctx.fillStyle='#0B1015'; ctx.fillRect(-R*.05,-R*.30,R*.10,R*.09);
+    ctx.fillStyle='rgba(57,230,208,.7)'; ctx.beginPath(); ctx.arc(0,0,R*.028,0,7); ctx.fill();
+    ctx.restore();
+    const tint=clamp((temp-60)/140,0,.45);
+    if(tint>0){
+      ctx.strokeStyle='rgba(255,70,40,'+tint.toFixed(3)+')';
+      ctx.lineWidth=R*.18; ctx.beginPath(); ctx.arc(0,0,R*.89,0,7); ctx.stroke();
+      ctx.lineWidth=R*.16; ctx.strokeStyle='rgba(255,70,40,'+(tint*.7).toFixed(3)+')'; ctx.beginPath(); ctx.arc(0,0,R*.34,0,7); ctx.stroke();
+    }
+    if(failed){
+      ctx.strokeStyle='#05070A'; ctx.lineWidth=3; ctx.lineCap='round';
+      for(let k=0;k<3;k++){
+        ctx.save(); ctx.rotate(k*2.1+.4);
+        ctx.beginPath(); ctx.moveTo(R*.78,-R*.05); ctx.lineTo(R*.86,R*.02); ctx.lineTo(R*.9,-R*.03); ctx.lineTo(R*1.0,R*.04); ctx.stroke();
+        ctx.restore();
+      }
+      const pa=.22+.14*Math.sin(t*6);
+      ctx.strokeStyle='rgba(255,77,94,'+pa.toFixed(3)+')'; ctx.lineWidth=R*.2;
+      ctx.beginPath(); ctx.arc(0,0,R*.89,0,7); ctx.stroke();
+    }
+  }
+  function ui(){
+    const st=status();
+    $('#bTemp').textContent=Math.round(temp)+'°';
+    const arc=$('#bTempArc');
+    arc.style.strokeDashoffset=String(100-clamp(temp/120,0,1)*100);
+    arc.classList.toggle('warn',st==='warn'); arc.classList.toggle('alarm',st==='alarm');
+    $('#bVib').textContent=vib.toFixed(1).replace('.',',')+' мм/с';
+    $('#bVibNeedle').style.left=clamp(vib/12*100,0,99)+'%';
+    $('#bWear').textContent=Math.round(wear*100)+'%';
+    $('#bWearBar').style.width=(wear*100)+'%';
+    const pill=$('#bStatus');
+    pill.className='status-pill '+st;
+    pill.textContent=st==='norm'?'НОРМА':st==='warn'?'ВНИМАНИЕ':'АВАРИЯ';
+    $('#bLamp').className='lamp '+(st==='norm'?'':st);
+    stage.classList.toggle('warn',st==='warn'); stage.classList.toggle('alarm',st==='alarm');
+    $('#bChip').textContent='n = '+P.rpm+' об/мин · '+(P.running?'визуализация замедлена ×50':'ПАУЗА');
+    if(st!==lastStatus){
+      if(st==='warn') log('ВНИМАНИЕ: t='+Math.round(temp)+'°C,振动 '+vib.toFixed(1)+' мм/с — за пределами нормы.','warn');
+      if(st==='alarm'&&!failed) log('АВАРИЯ: t='+Math.round(temp)+'°C, вибрация '+vib.toFixed(1)+' мм/с. Эксплуатация недопустима!','bad');
+      if(st==='norm') log('Параметры вернулись в норму: t='+Math.round(temp)+'°C, '+vib.toFixed(1)+' мм/с.','good');
+      lastStatus=st;
+    }
+    AudioFX.hum(P.rpm, visible&&P.running&&!failed&&!document.hidden);
+    const now=performance.now();
+    if(st==='alarm'&&visible&&!document.hidden&&now-lastBeep>900){ lastBeep=now; AudioFX.alarm(); }
+  }
+  function loop(now){
+    const dt=Math.min(.05,(now-last)/1000); last=now;
+    if(P.running){
+      t+=dt; elapsed+=dt;
+      if(!failed){ angS+=P.rpm/60*2*Math.PI*dt*.02; angC+=P.rpm/60*2*Math.PI*dt*.02*.42; }
+      physics(dt);
+    }
+    draw();
+    slow+=dt; if(slow>.12){ slow=0; ui(); }
+    raf=requestAnimationFrame(loop);
+  }
+  function sync(){
+    [['rpm',P.rpm+' об/мин'],['load',P.load.toFixed(1).replace('.',',')+' кН'],['grease',P.grease+'%'],['skew',P.skew.toFixed(1).replace('.',',')+' мм/м'],['dirt',P.dirt+'%']].forEach(([k,lbl])=>{
+      const inp=$('#b-'+k), out=$('#lbl-'+k);
+      if(inp) inp.value=P[k]; if(out) out.textContent=lbl;
+    });
+    $('#b-type').value=P.type;
+    $('#bPauseBtn').innerHTML=P.running?icon('i-pause')+'Пауза':icon('i-play')+'Пуск';
+  }
+  const panel=$('.bench-panel');
+  const onInput=e=>{
+    const k=e.target.dataset&&e.target.dataset.b;
+    if(!k) return;
+    P[k]=parseFloat(e.target.value);
+    sync();
+  };
+  panel.addEventListener('input',onInput);
+  $('#b-type').addEventListener('change',e=>{ P.type=e.target.value; log('Заменён тип подшипника: '+e.target.selectedOptions[0].textContent.split('—')[0].trim(),'info'); });
+  bench={
+    pause(){ P.running=!P.running; sync(); log(P.running?'Стенд: пуск привода.':'Стенд: пауза.','info'); AudioFX.click(); },
+    reset(){ Object.assign(P,DEF); temp=25; wear=0; failed=false; $('#benchFail').classList.remove('show'); sync(); log('Режим сброшен к штатному: 1500 об/мин, 4 кН, смазка 40%.','info'); },
+    replace(){ wear=0; temp=Math.min(temp,40); failed=false; $('#benchFail').classList.remove('show'); log('Подшипник заменён на новый 205 C3. Износ обнулён.','good'); AudioFX.good(); toast('Подшипник заменён — износ обнулён','good'); },
+    preset(name){
+      const map={
+        norm:{rpm:1500,load:4,grease:40,skew:.2,dirt:10,type:'ball',msg:'Сценарий «Штатный режим».'},
+        dry:{grease:5,msg:'Сценарий «Недосмазка»: 5% заполнения — ждите свиста и нагрева.'},
+        over:{grease:95,msg:'Сценарий «Переполнение»: 95% — смазка перемешивается и греет узел.'},
+        skew:{skew:2.2,type:'ball',msg:'Сценарий «Перекос»: 2,2 мм/м на шариковом. Сравните со сферическим типом!'},
+        dirt:{dirt:80,msg:'Сценарий «Загрязнение»: 80% абразива — вибрация и ускоренный износ.'}
+      };
+      const s=map[name]; if(!s) return;
+      Object.keys(s).forEach(k=>{ if(k!=='msg') P[k]=s[k]; });
+      P.running=true; sync(); log(s.msg,'warn'); AudioFX.click();
+    }
+  };
+  log('Стенд запущен. Опора №2, подшипник 205 C3, смазка Литол-24.','good');
+  log('Подсказка: жмите сценарии сверху или крутите ручки — приборы живые.','info');
+  sync(); ui();
+  raf=requestAnimationFrame(loop);
+  onCleanup(()=>{ cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); AudioFX.hum(0,false); bench=null; panel.removeEventListener('input',onInput); });
+}
+BIND.m4=function(){ initBench(); initSpy(); };
+
+/* ---------------- МОДУЛЬ 5 ---------------- */
+const SAFE_ITEMS=[
+  'Привод остановлен, вводной автомат отключён и заблокирован личным замком',
+  'Вывешен плакат «Не включать! Работают люди»',
+  'Отсутствие напряжения проверено указателем, вал полностью остановлен (выбег завершён)',
+  'Надеты СИЗ: очки, застёгнутая спецодежда, спецобувь; для нагрева — термостойкие перчатки',
+  'Подготовлены исправные съёмники, оправки и нагреватель с контролем температуры',
+  'Рабочая зона освещена, ограждения на месте, путь эвакуации свободен'
+];
+let safeRun=null;
+RENDER.m5=function(){
+  return `
+  ${lessonHead('05','Охрана труда при обслуживании узлов','Подшипниковые узлы — это вращение, нагрев, прессы и растворители. Пять минут этого модуля дороже любого подшипника.',10)}
+  ${subnav([['s-ppe','СИЗ'],['s-loto','Блокировка энергии'],['s-haz','Нагрев и пресс'],['s-check','Чек-лист допуска'],['s-quiz5','Самопроверка']])}
+  <section class="sec reveal" id="s-ppe">
+    ${secHead('5.1','h-ppe','СИЗ под каждую операцию')}
+    <div class="ppe-grid">
+      ${[
+        ['i-eye','Защитные очки','Всегда: выпрессовка, мойка, продувка. Осколок старого подшипника летит как пуля.'],
+        ['i-flame','Термостойкие перчатки','Горячая посадка: кольцо 100°C. Обычные х/б прогорают и прилипают.'],
+        ['i-drop','Нитриловые перчатки','Мойка керосином и уайт-спиритом: растворитель обезжиривает кожу до трещин.'],
+        ['i-shield','Спецобувь с подноском','Подшипниковые узлы тяжелее, чем выглядят. Уронили — пальцы целы.'],
+        ['i-lock','Застёгнутая спецодежда','Никаких свисающих рукавов и концов у вращения — наматывает мгновенно.'],
+        ['i-alert','Щиток при выпрессовке','Прессовые работы и срезка колец: лицо за щитком, тело сбоку от оси усилия.']
+      ].map(p=>`<div class="ppe">${icon(p[0])}<b>${p[1]}</b><span>${p[2]}</span></div>`).join('')}
+    </div>
+    ${note('danger','ПЕРЧАТКИ И ВРАЩЕНИЕ','У ОТКРЫТОГО вращающегося вала перчатки запрещены: намотанная перчатка тянет за собой руку. Перчатки — при остановленном и заблокированном приводе.')}
+  </section>
+  <section class="sec reveal" id="s-loto">
+    ${secHead('5.2','h-loto','LOTO: блокировка энергии за шесть шагов')}
+    <ol class="loto">
+      <li>Остановить механизм штатной кнопкой «Стоп».</li>
+      <li>Отключить вводной автомат / рубильник привода.</li>
+      <li>Навесить личный замок и плакат «Не включать! Работают люди».</li>
+      <li>Проверить отсутствие напряжения исправным указателем.</li>
+      <li>Дождаться полного выбега вала; маховые массы зафиксировать.</li>
+      <li>Только теперь — вскрытие узла и работа. Ключ от замка — у исполнителя, один.</li>
+    </ol>
+    ${note('warn','ГРУППОВАЯ РАБОТА','Каждый член бригады вешает СВОЙ замок через скобу-мультилок. Снял последний — значит, закончил последний. Чужие замки не срезают никогда.')}
+  </section>
+  <section class="sec reveal" id="s-haz">
+    ${secHead('5.3','h-haz','Нагрев, пресс и растворители')}
+    <div class="grid2">
+      <div class="card"><h3 style="font-size:15px;margin-bottom:10px">${icon('i-flame')} НАГРЕВ</h3><ul class="list" style="margin:0">
+        <li>Масляная ванна: масло не выше 120°C, рядом огнетушитель, <b>вода в горячее масло — никогда</b>.</li>
+        <li>Индуктор: после нагрева — цикл размагничивания, иначе кольцо намагнитит стружку.</li>
+        <li>Открытое пламя для нагрева подшипников запрещено.</li>
+      </ul></div>
+      <div class="card"><h3 style="font-size:15px;margin-bottom:10px">${icon('i-wrench')} ПРЕСС И МОЙКА</h3><ul class="list" style="margin:0">
+        <li>Пресс: деталь по центру стола, ограждение/щиток, руки вне зоны усилия.</li>
+        <li>Закалённые кольца лопаются с разлётом осколков — стоять сбоку.</li>
+        <li>Керосин / уайт-спирит: вентиляция, без огня, нитриловые перчатки, ветошь — в металлический ящик.</li>
+      </ul></div>
+    </div>
+  </section>
+  <section class="sec reveal" id="s-check">
+    ${secHead('5.4','h-check','Чек-лист допуска к работе')}
+    <p class="txt">Отметьте все пункты подготовки — и получите штамп допуска. В реальной жизни цена пропуска любого пункта измеряется не баллами.</p>
+    <div class="safe-list" id="safeList">
+      ${SAFE_ITEMS.map((s,i)=>`<button class="safe-it" data-action="safety" data-i="${i}"><span class="box">${icon('i-check')}</span><span>${s}</span></button>`).join('')}
+    </div>
+    <div class="safe-done">
+      <button class="btn" data-action="safetygo" id="safeGo" disabled>${icon('i-shield')}Приступить к работе</button>
+      <span id="safeStamp"></span>
+      <button class="btn ghost small" data-action="safetyreset" id="safeReset" style="display:none">${icon('i-refresh')}Пройти чек-лист заново</button>
+    </div>
+  </section>
+  <section class="sec reveal" id="s-quiz5">
+    ${secHead('5.5','h-quiz5','Проверь себя')}
+    ${quizHTML('m5')}
+  </section>
+  ${finishRow('m5','exam','Итоговая аттестация')}`;
+};
+function renderSafe(){
+  if(!safeRun) return;
+  $$('#safeList .safe-it').forEach((b,i)=>b.classList.toggle('on',safeRun.checked[i]));
+  const all=safeRun.checked.every(Boolean);
+  $('#safeGo').disabled=!all||safeRun.stamped;
+  $('#safeStamp').innerHTML=safeRun.stamped?'<span class="stamp pop">ДОПУЩЕН К РАБОТЕ ✓</span>':'';
+  $('#safeReset').style.display=safeRun.stamped?'':'none';
+}
+BIND.m5=function(){
+  safeRun={checked:SAFE_ITEMS.map(()=>state.task.safety),stamped:state.task.safety};
+  renderSafe();
+  initSpy();
+};
+
+/* ---------------- СПРАВОЧНИК ---------------- */
+RENDER.ref=function(){
+  return `
+  <div class="anim" style="--d:0"><div class="overline">БАЗА ЗНАНИЙ · ВСЕГДА ПОД РУКОЙ</div>
+  <h1 class="page-title">Справочник слесаря</h1>
+  <p class="lede">18 терминов с живым поиском и таблица «симптом → причина → действие» для быстрой диагностики у станка.</p></div>
+  <section class="sec reveal">
+    ${secHead('Р.1','h-gl','Термины подшипниковой темы')}
+    <div class="search-box">${icon('i-search')}<input id="glSearch" type="search" placeholder="Поиск: зазор, сепаратор, побежалости…" autocomplete="off" aria-label="Поиск по справочнику"></div>
+    <div class="chips-row" id="glChips">
+      <button class="chip sel" data-action="glosscat" data-c="">Все</button>
+      ${Object.keys(GL_CATS).map(c=>`<button class="chip" data-action="glosscat" data-c="${c}"><i style="width:8px;height:8px;border-radius:3px;background:${GL_CATS[c]};display:inline-block"></i>${c}</button>`).join('')}
+    </div>
+    <div class="mono" style="font-size:11px;color:var(--faint);letter-spacing:1px" id="glCount"></div>
+    <div class="gl-grid" id="glGrid"></div>
+  </section>
+  <section class="sec reveal">
+    ${secHead('Р.2','h-tr','Быстрая диагностика: симптом → причина → действие')}
+    <div class="field" style="max-width:340px"><label>Фильтр по симптому</label><select id="trSel">
+      <option value="">Все симптомы</option>
+      <option value="heat">Нагрев</option>
+      <option value="noise">Шум</option>
+      <option value="vib">Вибрация</option>
+      <option value="play">Люфт</option>
+      <option value="grease">Смазка / течь</option>
+    </select></div>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>Симптом</th><th>Вероятные причины</th><th>Действия слесаря</th></tr></thead>
+      <tbody id="trBody"></tbody>
+    </table></div>
+    ${note('tip','ПОРЯДОК ДЕЙСТВИЙ','Сначала — безопасность и останов по регламенту, потом — измерения (пирометр, виброметр, люфт), потом — разборка. Разбирать «на слух» без замеров — лотерея.')}
+  </section>`;
+};
+let glFilter={q:'',cat:''};
+function renderGloss(){
+  const q=glFilter.q.trim().toLowerCase();
+  const list=GLOSSARY.filter(g=>(!glFilter.cat||g.c===glFilter.cat)&&(!q||g.t.toLowerCase().includes(q)||g.d.toLowerCase().includes(q)));
+  $('#glCount').textContent='НАЙДЕНО: '+list.length+' ИЗ '+GLOSSARY.length;
+  $('#glGrid').innerHTML=list.length?list.map((g,i)=>`<div class="gl-card" style="animation-delay:${Math.min(i*40,300)}ms"><h3>${g.t}<span class="gl-cat" style="color:${GL_CATS[g.c]};border-color:${GL_CATS[g.c]}">${g.c.toUpperCase()}</span></h3><p>${g.d}</p></div>`).join(''):'<div class="empty" style="grid-column:1/-1">// ничего не найдено — попробуйте «зазор» или «смазка»</div>';
+}
+function renderTrouble(){
+  const f=$('#trSel').value;
+  const rows=TROUBLES.filter(r=>!f||r.cat===f);
+  $('#trBody').innerHTML=rows.map(r=>`<tr><td>${r.s}</td><td>${r.c}</td><td>${r.a}</td></tr>`).join('')||'<tr><td colspan="3">Нет записей по фильтру</td></tr>';
+}
+BIND.ref=function(){
+  glFilter={q:'',cat:''};
+  renderGloss(); renderTrouble();
+  $('#glSearch').addEventListener('input',e=>{ glFilter.q=e.target.value; renderGloss(); });
+  $('#trSel').addEventListener('change',renderTrouble);
+};
+
+/* ---------------- АТТЕСТАЦИЯ ---------------- */
+RENDER.exam=function(){
+  return `
+  <div class="anim" style="--d:0"><div class="overline">ФИНАЛЬНЫЙ ЭТАП · ПОРОГ 10 ИЗ 12</div>
+  <h1 class="page-title">Итоговая аттестация</h1></div>
+  <div class="exam-shell" style="margin-top:20px">
+    <div class="exam-top">
+      <div class="exam-dots" id="examDots"></div>
+      <span class="exam-time" id="examTimeWrap" style="display:none">${icon('i-clock')}<span id="examTime">00:00</span></span>
+    </div>
+    <div id="examBody"></div>
+  </div>`;
+};
+function renderExamBody(){
+  const body=$('#examBody'), dots=$('#examDots'), tw=$('#examTimeWrap');
+  if(!body) return;
+  if(!examRun){
+    tw.style.display='none';
+    dots.innerHTML='';
+    const passed=state.exam.passed;
+    body.innerHTML=`
+      <div class="card anim" style="--d:1">
+        <div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap">
+          <div style="flex:1;min-width:260px">
+            <h2 style="font-size:20px;text-transform:uppercase;margin-bottom:10px">${passed?'Аттестация пройдена':'Готовы к проверке?'}</h2>
+            <ul class="list">
+              <li><b>12 вопросов</b> по всем пяти модулям, один верный ответ из четырёх.</li>
+              <li>Порог допуска — <b>10 верных (83%)</b>. Время не ограничено, результат сохраняется.</li>
+              <li>Вопросы перемешиваются при каждой попытке. Возврат к предыдущему вопросу разрешён.</li>
+              <li>При успехе — <b>именной сертификат</b> с выгрузкой PNG для личного дела.</li>
+            </ul>
+            <div class="chips-row">
+              <span class="chip">${icon('i-refresh')}ПОПЫТОК: ${state.exam.attempts}</span>
+              <span class="chip">${icon('i-target')}ЛУЧШИЙ: ${state.exam.attempts?state.exam.best+'/12':'—'}</span>
+              ${passed?'<span class="tag ok">ДОПУСК ПОЛУЧЕН ✓</span>':''}
+            </div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">
+              <button class="btn" data-action="examstart">${icon('i-play')}${state.exam.attempts?'Новая попытка':'Начать аттестацию'}</button>
+              ${passed?'<button class="btn ghost" data-action="showcert">'+icon('i-award')+'Сертификат</button>':''}
+            </div>
+          </div>
+          <div style="flex:none;opacity:.9">${bearingSVG('ball',170)}</div>
+        </div>
+      </div>
+      <div id="certZone"></div>`;
+    if(passed) renderCertZone();
+    return;
+  }
+  tw.style.display='';
+  const i=examRun.i, q=EXAM[examRun.order[i]];
+  dots.innerHTML=examRun.order.map((_,k)=>`<span class="edot ${k<i||examRun.answers[k]!==null&&k!==i?'done':''} ${k===i?'cur':''}"></span>`).join('');
+  const sel=examRun.answers[i];
+  body.innerHTML=`
+    <div class="card anim" style="--d:0">
+      <div class="exam-q"><span class="eqn">ВОПРОС ${i+1} / 12</span>${q.q}</div>
+      <div class="exam-opts">${q.o.map((o,oi)=>`<button class="exam-opt ${sel===oi?'sel':''}" data-action="examopt" data-o="${oi}"><span class="ql">${LETTERS[oi]}</span><span>${o}</span></button>`).join('')}</div>
+      <div class="exam-nav">
+        <button class="btn ghost" data-action="examback" ${i===0?'disabled':''}>${icon('i-chev-l')}Назад</button>
+        <button class="btn" data-action="examnext" ${sel===null?'disabled':''}>${i===11?'Завершить аттестацию':'Далее'}${icon('i-arrow')}</button>
+      </div>
+    </div>`;
+}
+function startExam(){
+  const order=[...Array(12).keys()];
+  for(let i=order.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [order[i],order[j]]=[order[j],order[i]]; }
+  examRun={order,answers:Array(12).fill(null),i:0,sec:0,timer:null};
+  renderExamBody();
+  examRun.timer=setInterval(()=>{ if(examRun){ examRun.sec++; const el=$('#examTime'); if(el) el.textContent=mmss(examRun.sec); } },1000);
+  onCleanup(()=>{ if(examRun&&examRun.timer){ clearInterval(examRun.timer); examRun.timer=null; } });
+  AudioFX.click();
+}
+function finishExam(){
+  if(!examRun) return;
+  const correct=examRun.order.reduce((n,qi,k)=>n+(examRun.answers[k]===EXAM[qi].a?1:0),0);
+  const sec=examRun.sec;
+  if(examRun.timer) clearInterval(examRun.timer);
+  examRun=null;
+  const passed=correct>=10;
+  state.exam.attempts++;
+  state.exam.best=Math.max(state.exam.best,correct);
+  if(passed&&!state.exam.passed){
+    state.exam.passed=true;
+    state.exam.certId='ПУ-2026-'+String(Math.floor(1000+Math.random()*9000));
+  }
+  save(); updateChrome();
+  $('#examTimeWrap').style.display='none';
+  $('#examDots').innerHTML='';
+  const pct=Math.round(correct/12*100);
+  const colors=['var(--gold)','var(--blue)','var(--orange)','var(--green)','var(--red)','var(--cyan)'];
+  const burst=passed&&!RM?'<div class="burst">'+Array.from({length:16},(_,k)=>`<i style="background:${colors[k%6]};--tx:${Math.round(Math.cos(k/16*6.28)*140)}px;--ty:${Math.round(Math.sin(k/16*6.28)*90-40)}px;animation-delay:${k*20}ms"></i>`).join('')+'</div>':'';
+  $('#examBody').innerHTML=`
+    ${burst}
+    <div class="card anim" style="--d:0">
+      <div class="result-head">
+        <div class="score-ring ${passed?'pass':'fail'}" id="scoreRing">
+          <svg viewBox="0 0 120 120"><circle class="sr-bg" cx="60" cy="60" r="52"/><circle class="sr-fg" id="scoreArc" cx="60" cy="60" r="52"/></svg>
+          <b>${correct}<small>ИЗ 12</small></b>
+        </div>
+        <div style="flex:1;min-width:240px">
+          <h2 style="color:${passed?'var(--green)':'var(--red)'}">${passed?'Аттестация пройдена':'Порог не взят'}</h2>
+          <p>${passed?'Допуск к самостоятельному обслуживанию подшипниковых узлов подтверждён. Заберите сертификат ниже.':'Нужно 10 верных. Разберите ошибки ниже, повторите слабые модули — и попробуйте снова: вопросы перемешаются.'}</p>
+          <div class="chips-row">
+            <span class="chip">${icon('i-target')}${pct}% ВЕРНЫХ</span>
+            <span class="chip">${icon('i-clock')}${mmss(sec)}</span>
+            <span class="chip">${icon('i-refresh')}ПОПЫТКА ${state.exam.attempts}</span>
+          </div>
+          <button class="btn ghost" data-action="examstart">${icon('i-refresh')}Пройти ещё раз</button>
+        </div>
+      </div>
+      <div class="hazard" style="margin:18px 0"></div>
+      <div class="bp-title" style="margin-bottom:12px">${icon('i-clipboard')}РАЗБОР ОТВЕТОВ</div>
+      ${lastReview.map(r=>`
+        <div class="review-it ${r.ok?'ok':'bad'}">
+          <div class="ri-q">${icon(r.ok?'i-check':'i-x')}<span>${r.q}</span></div>
+          <div class="ri-a">${r.ok?'Ваш ответ: <b>'+r.correct+'</b>':'Ваш ответ: <s>'+r.yours+'</s> · Верно: <b>'+r.correct+'</b>'}</div>
+          <div class="ri-e">${r.e}</div>
+        </div>`).join('')}
+    </div>
+    <div id="certZone"></div>`;
+  requestAnimationFrame(()=>{ const arc=$('#scoreArc'); if(arc) arc.style.strokeDashoffset=String(326.7*(1-correct/12)); });
+  if(passed){ AudioFX.done(); toast('Аттестация пройдена: '+correct+'/12. Допуск получен!','good'); renderCertZone(); }
+  else AudioFX.bad();
+}
+let lastReview=[];
+function buildReview(run){
+  lastReview=run.order.map((qi,k)=>{
+    const q=EXAM[qi], yours=run.answers[k];
+    return {q:q.q,ok:yours===q.a,yours:yours===null?'—':q.o[yours],correct:q.o[q.a],e:q.e};
+  });
+}
+function renderCertZone(){
+  const zone=$('#certZone'); if(!zone||!state.exam.passed) return;
+  zone.innerHTML=`
+    <div class="cert-box anim" style="--d:1">
+      <h3>${icon('i-award')}Именной сертификат</h3>
+      <p style="font-size:13.5px;color:var(--muted)">Введите ФИО как в личном деле — сертификат сформируется мгновенно. Файл PNG подходит для печати и приложения к делу о повышении квалификации.</p>
+      <div class="cert-row">
+        <div class="field"><label>ФИО слесаря-ремонтника</label><input id="certName" value="${esc(state.exam.name)}" placeholder="Иванов Иван Иванович" maxlength="60" autocomplete="name"></div>
+        <button class="btn" data-action="certgen" id="certGenBtn">${icon('i-award')}Сформировать</button>
+        <a class="btn ghost" id="certDl" style="display:none" download="sertifikat_podshipnikovye_uzly.png">${icon('i-download')}Скачать PNG</a>
+      </div>
+      <div id="certHint" class="mono" style="font-size:11px;color:var(--red);display:none">// введите ФИО полностью (минимум 5 символов)</div>
+      <div id="certBox" style="display:none"><canvas id="certCanvas" width="1600" height="1130"></canvas></div>
+    </div>`;
+  if(state.exam.name&&state.exam.name.trim().length>=5) drawCertificate(state.exam.name);
+}
+function drawCertificate(name){
+  const box=$('#certBox'), cv=$('#certCanvas'); if(!cv) return;
+  const ctx=cv.getContext('2d'), W=1600, H=1130;
+  function paint(){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#F4EFE3'; ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle='#1E2A38'; ctx.lineWidth=6; ctx.strokeRect(36,36,W-72,H-72);
+    ctx.lineWidth=2; ctx.strokeRect(52,52,W-104,H-104);
+    for(let x=70;x<W-70;x+=40){ ctx.fillStyle=(x/40)%2?'#1E2A38':'#E8A81C'; ctx.save(); ctx.translate(x,78); ctx.transform(1,0,-.5,1,0,0); ctx.fillRect(0,0,20,16); ctx.restore(); }
+    ctx.save(); ctx.translate(W/2,H/2+30); ctx.globalAlpha=.05; ctx.fillStyle='#1E2A38';
+    for(let i=0;i<12;i++){ ctx.save(); ctx.rotate(i*Math.PI/6); ctx.fillRect(-38,-330,76,80); ctx.restore(); }
+    ctx.beginPath(); ctx.arc(0,0,290,0,7); ctx.fill();
+    ctx.globalAlpha=.08; ctx.fillStyle='#F4EFE3'; ctx.beginPath(); ctx.arc(0,0,190,0,7); ctx.fill();
+    ctx.restore();
+    ctx.fillStyle='#1E2A38'; ctx.textAlign='center';
+    ctx.font='26px "JetBrains Mono", monospace';
+    ctx.fillText('СЛУЖБА ГЛАВНОГО МЕХАНИКА · ПРОИЗВОДСТВЕННО-ТЕХНИЧЕСКИЙ ОТДЕЛ', W/2, 160);
+    ctx.font='86px "Russo One", sans-serif';
+    ctx.fillText('СЕРТИФИКАТ', W/2, 268);
+    ctx.fillStyle='#B26A00'; ctx.fillRect(W/2-190,292,380,6);
+    ctx.fillStyle='#3A4756'; ctx.font='28px Rubik, sans-serif';
+    ctx.fillText('подтверждает, что', W/2, 356);
+    ctx.fillStyle='#1E2A38'; ctx.font='58px "Russo One", sans-serif';
+    const nm=name.trim().toUpperCase();
+    ctx.fillText(nm.length>34?nm.slice(0,34)+'…':nm, W/2, 440);
+    ctx.strokeStyle='#B26A00'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(W/2-430,468); ctx.lineTo(W/2+430,468); ctx.stroke();
+    ctx.fillStyle='#3A4756'; ctx.font='27px Rubik, sans-serif';
+    ctx.fillText('профессия «Слесарь-ремонтник» (18452), успешно прошёл(ла) электронный курс', W/2, 522);
+    ctx.fillStyle='#1E2A38'; ctx.font='44px "Russo One", sans-serif';
+    ctx.fillText('ОБСЛУЖИВАНИЕ ПОДШИПНИКОВЫХ УЗЛОВ', W/2, 596);
+    ctx.fillStyle='#3A4756'; ctx.font='26px Rubik, sans-serif';
+    ctx.fillText('конструкция · смазка · монтаж и демонтаж · диагностика · охрана труда', W/2, 648);
+    ctx.font='30px Rubik, sans-serif'; ctx.fillStyle='#1E2A38';
+    ctx.fillText('Итоговая аттестация: '+state.exam.best+' из 12 ('+Math.round(state.exam.best/12*100)+'%) — ДОПУСК ПОДТВЕРЖДЁН', W/2, 730);
+    const date=new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
+    ctx.textAlign='left'; ctx.font='24px "JetBrains Mono", monospace'; ctx.fillStyle='#3A4756';
+    ctx.fillText('Дата: '+date, 120, 900);
+    ctx.fillText('№ '+(state.exam.certId||'ПУ-2026-0000'), 120, 946);
+    ctx.fillText('Объём: 6 этапов · ≈105 мин', 120, 992);
+    ctx.strokeStyle='#3A4756'; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(620,952); ctx.lineTo(980,952); ctx.stroke();
+    ctx.font='22px Rubik, sans-serif';
+    ctx.fillText('Инструктор производственного обучения', 620, 990);
+    ctx.save(); ctx.translate(1290,910); ctx.rotate(-.14);
+    ctx.strokeStyle='#1F5FA8'; ctx.lineWidth=5; ctx.beginPath(); ctx.arc(0,0,128,0,7); ctx.stroke();
+    ctx.lineWidth=2; ctx.beginPath(); ctx.arc(0,0,112,0,7); ctx.stroke();
+    ctx.fillStyle='#1F5FA8'; ctx.textAlign='center'; ctx.font='30px "Russo One", sans-serif';
+    ctx.fillText('ПТО', 0, -38); ctx.font='24px "Russo One", sans-serif';
+    ctx.fillText('ДОПУСК', 0, 4); ctx.fillText('ПОДТВЕРЖДЁН', 0, 40);
+    ctx.font='16px "JetBrains Mono", monospace'; ctx.fillText('· ГОСТ 3189-89 · ISO 10816 ·', 0, 76);
+    ctx.restore();
+    const dl=$('#certDl');
+    try{ dl.href=cv.toDataURL('image/png'); dl.style.display=''; }catch(e){}
+    box.style.display='';
+  }
+  paint();
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ if(document.body.dataset.view==='exam'&&$('#certCanvas')===cv) paint(); });
+}
+BIND.exam=function(){
+  renderExamBody();
+  if(examRun&&!examRun.timer){
+    examRun.timer=setInterval(()=>{ if(examRun){ examRun.sec++; const el=$('#examTime'); if(el) el.textContent=mmss(examRun.sec); } },1000);
+    onCleanup(()=>{ if(examRun&&examRun.timer){ clearInterval(examRun.timer); examRun.timer=null; } });
+  }
+};
+
+/* ---------------- ЗАВЕРШЕНИЕ / СБРОС ---------------- */
+function completeModule(btn){
+  const m=btn.dataset.m, next=btn.dataset.next;
+  if(!state.done[m]){
+    state.done[m]=true; save(); updateChrome();
+    const row=$('#finish-'+m);
+    if(row){
+      const st=document.createElement('span'); st.className='stamp amber pop'; st.textContent='ИЗУЧЕНО ✓';
+      row.querySelector('.fr-txt').after(st);
+    }
+    btn.disabled=true;
+    AudioFX.done();
+    toast('Модуль '+m[1]+' завершён. Прогресс сохранён.','good');
+    const to=setTimeout(()=>go(next),900);
+    onCleanup(()=>clearTimeout(to));
+  }else{
+    AudioFX.click(); go(next);
+  }
+}
+function resetProgress(){
+  const prev=JSON.stringify(state);
+  const snd=state.sound;
+  state=freshState(); state.sound=snd; save();
+  go(document.body.dataset.view);
+  toast('Прогресс курса сброшен','warn',{label:'ОТМЕНИТЬ',fn:()=>{
+    try{ state=JSON.parse(prev); }catch(e){ state=freshState(); }
+    save(); go(document.body.dataset.view); toast('Прогресс восстановлен','good');
+  }});
+  AudioFX.bad();
+}
+
+/* ---------------- ГЛОБАЛЬНАЯ ДЕЛЕГАЦИЯ ---------------- */
+document.addEventListener('click',e=>{
+  const nav=e.target.closest('[data-nav]');
+  if(nav){ AudioFX.click(); go(nav.dataset.nav); return; }
+  const el=e.target.closest('[data-action]');
+  if(!el) return;
+  const a=el.dataset.action;
+  switch(a){
+    case 'menu': $('#sidebar').classList.add('open'); $('#scrim').classList.add('show'); AudioFX.click(); break;
+    case 'drawer-close': closeDrawer(); break;
+    case 'sound':
+      state.sound=!state.sound; save(); AudioFX.setEnabled(state.sound); updateChrome();
+      if(state.sound) AudioFX.good();
+      toast(state.sound?'Звук включён':'Звук выключен — весь курс бесшумный','info');
+      break;
+    case 'reset-progress': resetProgress(); break;
+    case 'complete': completeModule(el); break;
+    case 'quizopt': handleQuizOpt(el); break;
+    case 'part': renderPart(el.dataset.part); AudioFX.click(); break;
+    case 'typetab': renderType(el.dataset.t); AudioFX.click(); break;
+    case 'exchip': { const inp=$('#decInput'); if(inp){ inp.value=el.dataset.v; renderDecode(); AudioFX.click(); } break; }
+    case 'defcard': { el.classList.toggle('open'); AudioFX.click(); break; }
+    case 'seqpick':
+      if(seqRun&&!seqRun.checked){ const i=+el.dataset.i; const k=seqRun.pool.indexOf(i); if(k>-1){ seqRun.pool.splice(k,1); seqRun.picked.push(i); renderSeq(); AudioFX.click(); } }
+      break;
+    case 'sequnpick':
+      if(seqRun){ const i=+el.dataset.i; const k=seqRun.picked.indexOf(i); if(k>-1){ seqRun.picked.splice(k,1); seqRun.pool.push(i); seqRun.checked=false; $('#seqResult').innerHTML=''; renderSeq(); AudioFX.click(); } }
+      break;
+    case 'seqshuffle': seqShuffle(); $('#seqResult').innerHTML=''; AudioFX.click(); break;
+    case 'seqcheck':
+      if(seqRun&&seqRun.picked.length===6){
+        seqRun.checked=true; renderSeq();
+        const ok=seqRun.picked.every((v,i)=>v===i);
+        const res=$('#seqResult');
+        if(ok){
+          state.task.seq=true; save();
+          res.innerHTML='<div class="note tip" style="margin:0">'+icon('i-check')+'<div><b>ВЕРНО — ПОРЯДОК СОБРАН</b>Замер → нагрев → посадка до упора → поджатие при остывании → контроль вращения и зазора → смазка и сборка. Именно так узел получает полный ресурс.</div></div>';
+          $('#seqDoneTag').innerHTML='<span class="tag ok">ПРАКТИКА ЗАЧТЕНА ✓</span>';
+          AudioFX.done(); toast('Практика монтажа зачтена','good');
+        }else{
+          const wrong=seqRun.picked.filter((v,i)=>v!==i).length;
+          res.innerHTML='<div class="note danger" style="margin:0">'+icon('i-alert')+'<div><b>ЕСТЬ ОШИБКИ: '+wrong+' ШАГ(А) НЕ НА МЕСТЕ</b>Красные шаги стоят неверно. Кликайте их, чтобы вернуть, и переставьте. Подсказка: всё начинается с замера посадочных мест.</div></div>';
+          AudioFX.bad();
+        }
+      }
+      break;
+    case 'safety':
+      if(safeRun&&!safeRun.stamped){ const i=+el.dataset.i; safeRun.checked[i]=!safeRun.checked[i]; renderSafe(); AudioFX.click(); }
+      break;
+    case 'safetygo':
+      if(safeRun&&safeRun.checked.every(Boolean)&&!safeRun.stamped){
+        safeRun.stamped=true; state.task.safety=true; save(); renderSafe();
+        AudioFX.done(); toast('Допуск оформлен. Работа разрешена.','good');
+      }
+      break;
+    case 'safetyreset':
+      safeRun={checked:SAFE_ITEMS.map(()=>false),stamped:false}; renderSafe(); AudioFX.click();
+      break;
+    case 'glosscat':
+      glFilter.cat=el.dataset.c;
+      $$('#glChips .chip').forEach(c=>c.classList.toggle('sel',c.dataset.c===glFilter.cat));
+      renderGloss(); AudioFX.click();
+      break;
+    case 'preset': if(bench) bench.preset(el.dataset.p); break;
+    case 'benchpause': if(bench) bench.pause(); break;
+    case 'benchreset': if(bench){ bench.reset(); AudioFX.click(); } break;
+    case 'benchreplace': if(bench) bench.replace(); break;
+    case 'examstart': startExam(); break;
+    case 'examopt':
+      if(examRun){
+        examRun.answers[examRun.i]=+el.dataset.o;
+        $$('.exam-opt').forEach(b=>b.classList.toggle('sel',+b.dataset.o===examRun.answers[examRun.i]));
+        const nb=$('[data-action="examnext"]'); if(nb) nb.disabled=false;
+        AudioFX.click();
+      }
+      break;
+    case 'examnext':
+      if(examRun&&examRun.answers[examRun.i]!==null){
+        if(examRun.i===11){ buildReview(examRun); finishExam(); }
+        else{ examRun.i++; renderExamBody(); AudioFX.click(); }
+      }
+      break;
+    case 'examback':
+      if(examRun&&examRun.i>0){ examRun.i--; renderExamBody(); AudioFX.click(); }
+      break;
+    case 'showcert': { const z=$('#certZone'); if(z){ renderCertZone(); z.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}); } break; }
+    case 'certgen': {
+      const inp=$('#certName'); if(!inp) break;
+      const name=inp.value.trim();
+      const hint=$('#certHint');
+      if(name.length<5){ hint.style.display=''; AudioFX.bad(); break; }
+      hint.style.display='none';
+      state.exam.name=name; save();
+      drawCertificate(name);
+      AudioFX.good(); toast('Сертификат сформирован — можно скачивать','good');
+      break;
+    }
+  }
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape') closeDrawer();
+});
+
+/* ---------------- СТАРТ ---------------- */
+const startView = VIEW_TITLES[state.last]?state.last:'overview';
+go(startView);
+</script>
+</body>
+</html>
