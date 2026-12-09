@@ -10,10 +10,10 @@
 <style>
 /* ============ ПАЛИТРА / БАЗА ============ */
 :root{
-  --bg:#0B1015; --bg2:#0E141B; --surface:#141C25; --surface2:#1A2430; --overlay:#202D3C;
-  --line:#243140; --line2:#33465E;
-  --text:#E9EFF5; --muted:#94A6B9; --faint:#5E7186;
-  --blue:#38B6FF; --amber:#FFB020; --orange:#FF6A2B; --red:#FF4D5E; --green:#35D07F; --cyan:#39E6D0; --gold:#FFD34D;
+  --bg:#141E27; --bg2:#18242F; --surface:#1F2C3A; --surface2:#263646; --overlay:#2E4053;
+  --line:#31465C; --line2:#44607E;
+  --text:#F2F7FC; --muted:#A7BACE; --faint:#71889F;
+  --blue:#4FC2FF; --amber:#FFBC3D; --orange:#FF7C45; --red:#FF6273; --green:#43DC8D; --cyan:#4FEBD8; --gold:#FFDB66;
   --brass:#C9A24B;
   --accent:var(--amber);
   --disp:'Russo One','Arial Black',sans-serif;
@@ -33,13 +33,13 @@ body[data-view="exam"]{--accent:var(--gold)}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font:400 15.5px/1.65 var(--body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
-::selection{background:color-mix(in srgb,var(--amber) 60%,transparent);color:#0B1015}
+::selection{background:color-mix(in srgb,var(--amber) 60%,transparent);color:#141E27}
 /* скроллбары в стиле курса */
 ::-webkit-scrollbar{width:12px;height:10px}
-::-webkit-scrollbar-track{background:#0B1015}
-::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#7A5A16,#B26A00);border:3px solid #0B1015;border-radius:8px}
+::-webkit-scrollbar-track{background:#141E27}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#7A5A16,#B26A00);border:3px solid #141E27;border-radius:8px}
 ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--amber),var(--orange))}
-*{scrollbar-width:thin;scrollbar-color:#B26A00 #0B1015}
+*{scrollbar-width:thin;scrollbar-color:#B26A00 #141E27}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 input,select{font:inherit;color:var(--text)}
 a{color:var(--blue);text-decoration:none}
@@ -51,13 +51,13 @@ h1,h2,h3,.disp{font-family:var(--disp);font-weight:400;letter-spacing:.4px}
 
 /* ============ ФОНОВЫЕ СЛОИ ============ */
 .bg{position:fixed;inset:0;z-index:-1;background:
-  radial-gradient(1100px 600px at 85% -10%, #12202E 0%, transparent 60%),
+  radial-gradient(1100px 600px at 85% -10%, #1A3042 0%, transparent 60%),
   linear-gradient(180deg,var(--bg2),var(--bg) 40%)}
 .bg-grid{position:absolute;inset:0;opacity:.55;background:
-  repeating-linear-gradient(0deg,rgba(56,182,255,.045) 0 1px,transparent 1px 56px),
-  repeating-linear-gradient(90deg,rgba(56,182,255,.045) 0 1px,transparent 1px 56px),
-  repeating-linear-gradient(0deg,rgba(56,182,255,.02) 0 1px,transparent 1px 14px),
-  repeating-linear-gradient(90deg,rgba(56,182,255,.02) 0 1px,transparent 1px 14px)}
+  repeating-linear-gradient(0deg,rgba(79,194,255,.05) 0 1px,transparent 1px 56px),
+  repeating-linear-gradient(90deg,rgba(79,194,255,.05) 0 1px,transparent 1px 56px),
+  repeating-linear-gradient(0deg,rgba(79,194,255,.025) 0 1px,transparent 1px 14px),
+  repeating-linear-gradient(90deg,rgba(79,194,255,.025) 0 1px,transparent 1px 14px)}
 .bg-glow{position:absolute;width:60vw;height:60vw;border-radius:50%;filter:blur(90px);opacity:.16;transition:background 1s}
 .bg-glow.g1{top:-25vw;left:-15vw;background:radial-gradient(circle,var(--accent),transparent 65%);animation:drift1 26s ease-in-out infinite alternate}
 .bg-glow.g2{bottom:-30vw;right:-18vw;background:radial-gradient(circle,var(--blue),transparent 65%);animation:drift2 32s ease-in-out infinite alternate}
@@ -69,7 +69,7 @@ h1,h2,h3,.disp{font-family:var(--disp);font-weight:400;letter-spacing:.4px}
 .topbar{position:fixed;top:0;left:0;right:0;height:var(--head-h);z-index:60;display:flex;align-items:center;gap:14px;padding:0 18px;
   background:color-mix(in srgb,var(--bg2) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
-.brand-logo{width:38px;height:38px;flex:none;color:var(--amber);filter:drop-shadow(0 0 8px rgba(255,176,32,.4))}
+.brand-logo{width:38px;height:38px;flex:none;color:var(--amber);filter:drop-shadow(0 0 8px rgba(255,188,61,.4))}
 .brand-txt{min-width:0}
 .brand-title{font-family:var(--disp);font-size:15px;letter-spacing:.6px;white-space:nowrap}
 .brand-sub{font-family:var(--mono);font-size:9.5px;color:var(--faint);letter-spacing:1.4px;white-space:nowrap}
@@ -102,7 +102,7 @@ h1,h2,h3,.disp{font-family:var(--disp);font-weight:400;letter-spacing:.4px}
 .nav-it .ic{width:18px;height:18px}
 .side-foot{margin-top:auto;padding:14px 12px 4px;border-top:1px solid var(--line)}
 .side-bar{height:8px;border-radius:6px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin:8px 0 6px}
-.side-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--amber),var(--gold));transition:width .8s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 10px rgba(255,176,32,.5)}
+.side-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--amber),var(--gold));transition:width .8s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 10px rgba(255,188,61,.5)}
 .side-foot small{font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:1px}
 .reset-btn{display:flex;align-items:center;gap:7px;margin-top:10px;font-size:11.5px;color:var(--faint);font-family:var(--mono);padding:6px 2px;transition:.2s}
 .reset-btn:hover{color:var(--red)}
@@ -158,12 +158,12 @@ table.tbl{width:100%;border-collapse:collapse;min-width:560px;font-size:13.5px}
 .tbl th{font-family:var(--mono);font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);text-align:left;padding:11px 14px;background:var(--surface2);border-bottom:1px solid var(--line2)}
 .tbl td{padding:11px 14px;border-bottom:1px solid var(--line);color:#C6D2DE;vertical-align:top}
 .tbl tr:last-child td{border-bottom:none}
-.tbl tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+.tbl tr:nth-child(even) td{background:rgba(255,255,255,.03)}
 .tbl td:first-child{color:var(--text);font-weight:500}
 .tbl .mono{font-size:12px;color:var(--amber)}
 
 /* кнопки / чипы */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 22px;border-radius:11px;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 65%,var(--orange)));color:#0B1015;font-weight:600;font-size:14.5px;letter-spacing:.2px;transition:.2s;border:1px solid transparent;box-shadow:0 4px 18px color-mix(in srgb,var(--accent) 30%,transparent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 22px;border-radius:11px;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 65%,var(--orange)));color:#141E27;font-weight:600;font-size:14.5px;letter-spacing:.2px;transition:.2s;border:1px solid transparent;box-shadow:0 4px 18px color-mix(in srgb,var(--accent) 30%,transparent)}
 .btn:hover{transform:translateY(-2px);box-shadow:0 8px 26px color-mix(in srgb,var(--accent) 45%,transparent)}
 .btn:active{transform:translateY(0) scale(.98)}
 .btn:disabled{opacity:.4;pointer-events:none;box-shadow:none}
@@ -200,7 +200,7 @@ button.chip.sel{background:color-mix(in srgb,var(--accent) 16%,transparent);bord
 .q-opt:hover{border-color:var(--accent);color:var(--text);transform:translateX(3px)}
 .q-opt .ql{font-family:var(--mono);font-size:11px;width:26px;height:26px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:7px;border:1px solid var(--line2);color:var(--faint)}
 .q-opt.right{border-color:var(--green);background:color-mix(in srgb,var(--green) 12%,transparent);color:var(--text)}
-.q-opt.right .ql{background:var(--green);color:#0B1015;border-color:var(--green)}
+.q-opt.right .ql{background:var(--green);color:#141E27;border-color:var(--green)}
 .q-opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,transparent);animation:shake .35s}
 .q-opt.wrong .ql{background:var(--red);color:#fff;border-color:var(--red)}
 .q-opt:disabled{cursor:default;opacity:.75}
@@ -229,12 +229,12 @@ button.chip.sel{background:color-mix(in srgb,var(--accent) 16%,transparent);bord
 .hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}
 .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
 .hero-art{position:relative;min-height:340px;display:flex;align-items:center;justify-content:center;will-change:transform}
-.hero-art svg{width:min(100%,430px);height:auto;filter:drop-shadow(0 20px 50px rgba(0,0,0,.5))}
+.hero-art svg{width:min(100%,430px);height:auto;filter:drop-shadow(0 20px 50px rgba(0,0,0,.3))}
 .spin-slow,.spin-fast{transform-origin:center;transform-box:fill-box}
 .spin-slow{animation:rot 16s linear infinite}
 .spin-fast{animation:rot 7s linear infinite}
 @keyframes rot{to{transform:rotate(360deg)}}
-.float-chip{position:absolute;font-family:var(--mono);font-size:10.5px;letter-spacing:1px;padding:6px 12px;border-radius:8px;background:color-mix(in srgb,var(--surface2) 88%,transparent);border:1px solid var(--line2);color:var(--amber);backdrop-filter:blur(4px);animation:floaty 5s ease-in-out infinite;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.float-chip{position:absolute;font-family:var(--mono);font-size:10.5px;letter-spacing:1px;padding:6px 12px;border-radius:8px;background:color-mix(in srgb,var(--surface2) 88%,transparent);border:1px solid var(--line2);color:var(--amber);backdrop-filter:blur(4px);animation:floaty 5s ease-in-out infinite;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 .float-chip.c2{color:var(--blue);animation-delay:-1.6s}
 .float-chip.c3{color:var(--green);animation-delay:-3.1s}
 .float-chip.c4{color:var(--cyan);animation-delay:-2.2s}
@@ -251,7 +251,7 @@ button.chip.sel{background:color-mix(in srgb,var(--accent) 16%,transparent);bord
 .mod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
 .mod-card{position:relative;display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(165deg,var(--surface),var(--bg2));text-align:left;transition:.22s;overflow:hidden}
 .mod-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--mc),transparent)}
-.mod-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--mc) 50%,var(--line));box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 24px color-mix(in srgb,var(--mc) 15%,transparent)}
+.mod-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--mc) 50%,var(--line));box-shadow:0 14px 34px rgba(0,0,0,.25),0 0 24px color-mix(in srgb,var(--mc) 15%,transparent)}
 .mod-card .mc-top{display:flex;align-items:center;justify-content:space-between}
 .mod-card .mc-num{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:2px}
 .mod-card .ic{width:26px;height:26px;color:var(--mc)}
@@ -264,7 +264,7 @@ button.chip.sel{background:color-mix(in srgb,var(--accent) 16%,transparent);bord
 
 /* ============ АНАТОМИЯ / ТИПЫ / ДЕКОДЕР ============ */
 .anat{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
-.anat-svg-box{background:radial-gradient(circle at 50% 45%,#16202B,var(--bg2) 75%);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;align-items:center;justify-content:center}
+.anat-svg-box{background:radial-gradient(circle at 50% 45%,#20303F,var(--bg2) 75%);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;align-items:center;justify-content:center}
 .anat-svg-box svg{width:100%;max-width:380px;height:auto}
 .part{cursor:pointer;transition:opacity .25s}
 .part .vis{transition:filter .25s}
@@ -277,7 +277,7 @@ button.chip.sel{background:color-mix(in srgb,var(--accent) 16%,transparent);bord
 .part-panel .pp-def{font-size:13px;color:var(--muted);border-left:3px solid var(--red);padding-left:12px}
 .type-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .type-body{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:center;animation:fadeUp .35s both}
-.type-body .tb-svg{background:radial-gradient(circle at 50% 45%,#16202B,var(--bg2) 75%);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.type-body .tb-svg{background:radial-gradient(circle at 50% 45%,#20303F,var(--bg2) 75%);border:1px solid var(--line);border-radius:var(--r);padding:14px}
 .type-body h3{font-size:17px;text-transform:uppercase;margin-bottom:4px}
 .type-body .tb-ex{font-family:var(--mono);font-size:12px;color:var(--amber);margin-bottom:10px}
 .type-body p{font-size:14px;color:#C6D2DE;margin-bottom:12px}
@@ -305,7 +305,7 @@ button.chip.sel{background:color-mix(in srgb,var(--accent) 16%,transparent);bord
 .field select{cursor:pointer}
 .field select option{background:var(--surface)}
 .calc-out{padding:20px;border-radius:var(--r);border:1px solid color-mix(in srgb,var(--amber) 40%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--amber) 9%,var(--surface)),var(--bg2))}
-.calc-big{font-family:var(--disp);font-size:44px;color:var(--amber);line-height:1;text-shadow:0 0 26px rgba(255,176,32,.4)}
+.calc-big{font-family:var(--disp);font-size:44px;color:var(--amber);line-height:1;text-shadow:0 0 26px rgba(255,188,61,.4)}
 .calc-big small{font-size:18px;color:var(--muted)}
 .fill-vis{height:16px;border-radius:8px;border:1px solid var(--line2);background:var(--bg);position:relative;overflow:hidden;margin:14px 0 6px}
 .fill-vis .zone{position:absolute;top:0;bottom:0;left:30%;width:20%;background:color-mix(in srgb,var(--green) 22%,transparent);border-left:1px dashed var(--green);border-right:1px dashed var(--green)}
@@ -323,7 +323,7 @@ button.chip.sel{background:color-mix(in srgb,var(--accent) 16%,transparent);bord
 .seq-it{display:flex;gap:11px;align-items:center;text-align:left;padding:11px 13px;border-radius:10px;border:1px solid var(--line2);background:var(--surface);font-size:13.5px;transition:.16s;color:#C6D2DE;width:100%}
 .seq-it:hover{border-color:var(--orange);transform:translateX(3px);color:var(--text)}
 .seq-it .sn{font-family:var(--mono);font-size:11px;width:24px;height:24px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:7px;background:var(--bg);border:1px solid var(--line2);color:var(--orange)}
-.seq-it.ok{border-color:var(--green)}.seq-it.ok .sn{background:var(--green);color:#0B1015;border-color:var(--green)}
+.seq-it.ok{border-color:var(--green)}.seq-it.ok .sn{background:var(--green);color:#141E27;border-color:var(--green)}
 .seq-it.bad{border-color:var(--red)}.seq-it.bad .sn{background:var(--red);color:#fff;border-color:var(--red)}
 .seq-result{margin-top:14px;font-size:14px}
 .mount-compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
@@ -338,7 +338,7 @@ button.chip.sel{background:color-mix(in srgb,var(--accent) 16%,transparent);bord
 /* дефекты */
 .def-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .def-card{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden;transition:.2s;text-align:left;padding:0}
-.def-card:hover{border-color:color-mix(in srgb,var(--red) 45%,var(--line));transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.4)}
+.def-card:hover{border-color:color-mix(in srgb,var(--red) 45%,var(--line));transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.2)}
 .def-card .dc-head{padding:16px 16px 12px;display:block;width:100%}
 .def-card svg{width:100%;height:110px;display:block;margin-bottom:10px}
 .def-card h3{font-size:14px;text-transform:uppercase;line-height:1.3}
@@ -354,7 +354,7 @@ button.chip.sel{background:color-mix(in srgb,var(--accent) 16%,transparent);bord
 .dc-more .ic{width:12px;height:12px;transition:.25s}
 
 /* ============ СТЕНД ============ */
-.bench{border:1px solid var(--line2);border-radius:16px;background:linear-gradient(170deg,#151E28,#0D1319);overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.bench{border:1px solid var(--line2);border-radius:16px;background:linear-gradient(170deg,#1F2C39,#16202B);overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.3)}
 .bench-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--surface2)}
 .bench-head .bh-title{font-family:var(--disp);font-size:14px;letter-spacing:1px;text-transform:uppercase;display:flex;align-items:center;gap:9px}
 .bench-head .bh-title .ic{color:var(--red)}
@@ -368,13 +368,13 @@ button.chip.sel{background:color-mix(in srgb,var(--accent) 16%,transparent);bord
 .status-pill.alarm{color:var(--red);border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent);animation:blink 1s steps(2) infinite}
 .bench-grid{display:grid;grid-template-columns:1.15fr .85fr}
 .bench-stage-wrap{padding:16px;border-right:1px solid var(--line)}
-.bench-stage{position:relative;height:330px;border-radius:12px;background:radial-gradient(circle at 50% 46%,#131C26,#0A0F14 78%);border:1px solid var(--line);overflow:hidden;transition:box-shadow .4s}
-.bench-stage.alarm{box-shadow:inset 0 0 60px rgba(255,77,94,.22)}
-.bench-stage.warn{box-shadow:inset 0 0 50px rgba(255,176,32,.14)}
+.bench-stage{position:relative;height:330px;border-radius:12px;background:radial-gradient(circle at 50% 46%,#1D2A37,#111920 78%);border:1px solid var(--line);overflow:hidden;transition:box-shadow .4s}
+.bench-stage.alarm{box-shadow:inset 0 0 60px rgba(255,98,115,.22)}
+.bench-stage.warn{box-shadow:inset 0 0 50px rgba(255,188,61,.14)}
 .bench-stage canvas{position:absolute;inset:0;width:100%;height:100%}
 .bench-fail{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(8,10,14,.72);backdrop-filter:blur(2px);text-align:center;padding:20px;z-index:2}
 .bench-fail.show{display:flex;animation:fadeUp .4s both}
-.bench-fail b{font-family:var(--disp);font-size:20px;color:var(--red);letter-spacing:2px;text-shadow:0 0 24px rgba(255,77,94,.6)}
+.bench-fail b{font-family:var(--disp);font-size:20px;color:var(--red);letter-spacing:2px;text-shadow:0 0 24px rgba(255,98,115,.6)}
 .bench-fail span{font-size:13px;color:var(--muted);max-width:34ch}
 .stage-chip{position:absolute;left:12px;bottom:10px;font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.8px;z-index:1}
 .gauges{display:grid;grid-template-columns:auto 1fr;gap:14px;margin-top:14px;align-items:stretch}
@@ -403,10 +403,10 @@ button.chip.sel{background:color-mix(in srgb,var(--accent) 16%,transparent);bord
 .ctl-head output{font-family:var(--mono);font-size:12px;color:var(--accent);font-weight:600}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:4px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 55%,var(--line)),var(--line));border:1px solid var(--line2)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF3D6,var(--accent) 65%);border:2px solid #0B1015;margin-top:-7px;box-shadow:0 0 10px color-mix(in srgb,var(--accent) 60%,transparent);transition:transform .15s}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF3D6,var(--accent) 65%);border:2px solid #141E27;margin-top:-7px;box-shadow:0 0 10px color-mix(in srgb,var(--accent) 60%,transparent);transition:transform .15s}
 input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.2)}
 input[type=range]::-moz-range-track{height:6px;border-radius:4px;background:var(--line);border:1px solid var(--line2)}
-input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid #0B1015;box-shadow:0 0 10px color-mix(in srgb,var(--accent) 60%,transparent)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid #141E27;box-shadow:0 0 10px color-mix(in srgb,var(--accent) 60%,transparent)}
 .bench-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .bench-log-wrap{border-top:1px solid var(--line);padding:12px 18px 16px}
 .bench-log{max-height:150px;overflow-y:auto;display:flex;flex-direction:column;gap:5px;padding-right:6px}
@@ -430,7 +430,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .safe-it:hover{border-color:var(--green)}
 .safe-it .box{width:22px;height:22px;flex:none;border-radius:6px;border:2px solid var(--line2);display:flex;align-items:center;justify-content:center;transition:.18s;color:transparent}
 .safe-it.on{border-color:color-mix(in srgb,var(--green) 55%,transparent);background:color-mix(in srgb,var(--green) 7%,transparent);color:var(--text)}
-.safe-it.on .box{background:var(--green);border-color:var(--green);color:#0B1015}
+.safe-it.on .box{background:var(--green);border-color:var(--green);color:#141E27}
 .safe-it .box .ic{width:14px;height:14px;stroke-width:3}
 .safe-done{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:16px}
 
@@ -461,7 +461,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .exam-opt:hover{border-color:var(--gold);transform:translateX(4px);color:var(--text)}
 .exam-opt .ql{font-family:var(--mono);width:30px;height:30px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid var(--line2);color:var(--faint);font-size:12px}
 .exam-opt.sel{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent);color:var(--text)}
-.exam-opt.sel .ql{background:var(--gold);color:#0B1015;border-color:var(--gold)}
+.exam-opt.sel .ql{background:var(--gold);color:#141E27;border-color:var(--gold)}
 .exam-nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
 .score-ring{position:relative;width:150px;height:150px;flex:none}
 .score-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
@@ -487,14 +487,14 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .cert-box h3{font-size:17px;text-transform:uppercase;color:var(--gold);margin-bottom:6px;display:flex;align-items:center;gap:10px}
 .cert-row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin:14px 0}
 .cert-row .field{flex:1;min-width:240px;margin:0}
-#certCanvas{width:100%;height:auto;border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.55);display:block;margin-top:14px}
+#certCanvas{width:100%;height:auto;border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.30);display:block;margin-top:14px}
 .burst{position:relative;height:0}
 .burst i{position:absolute;left:50%;top:0;width:9px;height:9px;border-radius:2px;animation:pop .9s cubic-bezier(.1,.8,.3,1) both}
 @keyframes pop{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--tx),var(--ty)) rotate(300deg);opacity:0}}
 
 /* тосты */
 .toasts{position:fixed;right:18px;bottom:18px;z-index:90;display:flex;flex-direction:column;gap:10px;max-width:min(380px,calc(100vw - 32px))}
-.toast{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:12px;background:var(--overlay);border:1px solid var(--line2);border-left:4px solid var(--blue);box-shadow:0 14px 40px rgba(0,0,0,.55);animation:toastIn .35s cubic-bezier(.2,.9,.3,1.2) both;font-size:13.5px;position:relative;overflow:hidden}
+.toast{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:12px;background:var(--overlay);border:1px solid var(--line2);border-left:4px solid var(--blue);box-shadow:0 14px 40px rgba(0,0,0,.30);animation:toastIn .35s cubic-bezier(.2,.9,.3,1.2) both;font-size:13.5px;position:relative;overflow:hidden}
 .toast.good{border-left-color:var(--green)}.toast.good .ic{color:var(--green)}
 .toast.bad{border-left-color:var(--red)}.toast.bad .ic{color:var(--red)}
 .toast.warn{border-left-color:var(--amber)}.toast.warn .ic{color:var(--amber)}
@@ -513,7 +513,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 
 /* ============ АДАПТИВ ============ */
 @media (max-width:1080px){
-  .sidebar{transform:translateX(-102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);width:min(300px,84vw);box-shadow:30px 0 70px rgba(0,0,0,.5)}
+  .sidebar{transform:translateX(-102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);width:min(300px,84vw);box-shadow:30px 0 70px rgba(0,0,0,.3)}
   .sidebar.open{transform:none}
   main{margin-left:0}
   .menu-btn{display:flex}
@@ -871,7 +871,7 @@ function bearingSVG(type,size){
     return '<svg viewBox="0 0 '+size+' '+size+'" width="'+size+'" height="'+size+'" role="img" aria-label="Упорный подшипник, вид сбоку">'+defs+
       '<rect x="'+x0+'" y="'+(c-bh*1.9)+'" width="'+w+'" height="'+bh+'" rx="3" fill="url(#'+gid+'s)"/>'+
       '<rect x="'+x0+'" y="'+(c+bh*.9)+'" width="'+w+'" height="'+bh+'" rx="3" fill="url(#'+gid+'s)"/>'+balls+
-      '<line x1="'+c+'" y1="'+(c-bh*3.2)+'" x2="'+c+'" y2="'+(c+bh*3.2)+'" stroke="#39E6D0" stroke-width="1" stroke-dasharray="5 5" opacity=".5"/></svg>';
+      '<line x1="'+c+'" y1="'+(c-bh*3.2)+'" x2="'+c+'" y2="'+(c+bh*3.2)+'" stroke="#4FEBD8" stroke-width="1" stroke-dasharray="5 5" opacity=".5"/></svg>';
   }
   const N = type==='roller'?10:9;
   const orb=R*.62, er = type==='ball'?R*.13:R*.12;
@@ -889,10 +889,10 @@ function bearingSVG(type,size){
     cage+='<rect x="'+(x-R*.035)+'" y="'+(y-R*.16)+'" width="'+(R*.07)+'" height="'+(R*.32)+'" rx="2" fill="#C9A24B" opacity=".75" transform="rotate('+deg+' '+x+' '+y+')"/>';
   }
   return '<svg viewBox="0 0 '+size+' '+size+'" width="'+size+'" height="'+size+'" role="img" aria-label="Подшипник, вид спереди">'+defs+
-    '<circle cx="'+c+'" cy="'+c+'" r="'+(orb)+'" stroke="#FFB020" stroke-width="'+(R*.34)+'" fill="none" opacity=".14"/>'+
+    '<circle cx="'+c+'" cy="'+c+'" r="'+(orb)+'" stroke="#FFBC3D" stroke-width="'+(R*.34)+'" fill="none" opacity=".14"/>'+
     '<circle cx="'+c+'" cy="'+c+'" r="'+(R*.9)+'" stroke="url(#'+gid+'s)" stroke-width="'+(R*.18)+'" fill="none"/>'+
     '<circle cx="'+c+'" cy="'+c+'" r="'+(R*.35)+'" stroke="url(#'+gid+'s)" stroke-width="'+(R*.16)+'" fill="none"/>'+
-    '<circle cx="'+c+'" cy="'+c+'" r="'+(R*.24)+'" fill="#1A2430"/>'+cage+els+'</svg>';
+    '<circle cx="'+c+'" cy="'+c+'" r="'+(R*.24)+'" fill="#263646"/>'+cage+els+'</svg>';
 }
 
 /* ---------------- ДАННЫЕ: ТИПЫ / ДЕТАЛИ / ДЕКОДЕР ---------------- */
@@ -1095,28 +1095,28 @@ function heroBearingSVG(){
     <defs>
       <radialGradient id="hs" cx="38%" cy="30%" r="80%"><stop offset="0%" stop-color="#93A7BB"/><stop offset="55%" stop-color="#4E5E6E"/><stop offset="100%" stop-color="#242E39"/></radialGradient>
       <radialGradient id="hb" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#EDF3F9"/><stop offset="55%" stop-color="#9FB2C4"/><stop offset="100%" stop-color="#39434F"/></radialGradient>
-      <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#39E6D0"/></marker>
+      <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4FEBD8"/></marker>
     </defs>
-    <line x1="260" y1="30" x2="260" y2="490" stroke="#39E6D0" stroke-width="1" stroke-dasharray="7 6" opacity=".35"/>
-    <line x1="30" y1="260" x2="490" y2="260" stroke="#39E6D0" stroke-width="1" stroke-dasharray="7 6" opacity=".35"/>
-    <circle cx="260" cy="260" r="112" stroke="#FFB020" stroke-width="56" fill="none" opacity=".13"/>
+    <line x1="260" y1="30" x2="260" y2="490" stroke="#4FEBD8" stroke-width="1" stroke-dasharray="7 6" opacity=".35"/>
+    <line x1="30" y1="260" x2="490" y2="260" stroke="#4FEBD8" stroke-width="1" stroke-dasharray="7 6" opacity=".35"/>
+    <circle cx="260" cy="260" r="112" stroke="#FFBC3D" stroke-width="56" fill="none" opacity=".13"/>
     <circle cx="260" cy="260" r="152" stroke="url(#hs)" stroke-width="30" fill="none"/>
-    <circle cx="260" cy="260" r="167" stroke="#0B1015" stroke-width="1.5" fill="none"/>
-    <circle cx="260" cy="260" r="137" stroke="#0B1015" stroke-width="1.5" fill="none"/>
+    <circle cx="260" cy="260" r="167" stroke="#141E27" stroke-width="1.5" fill="none"/>
+    <circle cx="260" cy="260" r="137" stroke="#141E27" stroke-width="1.5" fill="none"/>
     <g class="spin-slow">${pockets}${balls}</g>
     <g class="spin-fast">
       <circle cx="260" cy="260" r="69" stroke="url(#hs)" stroke-width="28" fill="none"/>
-      <circle cx="260" cy="260" r="44" fill="#1B2530"/>
-      <rect x="252" y="212" width="16" height="14" fill="#0B1015"/>
-      <circle cx="260" cy="260" r="4" fill="#39E6D0" opacity=".7"/>
+      <circle cx="260" cy="260" r="44" fill="#263442"/>
+      <rect x="252" y="212" width="16" height="14" fill="#141E27"/>
+      <circle cx="260" cy="260" r="4" fill="#4FEBD8" opacity=".7"/>
     </g>
-    <line x1="93" y1="470" x2="427" y2="470" stroke="#39E6D0" stroke-width="1.4" marker-start="url(#arr)" marker-end="url(#arr)"/>
-    <line x1="93" y1="440" x2="93" y2="480" stroke="#39E6D0" stroke-width="1" opacity=".5"/>
-    <line x1="427" y1="440" x2="427" y2="480" stroke="#39E6D0" stroke-width="1" opacity=".5"/>
-    <text x="260" y="462" text-anchor="middle" fill="#39E6D0" font-family="JetBrains Mono,monospace" font-size="15">Ø52 (D)</text>
-    <line x1="216" y1="316" x2="304" y2="316" stroke="#FFB020" stroke-width="1.3" marker-start="url(#arr)" marker-end="url(#arr)" opacity=".9"/>
-    <text x="260" y="336" text-anchor="middle" fill="#FFB020" font-family="JetBrains Mono,monospace" font-size="13">Ø25 (d)</text>
-    <text x="260" y="52" text-anchor="middle" fill="#5E7186" font-family="JetBrains Mono,monospace" font-size="12" letter-spacing="3">РАЗРЕЗ A–A · М 2:1</text>
+    <line x1="93" y1="470" x2="427" y2="470" stroke="#4FEBD8" stroke-width="1.4" marker-start="url(#arr)" marker-end="url(#arr)"/>
+    <line x1="93" y1="440" x2="93" y2="480" stroke="#4FEBD8" stroke-width="1" opacity=".5"/>
+    <line x1="427" y1="440" x2="427" y2="480" stroke="#4FEBD8" stroke-width="1" opacity=".5"/>
+    <text x="260" y="462" text-anchor="middle" fill="#4FEBD8" font-family="JetBrains Mono,monospace" font-size="15">Ø52 (D)</text>
+    <line x1="216" y1="316" x2="304" y2="316" stroke="#FFBC3D" stroke-width="1.3" marker-start="url(#arr)" marker-end="url(#arr)" opacity=".9"/>
+    <text x="260" y="336" text-anchor="middle" fill="#FFBC3D" font-family="JetBrains Mono,monospace" font-size="13">Ø25 (d)</text>
+    <text x="260" y="52" text-anchor="middle" fill="#71889F" font-family="JetBrains Mono,monospace" font-size="12" letter-spacing="3">РАЗРЕЗ A–A · М 2:1</text>
   </svg>`;
 }
 BIND.overview=function(){
@@ -1233,16 +1233,16 @@ function anatomySVG(){
   return `<svg class="anatomy-svg has-sel" id="anatomySvg" viewBox="0 0 360 360" role="img" aria-label="Интерактивная схема подшипника">
     <defs><radialGradient id="as" cx="38%" cy="30%" r="80%"><stop offset="0%" stop-color="#93A7BB"/><stop offset="55%" stop-color="#4E5E6E"/><stop offset="100%" stop-color="#242E39"/></radialGradient>
     <radialGradient id="ab" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#EDF3F9"/><stop offset="55%" stop-color="#9FB2C4"/><stop offset="100%" stop-color="#39434F"/></radialGradient></defs>
-    <line x1="180" y1="14" x2="180" y2="346" stroke="#39E6D0" stroke-width="1" stroke-dasharray="6 6" opacity=".3"/>
-    <line x1="14" y1="180" x2="346" y2="180" stroke="#39E6D0" stroke-width="1" stroke-dasharray="6 6" opacity=".3"/>
-    <circle cx="180" cy="180" r="110" stroke="#FFB020" stroke-width="42" fill="none" opacity=".12"/>
-    <g class="part" data-action="part" data-part="gap" tabindex="-1"><circle cx="180" cy="180" r="110" stroke="rgba(0,0,0,0)" stroke-width="44" fill="none" style="pointer-events:stroke"/><circle class="vis" cx="180" cy="180" r="127" stroke="#FFB020" stroke-width="1" stroke-dasharray="3 5" fill="none" opacity=".8"/><circle class="vis" cx="180" cy="180" r="93" stroke="#FFB020" stroke-width="1" stroke-dasharray="3 5" fill="none" opacity=".8"/></g>
-    <g class="part" data-action="part" data-part="outer"><circle cx="180" cy="180" r="150" stroke="rgba(0,0,0,0)" stroke-width="30" fill="none" style="pointer-events:stroke"/><circle class="vis" cx="180" cy="180" r="150" stroke="url(#as)" stroke-width="26" fill="none"/><circle class="vis" cx="180" cy="180" r="163" stroke="#0B1015" stroke-width="1.4" fill="none"/><circle class="vis" cx="180" cy="180" r="137" stroke="#0B1015" stroke-width="1.4" fill="none"/></g>
-    <g class="part" data-action="part" data-part="race"><circle cx="180" cy="180" r="136" stroke="rgba(0,0,0,0)" stroke-width="9" fill="none" style="pointer-events:stroke"/><circle cx="180" cy="180" r="84" stroke="rgba(0,0,0,0)" stroke-width="9" fill="none" style="pointer-events:stroke"/><circle class="vis" cx="180" cy="180" r="136" stroke="#39E6D0" stroke-width="2" fill="none" opacity=".85"/><circle class="vis" cx="180" cy="180" r="84" stroke="#39E6D0" stroke-width="2" fill="none" opacity=".85"/></g>
+    <line x1="180" y1="14" x2="180" y2="346" stroke="#4FEBD8" stroke-width="1" stroke-dasharray="6 6" opacity=".3"/>
+    <line x1="14" y1="180" x2="346" y2="180" stroke="#4FEBD8" stroke-width="1" stroke-dasharray="6 6" opacity=".3"/>
+    <circle cx="180" cy="180" r="110" stroke="#FFBC3D" stroke-width="42" fill="none" opacity=".12"/>
+    <g class="part" data-action="part" data-part="gap" tabindex="-1"><circle cx="180" cy="180" r="110" stroke="rgba(0,0,0,0)" stroke-width="44" fill="none" style="pointer-events:stroke"/><circle class="vis" cx="180" cy="180" r="127" stroke="#FFBC3D" stroke-width="1" stroke-dasharray="3 5" fill="none" opacity=".8"/><circle class="vis" cx="180" cy="180" r="93" stroke="#FFBC3D" stroke-width="1" stroke-dasharray="3 5" fill="none" opacity=".8"/></g>
+    <g class="part" data-action="part" data-part="outer"><circle cx="180" cy="180" r="150" stroke="rgba(0,0,0,0)" stroke-width="30" fill="none" style="pointer-events:stroke"/><circle class="vis" cx="180" cy="180" r="150" stroke="url(#as)" stroke-width="26" fill="none"/><circle class="vis" cx="180" cy="180" r="163" stroke="#141E27" stroke-width="1.4" fill="none"/><circle class="vis" cx="180" cy="180" r="137" stroke="#141E27" stroke-width="1.4" fill="none"/></g>
+    <g class="part" data-action="part" data-part="race"><circle cx="180" cy="180" r="136" stroke="rgba(0,0,0,0)" stroke-width="9" fill="none" style="pointer-events:stroke"/><circle cx="180" cy="180" r="84" stroke="rgba(0,0,0,0)" stroke-width="9" fill="none" style="pointer-events:stroke"/><circle class="vis" cx="180" cy="180" r="136" stroke="#4FEBD8" stroke-width="2" fill="none" opacity=".85"/><circle class="vis" cx="180" cy="180" r="84" stroke="#4FEBD8" stroke-width="2" fill="none" opacity=".85"/></g>
     <g class="part" data-action="part" data-part="cage"><circle class="vis" cx="180" cy="180" r="128" stroke="#C9A24B" stroke-width="1.6" fill="none" opacity=".6"/><circle class="vis" cx="180" cy="180" r="92" stroke="#C9A24B" stroke-width="1.6" fill="none" opacity=".6"/>${bridges}</g>
     <g class="part" data-action="part" data-part="balls">${balls}</g>
-    <g class="part" data-action="part" data-part="inner"><circle cx="180" cy="180" r="70" stroke="rgba(0,0,0,0)" stroke-width="30" fill="none" style="pointer-events:stroke"/><circle class="vis" cx="180" cy="180" r="70" stroke="url(#as)" stroke-width="26" fill="none"/><circle class="vis" cx="180" cy="180" r="45" fill="#1B2530"/><rect class="vis" x="173" y="139" width="14" height="12" fill="#0B1015"/></g>
-    <text x="180" y="352" text-anchor="middle" fill="#5E7186" font-family="JetBrains Mono,monospace" font-size="10" letter-spacing="2">ШАРИКОВЫЙ РАДИАЛЬНЫЙ · ТИП 0</text>
+    <g class="part" data-action="part" data-part="inner"><circle cx="180" cy="180" r="70" stroke="rgba(0,0,0,0)" stroke-width="30" fill="none" style="pointer-events:stroke"/><circle class="vis" cx="180" cy="180" r="70" stroke="url(#as)" stroke-width="26" fill="none"/><circle class="vis" cx="180" cy="180" r="45" fill="#263442"/><rect class="vis" x="173" y="139" width="14" height="12" fill="#141E27"/></g>
+    <text x="180" y="352" text-anchor="middle" fill="#71889F" font-family="JetBrains Mono,monospace" font-size="10" letter-spacing="2">ШАРИКОВЫЙ РАДИАЛЬНЫЙ · ТИП 0</text>
   </svg>`;
 }
 function renderPart(key){
@@ -1481,10 +1481,10 @@ function mountSVG(good){
       <rect x="30" y="120" width="190" height="14" rx="3" fill="#28323E"/><rect x="95" y="60" width="60" height="62" fill="#3A4756"/>
       <rect x="60" y="86" width="130" height="34" rx="4" fill="#4E5E6E"/><rect x="103" y="66" width="44" height="20" fill="#8DA0B4"/>
       <circle cx="80" cy="103" r="9" fill="#9FB2C4"/><circle cx="170" cy="103" r="9" fill="#9FB2C4"/>
-      <rect x="103" y="26" width="44" height="42" fill="none" stroke="#35D07F" stroke-width="5"/>
-      <path d="M125 4v16M118 14l7 7 7-7" stroke="#35D07F" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <text x="196" y="34" fill="#35D07F" font-family="JetBrains Mono" font-size="10">ВТУЛКА</text>
-      <text x="125" y="156" text-anchor="middle" fill="#94A6B9" font-family="JetBrains Mono" font-size="9">УСИЛИЕ → ВНУТРЕННЕЕ КОЛЬЦО</text></svg>`;
+      <rect x="103" y="26" width="44" height="42" fill="none" stroke="#43DC8D" stroke-width="5"/>
+      <path d="M125 4v16M118 14l7 7 7-7" stroke="#43DC8D" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <text x="196" y="34" fill="#43DC8D" font-family="JetBrains Mono" font-size="10">ВТУЛКА</text>
+      <text x="125" y="156" text-anchor="middle" fill="#A7BACE" font-family="JetBrains Mono" font-size="9">УСИЛИЕ → ВНУТРЕННЕЕ КОЛЬЦО</text></svg>`;
   }
   return `<svg viewBox="0 0 250 170" role="img" aria-label="Неверно: удар молотком по наружному кольцу">
     <rect x="30" y="120" width="190" height="14" rx="3" fill="#28323E"/><rect x="95" y="60" width="60" height="62" fill="#3A4756"/>
@@ -1492,9 +1492,9 @@ function mountSVG(good){
     <circle cx="80" cy="103" r="9" fill="#9FB2C4"/><circle cx="170" cy="103" r="9" fill="#9FB2C4"/>
     <rect x="146" y="16" width="52" height="22" rx="4" fill="#6B4A3A" transform="rotate(18 172 27)"/>
     <rect x="164" y="34" width="9" height="42" fill="#8A6A4A" transform="rotate(18 168 55)"/>
-    <path d="M172 62l0 18M165 72l7 8 7-8" stroke="#FF4D5E" stroke-width="4" fill="none" stroke-linecap="round"/>
-    <path d="M150 86l8 8M158 86l-8 8" stroke="#FF4D5E" stroke-width="3"/>
-    <text x="125" y="156" text-anchor="middle" fill="#FF4D5E" font-family="JetBrains Mono" font-size="9">УДАР → ШАРИКИ → ВДАВЛИВАНИЯ</text></svg>`;
+    <path d="M172 62l0 18M165 72l7 8 7-8" stroke="#FF6273" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M150 86l8 8M158 86l-8 8" stroke="#FF6273" stroke-width="3"/>
+    <text x="125" y="156" text-anchor="middle" fill="#FF6273" font-family="JetBrains Mono" font-size="9">УДАР → ШАРИКИ → ВДАВЛИВАНИЯ</text></svg>`;
 }
 function pullerSVG(){
   return `<svg viewBox="0 0 260 190" role="img" aria-label="Схема съёмника: лапы за внутреннее кольцо">
@@ -1504,11 +1504,11 @@ function pullerSVG(){
     <circle cx="86" cy="113" r="8" fill="#9FB2C4"/><circle cx="174" cy="113" r="8" fill="#9FB2C4"/>
     <rect x="112" y="90" width="36" height="46" fill="#8DA0B4" opacity=".9"/>
     <rect x="122" y="12" width="16" height="70" fill="#C9A24B"/><rect x="104" y="8" width="52" height="10" rx="4" fill="#C9A24B"/>
-    <path d="M122 60 L76 60 L76 96 L100 96 L100 90 L84 90 L84 68 L122 68 Z" fill="#FF6A2B"/>
-    <path d="M138 60 L184 60 L184 96 L160 96 L160 90 L176 90 L176 68 L138 68 Z" fill="#FF6A2B"/>
-    <path d="M100 104l0 12M93 110l7 7 7-7" stroke="#35D07F" stroke-width="3" fill="none"/>
-    <path d="M160 104l0 12M153 110l7 7 7-7" stroke="#35D07F" stroke-width="3" fill="none"/>
-    <text x="130" y="182" text-anchor="middle" fill="#94A6B9" font-family="JetBrains Mono" font-size="9">ЛАПЫ → КОЛЬЦО С НАТЯГОМ · ВИНТ → ТОРЕЦ ВАЛА</text></svg>`;
+    <path d="M122 60 L76 60 L76 96 L100 96 L100 90 L84 90 L84 68 L122 68 Z" fill="#FF7C45"/>
+    <path d="M138 60 L184 60 L184 96 L160 96 L160 90 L176 90 L176 68 L138 68 Z" fill="#FF7C45"/>
+    <path d="M100 104l0 12M93 110l7 7 7-7" stroke="#43DC8D" stroke-width="3" fill="none"/>
+    <path d="M160 104l0 12M153 110l7 7 7-7" stroke="#43DC8D" stroke-width="3" fill="none"/>
+    <text x="130" y="182" text-anchor="middle" fill="#A7BACE" font-family="JetBrains Mono" font-size="9">ЛАПЫ → КОЛЬЦО С НАТЯГОМ · ВИНТ → ТОРЕЦ ВАЛА</text></svg>`;
 }
 function seqShuffle(){
   let order;
@@ -1543,21 +1543,21 @@ const DEFECTS=[
   {n:'06',t:'Абразивный износ',short:'Матовые дорожки, люфт',cause:'Грязь через убитые уплотнения, грязный шприц при дозаправке, стружка после ремонта рядом.',sign:'Дорожки и шарики потеряли зеркало, стали матовыми; зазор и люфт растут; хруст при вращении.',act:'Замена подшипника и уплотнений, промывка узла, культура смазочных работ: чистый инструмент и штуцеры.',svg:'abrasive'}
 ];
 function defectSVG(kind){
-  const base='<rect x="0" y="0" width="220" height="110" rx="8" fill="#10161D"/>';
+  const base='<rect x="0" y="0" width="220" height="110" rx="8" fill="#1A2530"/>';
   const ring='<path d="M-10 95 Q110 55 230 95" stroke="#4E5E6E" stroke-width="26" fill="none"/><path d="M-10 82 Q110 42 230 82" stroke="#8DA0B4" stroke-width="3" fill="none" opacity=".7"/>';
   let over='';
   if(kind==='spall'){
-    over='<path d="M60 66l14-8 10 6-6 9-16 2z" fill="#1A2430" stroke="#FF4D5E" stroke-width="2"/><path d="M120 58l18-6 8 8-10 8-16-2z" fill="#1A2430" stroke="#FF4D5E" stroke-width="2"/><circle cx="98" cy="66" r="3" fill="#FF4D5E"/><circle cx="160" cy="62" r="2.5" fill="#FF4D5E"/>';
+    over='<path d="M60 66l14-8 10 6-6 9-16 2z" fill="#263646" stroke="#FF6273" stroke-width="2"/><path d="M120 58l18-6 8 8-10 8-16-2z" fill="#263646" stroke="#FF6273" stroke-width="2"/><circle cx="98" cy="66" r="3" fill="#FF6273"/><circle cx="160" cy="62" r="2.5" fill="#FF6273"/>';
   }else if(kind==='brinell'){
-    over=[40,75,110,145,180].map(x=>`<path d="M${x-9} ${64+(x-110)*(x-110)*0.0012} q9 9 18 0" stroke="#FFB020" stroke-width="3.5" fill="none"/><circle cx="${x}" cy="${44+(x-110)*(x-110)*0.0012}" r="8" fill="none" stroke="#9FB2C4" stroke-width="1.4" stroke-dasharray="3 3"/>`).join('');
+    over=[40,75,110,145,180].map(x=>`<path d="M${x-9} ${64+(x-110)*(x-110)*0.0012} q9 9 18 0" stroke="#FFBC3D" stroke-width="3.5" fill="none"/><circle cx="${x}" cy="${44+(x-110)*(x-110)*0.0012}" r="8" fill="none" stroke="#9FB2C4" stroke-width="1.4" stroke-dasharray="3 3"/>`).join('');
   }else if(kind==='rust'){
     over='<g fill="#C25B2E">'+[[52,68],[64,62],[78,70],[130,60],[142,66],[156,58],[170,64],[96,64]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="${2+p[0]%3}"/>`).join('')+'</g><g fill="#8A3D1E">'+[[58,72],[136,68],[162,66]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2"/>`).join('')+'</g>';
   }else if(kind==='cage'){
-    over='<rect x="52" y="38" width="12" height="34" rx="3" fill="#C9A24B"/><rect x="96" y="34" width="12" height="34" rx="3" fill="#C9A24B" transform="rotate(24 102 51)"/><rect x="150" y="36" width="12" height="34" rx="3" fill="#C9A24B" transform="rotate(-18 156 53)"/><path d="M118 40l10 12-7 4 9 12" stroke="#FF4D5E" stroke-width="3" fill="none"/><circle cx="76" cy="52" r="10" fill="#9FB2C4"/><circle cx="132" cy="56" r="10" fill="#9FB2C4"/><circle cx="141" cy="50" r="10" fill="#9FB2C4" opacity=".85"/>';
+    over='<rect x="52" y="38" width="12" height="34" rx="3" fill="#C9A24B"/><rect x="96" y="34" width="12" height="34" rx="3" fill="#C9A24B" transform="rotate(24 102 51)"/><rect x="150" y="36" width="12" height="34" rx="3" fill="#C9A24B" transform="rotate(-18 156 53)"/><path d="M118 40l10 12-7 4 9 12" stroke="#FF6273" stroke-width="3" fill="none"/><circle cx="76" cy="52" r="10" fill="#9FB2C4"/><circle cx="132" cy="56" r="10" fill="#9FB2C4"/><circle cx="141" cy="50" r="10" fill="#9FB2C4" opacity=".85"/>';
   }else if(kind==='heat'){
-    over='<defs><linearGradient id="htg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#D8B25A"/><stop offset="35%" stop-color="#8A5A8E"/><stop offset="70%" stop-color="#3A5E9E"/><stop offset="100%" stop-color="#4E5E6E"/></linearGradient></defs><path d="M-10 95 Q110 55 230 95" stroke="url(#htg)" stroke-width="26" fill="none" opacity=".9"/><text x="110" y="102" text-anchor="middle" fill="#FFB020" font-family="JetBrains Mono" font-size="9">200°C → 300°C</text>';
+    over='<defs><linearGradient id="htg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#D8B25A"/><stop offset="35%" stop-color="#8A5A8E"/><stop offset="70%" stop-color="#3A5E9E"/><stop offset="100%" stop-color="#4E5E6E"/></linearGradient></defs><path d="M-10 95 Q110 55 230 95" stroke="url(#htg)" stroke-width="26" fill="none" opacity=".9"/><text x="110" y="102" text-anchor="middle" fill="#FFBC3D" font-family="JetBrains Mono" font-size="9">200°C → 300°C</text>';
   }else{
-    over='<g stroke="#2A343F" stroke-width="2">'+[50,70,90,110,130,150,170].map(x=>`<line x1="${x}" y1="${58+(x-110)*(x-110)*0.0012}" x2="${x+14}" y2="${66+(x-110)*(x-110)*0.0012}"/>`).join('')+'</g><g fill="#1A1208">'+[[62,70],[104,62],[148,64],[178,70]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.4"/>`).join('')+'</g><path d="M-10 82 Q110 42 230 82" stroke="#5E7186" stroke-width="3" fill="none" opacity=".5"/>';
+    over='<g stroke="#2A343F" stroke-width="2">'+[50,70,90,110,130,150,170].map(x=>`<line x1="${x}" y1="${58+(x-110)*(x-110)*0.0012}" x2="${x+14}" y2="${66+(x-110)*(x-110)*0.0012}"/>`).join('')+'</g><g fill="#1A1208">'+[[62,70],[104,62],[148,64],[178,70]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.4"/>`).join('')+'</g><path d="M-10 82 Q110 42 230 82" stroke="#71889F" stroke-width="3" fill="none" opacity=".5"/>';
   }
   return `<svg viewBox="0 0 220 110" role="img" aria-label="Схема дефекта">${base}${kind==='heat'?'':ring}${over}</svg>`;
 }
@@ -1697,7 +1697,7 @@ function initBench(){
     rollG=ctx.createLinearGradient(0,-R*.09,0,R*.09);
     rollG.addColorStop(0,'#D7E1EA'); rollG.addColorStop(.5,'#8DA0B4'); rollG.addColorStop(1,'#39434F');
     shaftG=ctx.createRadialGradient(-R*.08,-R*.08,R*.02,0,0,R*.27);
-    shaftG.addColorStop(0,'#3A4756'); shaftG.addColorStop(1,'#151D26');
+    shaftG.addColorStop(0,'#3A4756'); shaftG.addColorStop(1,'#202B36');
   }
   const ro=new ResizeObserver(fit); ro.observe(stage); fit();
   const io=new IntersectionObserver(en=>{visible=en[0].isIntersecting;},{threshold:.15}); io.observe(stage);
@@ -1738,16 +1738,16 @@ function initBench(){
       g.addColorStop(0,'rgba(255,80,40,'+a.toFixed(3)+')'); g.addColorStop(1,'rgba(255,80,40,0)');
       ctx.fillStyle=g; ctx.beginPath(); ctx.arc(0,0,R*1.25,0,7); ctx.fill();
     }
-    ctx.strokeStyle='rgba(255,176,32,'+(0.10+P.grease/100*.42).toFixed(3)+')';
+    ctx.strokeStyle='rgba(255,188,61,'+(0.10+P.grease/100*.42).toFixed(3)+')';
     ctx.lineWidth=R*.36; ctx.beginPath(); ctx.arc(0,0,R*.61,0,7); ctx.stroke();
     ctx.strokeStyle=steelG; ctx.lineWidth=R*.18; ctx.beginPath(); ctx.arc(0,0,R*.89,0,7); ctx.stroke();
-    ctx.strokeStyle='#0B1015'; ctx.lineWidth=1.5;
+    ctx.strokeStyle='#141E27'; ctx.lineWidth=1.5;
     ctx.beginPath(); ctx.arc(0,0,R*.98,0,7); ctx.stroke();
     ctx.beginPath(); ctx.arc(0,0,R*.80,0,7); ctx.stroke();
     ctx.strokeStyle='rgba(255,255,255,.13)'; ctx.lineWidth=R*.09;
     ctx.beginPath(); ctx.arc(0,0,R*.89,-2.4,-1.1); ctx.stroke();
     ctx.strokeStyle=steelG; ctx.lineWidth=R*.16; ctx.beginPath(); ctx.arc(0,0,R*.34,0,7); ctx.stroke();
-    ctx.strokeStyle='#0B1015'; ctx.lineWidth=1.5;
+    ctx.strokeStyle='#141E27'; ctx.lineWidth=1.5;
     ctx.beginPath(); ctx.arc(0,0,R*.42,0,7); ctx.stroke();
     ctx.beginPath(); ctx.arc(0,0,R*.26,0,7); ctx.stroke();
     const nDirt=Math.round(P.dirt/100*60);
@@ -1777,8 +1777,8 @@ function initBench(){
     ctx.restore();
     ctx.save(); ctx.rotate(angS);
     ctx.fillStyle=shaftG; ctx.beginPath(); ctx.arc(0,0,R*.26,0,7); ctx.fill();
-    ctx.fillStyle='#0B1015'; ctx.fillRect(-R*.05,-R*.30,R*.10,R*.09);
-    ctx.fillStyle='rgba(57,230,208,.7)'; ctx.beginPath(); ctx.arc(0,0,R*.028,0,7); ctx.fill();
+    ctx.fillStyle='#141E27'; ctx.fillRect(-R*.05,-R*.30,R*.10,R*.09);
+    ctx.fillStyle='rgba(79,235,216,.7)'; ctx.beginPath(); ctx.arc(0,0,R*.028,0,7); ctx.fill();
     ctx.restore();
     const tint=clamp((temp-60)/140,0,.45);
     if(tint>0){
@@ -1794,7 +1794,7 @@ function initBench(){
         ctx.restore();
       }
       const pa=.22+.14*Math.sin(t*6);
-      ctx.strokeStyle='rgba(255,77,94,'+pa.toFixed(3)+')'; ctx.lineWidth=R*.2;
+      ctx.strokeStyle='rgba(255,98,115,'+pa.toFixed(3)+')'; ctx.lineWidth=R*.2;
       ctx.beginPath(); ctx.arc(0,0,R*.89,0,7); ctx.stroke();
     }
   }
